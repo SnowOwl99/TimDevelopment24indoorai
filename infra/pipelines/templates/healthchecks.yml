@@ -1,0 +1,99 @@
+# Health Checks Template - Verify deployed services are healthy
+# Can be called after deployment or as a standalone check
+
+parameters:
+  - name: environment
+    type: string
+    values:
+      - staging
+      - prod
+  - name: resourceGroup
+    type: string
+  - name: timeout
+    type: number
+    default: 300
+
+jobs:
+  - job: HealthChecks
+    displayName: 'Health Checks - ${{ parameters.environment }}'
+    pool:
+      vmImage: 'ubuntu-latest'
+    
+    steps:
+      - task: AzureCLI@2
+        displayName: 'Login to Azure'
+        inputs:
+          azureSubscription: 'AzureSubscription'
+          scriptType: 'bash'
+          scriptLocation: 'inlineScript'
+          inlineScript: 'az account show'
+
+      # Get Container App URLs
+      - script: |
+          export FRONTEND_URL=$(az containerapp show \
+            --name l2-frontend-${{ parameters.environment }} \
+            --resource-group ${{ parameters.resourceGroup }} \
+            --query properties.configuration.ingress.fqdn -o tsv)
+          
+          export GATEWAY_URL=$(az containerapp show \
+            --name l3-gateway-${{ parameters.environment }} \
+            --resource-group ${{ parameters.resourceGroup }} \
+            --query properties.configuration.ingress.fqdn -o tsv)
+          
+          echo "Frontend URL: $FRONTEND_URL"
+          echo "Gateway URL: $GATEWAY_URL"
+        displayName: 'Get Container App URLs'
+        name: GetUrls
+
+      # Health check L3 Gateway
+      - script: |
+          GATEWAY_URL=$(GetUrls.GATEWAY_URL)
+          echo "Checking L3 Gateway health at: $GATEWAY_URL/health"
+          
+          for i in {1..30}; do
+            if curl -f -s "$GATEWAY_URL/health" > /dev/null; then
+              echo "L3 Gateway is healthy"
+              exit 0
+            fi
+            echo "Attempt $i: Waiting for L3 Gateway..."
+            sleep 10
+          done
+          
+          echo "L3 Gateway health check failed"
+          exit 1
+        displayName: 'Health Check - L3 Gateway'
+        continueOnError: false
+
+      # Health check L4a App Services
+      - script: |
+          # Get internal URL or use service discovery
+          echo "Checking L4a App Services health..."
+          # Add actual health check logic here
+          # This might require internal network access or service mesh
+        displayName: 'Health Check - L4a App Services'
+        continueOnError: false
+
+      # Health check L4b Data Access
+      - script: |
+          echo "Checking L4b Data Access health..."
+          # Add actual health check logic here
+        displayName: 'Health Check - L4b Data Access'
+        continueOnError: false
+
+      # Health check L4c Audit Viewer
+      - script: |
+          echo "Checking L4c Audit Viewer health..."
+          # Add actual health check logic here
+        displayName: 'Health Check - L4c Audit Viewer'
+        continueOnError: false
+
+      # Run smoke tests
+      - script: |
+          if [ -f "./infra/deploy/smoke_test.sh" ]; then
+            ./infra/deploy/smoke_test.sh ${{ parameters.environment }}
+          else
+            echo "Smoke test script not found. Skipping."
+          fi
+        displayName: 'Run Smoke Tests'
+        continueOnError: false
+

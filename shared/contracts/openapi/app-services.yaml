@@ -1,0 +1,424 @@
+openapi: 3.0.0
+info:
+  title: L4a App Services API
+  version: 2.0.0
+  description: |
+    Application services API — internal S2S only.
+    Provides business logic, identity resolution, RBAC, and computed analytics.
+    Called by L3 Gateway via X-Internal-Token.
+servers:
+  - url: http://localhost:8010
+    description: Local development
+
+paths:
+  /health:
+    get:
+      summary: Health check
+      tags: [system]
+      responses:
+        '200':
+          description: Service is healthy
+
+  # ---------------------------------------------------------------------------
+  # Aggregator Analytics (internal — called by L3)
+  # ---------------------------------------------------------------------------
+
+  /internal/aggregator-analytics/revenue-kpis:
+    get:
+      summary: Compute revenue KPIs from aggregator data
+      description: |
+        Fetches daily-by-venue data from L4b and computes:
+        total revenue, net revenue, avg per venue, avg per day,
+        venue count, day count, total quantity, total orders.
+      tags: [aggregator-analytics]
+      security:
+        - s2sAuth: []
+      parameters:
+        - $ref: '#/components/parameters/DateFrom'
+        - $ref: '#/components/parameters/DateTo'
+        - $ref: '#/components/parameters/VenueCodes'
+      responses:
+        '200':
+          description: Revenue KPIs
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RevenueKpis'
+        '503':
+          description: L4b unreachable
+
+  /internal/aggregator-analytics/revenue-trend:
+    get:
+      summary: Daily revenue trend with moving average
+      description: |
+        Groups daily-by-venue data by date, computes daily totals,
+        and applies a rolling N-day moving average.
+      tags: [aggregator-analytics]
+      security:
+        - s2sAuth: []
+      parameters:
+        - $ref: '#/components/parameters/DateFrom'
+        - $ref: '#/components/parameters/DateTo'
+        - $ref: '#/components/parameters/VenueCodes'
+        - name: window
+          in: query
+          schema: { type: integer, default: 7, minimum: 1, maximum: 90 }
+          description: Moving average window in days
+      responses:
+        '200':
+          description: Revenue trend
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  trend:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        date: { type: string, format: date }
+                        revenue: { type: number }
+                        moving_avg_7d: { type: number }
+                  total_days: { type: integer }
+        '503':
+          description: L4b unreachable
+
+  /internal/aggregator-analytics/comparison-deltas:
+    get:
+      summary: Period-over-period revenue deltas
+      description: |
+        Fetches comparison data from L4b and aggregates current vs previous
+        revenue, net revenue, and order counts with absolute and percentage deltas.
+      tags: [aggregator-analytics]
+      security:
+        - s2sAuth: []
+      parameters:
+        - name: curr_from
+          in: query
+          required: true
+          schema: { type: string, format: date }
+        - name: curr_to
+          in: query
+          required: true
+          schema: { type: string, format: date }
+        - name: prev_from
+          in: query
+          required: true
+          schema: { type: string, format: date }
+        - name: prev_to
+          in: query
+          required: true
+          schema: { type: string, format: date }
+        - $ref: '#/components/parameters/VenueCodes'
+      responses:
+        '200':
+          description: Comparison deltas
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ComparisonDeltas'
+        '503':
+          description: L4b unreachable
+
+  /internal/aggregator-analytics/productivity:
+    get:
+      summary: Cross-domain revenue productivity metrics
+      description: |
+        Combines aggregator revenue data with workforce dashboard stats
+        to compute revenue per employee and revenue per FTE.
+      tags: [aggregator-analytics]
+      security:
+        - s2sAuth: []
+      parameters:
+        - $ref: '#/components/parameters/DateFrom'
+        - $ref: '#/components/parameters/DateTo'
+        - $ref: '#/components/parameters/VenueCodes'
+      responses:
+        '200':
+          description: Productivity metrics
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProductivityMetrics'
+        '503':
+          description: L4b unreachable
+
+  # ---------------------------------------------------------------------------
+  # Contract Register  (L4a internal — called by L3)
+  # ---------------------------------------------------------------------------
+
+  /contracts:
+    get:
+      summary: List contracts
+      tags: [contracts]
+      security:
+        - s2sAuth: []
+      parameters:
+        - name: status
+          in: query
+          schema: { type: string, enum: [processing, active, expired, terminated] }
+        - name: renewal_type
+          in: query
+          schema: { type: string, enum: [silent, manual, none, unknown] }
+        - name: expiring_before
+          in: query
+          schema: { type: string, format: date }
+        - name: search
+          in: query
+          schema: { type: string }
+        - name: limit
+          in: query
+          schema: { type: integer, default: 100 }
+        - name: offset
+          in: query
+          schema: { type: integer, default: 0 }
+      responses:
+        '200':
+          description: Paginated contract list
+    post:
+      summary: Upload contract PDF
+      tags: [contracts]
+      security:
+        - s2sAuth: []
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                file: { type: string, format: binary }
+                title: { type: string }
+                description: { type: string }
+              required: [file, title]
+      responses:
+        '201':
+          description: Contract created, extraction queued
+
+  /contracts/{contractId}:
+    get:
+      summary: Get contract detail
+      tags: [contracts]
+      security:
+        - s2sAuth: []
+      parameters:
+        - name: contractId
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        '200':
+          description: Contract with parties and notes
+    patch:
+      summary: Update contract fields
+      tags: [contracts]
+      security:
+        - s2sAuth: []
+      parameters:
+        - name: contractId
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        '200':
+          description: Updated contract
+    delete:
+      summary: Soft delete contract
+      tags: [contracts]
+      security:
+        - s2sAuth: []
+      parameters:
+        - name: contractId
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        '204':
+          description: Contract soft deleted
+
+  /contracts/{contractId}/restore:
+    post:
+      summary: Restore soft-deleted contract
+      tags: [contracts]
+      security:
+        - s2sAuth: []
+      responses:
+        '200':
+          description: Contract restored
+
+  /contracts/{contractId}/view-url:
+    get:
+      summary: Get SAS URL for in-browser PDF viewing
+      tags: [contracts]
+      security:
+        - s2sAuth: []
+      responses:
+        '200':
+          description: Temporary read-only SAS URL
+
+  /contracts/{contractId}/download:
+    get:
+      summary: Get SAS URL for PDF download
+      tags: [contracts]
+      security:
+        - s2sAuth: []
+      responses:
+        '200':
+          description: Temporary download SAS URL
+
+  /contracts/{contractId}/parties:
+    post:
+      summary: Add party to contract
+      tags: [contracts]
+      security:
+        - s2sAuth: []
+      responses:
+        '201':
+          description: Party added
+
+  /contracts/{contractId}/parties/{partyId}:
+    patch:
+      summary: Update party fields
+      tags: [contracts]
+      security:
+        - s2sAuth: []
+      responses:
+        '200':
+          description: Party updated
+    delete:
+      summary: Remove party
+      tags: [contracts]
+      security:
+        - s2sAuth: []
+      responses:
+        '204':
+          description: Party removed
+
+  /contracts/{contractId}/notes:
+    get:
+      summary: List contract notes
+      tags: [contracts]
+      security:
+        - s2sAuth: []
+      responses:
+        '200':
+          description: Notes array
+    post:
+      summary: Add note
+      tags: [contracts]
+      security:
+        - s2sAuth: []
+      responses:
+        '201':
+          description: Note added
+
+  /contracts/{contractId}/notes/{noteId}:
+    patch:
+      summary: Edit note (author only)
+      tags: [contracts]
+      security:
+        - s2sAuth: []
+      responses:
+        '200':
+          description: Note updated
+    delete:
+      summary: Delete note (author only)
+      tags: [contracts]
+      security:
+        - s2sAuth: []
+      responses:
+        '204':
+          description: Note deleted
+
+  /contracts/{contractId}/re-extract:
+    post:
+      summary: Re-enqueue extraction
+      tags: [contracts]
+      security:
+        - s2sAuth: []
+      responses:
+        '202':
+          description: Extraction re-queued
+
+  /contracts/{contractId}/extractions:
+    get:
+      summary: Extraction run history
+      tags: [contracts]
+      security:
+        - s2sAuth: []
+      responses:
+        '200':
+          description: List of extraction runs
+
+  /contracts/{contractId}/audit-log:
+    get:
+      summary: Audit log
+      tags: [contracts]
+      security:
+        - s2sAuth: []
+      responses:
+        '200':
+          description: Audit log entries
+
+components:
+  securitySchemes:
+    s2sAuth:
+      type: apiKey
+      in: header
+      name: X-Internal-Token
+      description: Service-to-service HMAC token
+
+  parameters:
+    DateFrom:
+      name: date_from
+      in: query
+      required: true
+      schema: { type: string, format: date }
+    DateTo:
+      name: date_to
+      in: query
+      required: true
+      schema: { type: string, format: date }
+    VenueCodes:
+      name: venue_codes
+      in: query
+      required: false
+      schema: { type: string }
+      description: Comma-separated aggregator venue codes (already scoped by L3)
+
+  schemas:
+    RevenueKpis:
+      type: object
+      properties:
+        total_revenue: { type: number }
+        total_net_revenue: { type: number }
+        avg_revenue_per_venue: { type: number }
+        avg_daily_revenue: { type: number }
+        venue_count: { type: integer }
+        day_count: { type: integer }
+        total_quantity: { type: integer }
+        total_order_count: { type: integer }
+
+    ComparisonDeltas:
+      type: object
+      properties:
+        current_revenue: { type: number }
+        previous_revenue: { type: number }
+        delta: { type: number }
+        delta_pct: { type: number, nullable: true }
+        current_net_revenue: { type: number }
+        previous_net_revenue: { type: number }
+        net_delta: { type: number }
+        net_delta_pct: { type: number, nullable: true }
+        current_orders: { type: integer }
+        previous_orders: { type: integer }
+        venue_count: { type: integer }
+
+    ProductivityMetrics:
+      type: object
+      properties:
+        total_revenue: { type: number }
+        active_employees: { type: integer }
+        fte_count: { type: number }
+        revenue_per_employee: { type: number, nullable: true }
+        revenue_per_fte: { type: number, nullable: true }

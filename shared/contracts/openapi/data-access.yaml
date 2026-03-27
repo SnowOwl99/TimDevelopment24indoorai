@@ -1,0 +1,262 @@
+openapi: 3.0.0
+info:
+  title: L4b Data Access API
+  version: 2.0.0
+  description: |
+    L4b Data Access API — internal S2S only.
+    Aggregator endpoints proxy to L6 Aggregator API (ADR-0017) with Redis caching.
+servers:
+  - url: http://localhost:8002
+    description: Local development
+
+paths:
+  /health:
+    get:
+      summary: Health check
+      responses:
+        '200':
+          description: Service is healthy
+
+  /aggregator/venues:
+    get:
+      summary: Distinct venues from Aggregator DB
+      tags: [aggregator]
+      security:
+        - s2sAuth: []
+      parameters:
+        - name: refresh
+          in: query
+          schema: { type: boolean, default: false }
+      responses:
+        '200':
+          description: List of distinct venues
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  venues:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        venue_code: { type: string }
+                        venue_name: { type: string }
+                        venue_city: { type: string }
+                        country_code: { type: string }
+                  total: { type: integer }
+                  cached: { type: boolean }
+
+  /aggregator/revenue/daily-by-venue:
+    get:
+      summary: Daily revenue per venue (aggregated)
+      tags: [aggregator]
+      security:
+        - s2sAuth: []
+      parameters:
+        - name: date_from
+          in: query
+          required: true
+          schema: { type: string, format: date }
+        - name: date_to
+          in: query
+          required: true
+          schema: { type: string, format: date }
+        - name: venue_codes
+          in: query
+          schema: { type: string }
+          description: Comma-separated venue codes
+        - name: refresh
+          in: query
+          schema: { type: boolean, default: false }
+      responses:
+        '200':
+          description: Aggregated daily revenue data
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        date: { type: string }
+                        aggregator_venue_code: { type: string }
+                        venue_code: { type: string }
+                        venue_name: { type: string }
+                        region: { type: string }
+                        revenue: { type: number }
+                        net_revenue: { type: number }
+                        quantity: { type: integer }
+                        order_count: { type: integer }
+                        budget: { type: number }
+                  total: { type: integer }
+                  venue_mapping_loaded: { type: boolean }
+                  cached: { type: boolean }
+
+  /aggregator/revenue/hourly-by-venue:
+    get:
+      summary: Hourly revenue per venue (aggregated)
+      tags: [aggregator]
+      security:
+        - s2sAuth: []
+      parameters:
+        - name: date_from
+          in: query
+          required: true
+          schema: { type: string, format: date }
+        - name: date_to
+          in: query
+          required: true
+          schema: { type: string, format: date }
+        - name: venue_codes
+          in: query
+          schema: { type: string }
+        - name: refresh
+          in: query
+          schema: { type: boolean, default: false }
+      responses:
+        '200':
+          description: Aggregated hourly revenue data
+
+  /aggregator/revenue/comparison:
+    get:
+      summary: Period-over-period revenue comparison
+      tags: [aggregator]
+      security:
+        - s2sAuth: []
+      parameters:
+        - name: curr_from
+          in: query
+          required: true
+          schema: { type: string, format: date }
+        - name: curr_to
+          in: query
+          required: true
+          schema: { type: string, format: date }
+        - name: prev_from
+          in: query
+          required: true
+          schema: { type: string, format: date }
+        - name: prev_to
+          in: query
+          required: true
+          schema: { type: string, format: date }
+        - name: venue_codes
+          in: query
+          schema: { type: string }
+        - name: country
+          in: query
+          schema: { type: string }
+        - name: refresh
+          in: query
+          schema: { type: boolean, default: false }
+      responses:
+        '200':
+          description: Comparison data
+
+  /aggregator/revenue/by-venue:
+    get:
+      summary: Total revenue per venue over date range
+      tags: [aggregator]
+      security:
+        - s2sAuth: []
+      parameters:
+        - name: date_from
+          in: query
+          required: true
+          schema: { type: string, format: date }
+        - name: date_to
+          in: query
+          required: true
+          schema: { type: string, format: date }
+        - name: venue_codes
+          in: query
+          schema: { type: string }
+        - name: country
+          in: query
+          schema: { type: string }
+        - name: ownership
+          in: query
+          schema: { type: string }
+        - name: refresh
+          in: query
+          schema: { type: boolean, default: false }
+      responses:
+        '200':
+          description: Revenue by venue
+
+  /aggregator/revenue/daily-by-category:
+    get:
+      summary: Daily revenue broken down by category
+      tags: [aggregator]
+      security:
+        - s2sAuth: []
+      parameters:
+        - name: date_from
+          in: query
+          required: true
+          schema: { type: string, format: date }
+        - name: date_to
+          in: query
+          required: true
+          schema: { type: string, format: date }
+        - name: venue_codes
+          in: query
+          schema: { type: string }
+        - name: country
+          in: query
+          schema: { type: string }
+        - name: main_category
+          in: query
+          schema: { type: string }
+        - name: refresh
+          in: query
+          schema: { type: boolean, default: false }
+      responses:
+        '200':
+          description: Revenue by category
+
+  /aggregator/products/top:
+    get:
+      summary: Top N products by revenue
+      tags: [aggregator]
+      security:
+        - s2sAuth: []
+      parameters:
+        - name: date_from
+          in: query
+          required: true
+          schema: { type: string, format: date }
+        - name: date_to
+          in: query
+          required: true
+          schema: { type: string, format: date }
+        - name: venue_codes
+          in: query
+          schema: { type: string }
+        - name: country
+          in: query
+          schema: { type: string }
+        - name: top_n
+          in: query
+          schema: { type: integer, default: 50, minimum: 1, maximum: 500 }
+        - name: main_category
+          in: query
+          schema: { type: string }
+        - name: refresh
+          in: query
+          schema: { type: boolean, default: false }
+      responses:
+        '200':
+          description: Top products data
+
+components:
+  securitySchemes:
+    s2sAuth:
+      type: apiKey
+      in: header
+      name: X-Internal-Token
+      description: Service-to-service HMAC token

@@ -1,0 +1,16 @@
+---
+description: Environment variable configuration and secrets management rules
+globs: env/**,**/.env*,**/Dockerfile
+alwaysApply: false
+---
+
+# Environment Configuration
+
+- Dev env vars: `env/dev/<service-name>.env`
+- Each service reads its own `.env` file
+- Secrets in production: Azure Key Vault
+- Never commit `.env` files or secrets
+- Production container images must target `linux/amd64`: always build with `--platform linux/amd64`. Omitting the flag on ARM dev machines produces images that fail at runtime in ACA with `exec format error`.
+- L2 frontend production images: always pass `NEXT_PUBLIC_*` values explicitly via Docker `--build-arg` and bake them during `next build`. Do not rely on `.env.local`.
+- SpendCloud (BigQuery) env vars in L4b: `GOOGLE_SERVICE_ACCOUNT_JSON` (minified JSON key — never commit), `GOOGLE_BQ_PROJECT_ID` (default: `review-api-484012`), `GOOGLE_BQ_DATASET` (default: `spend_cloud_24indoor`). OAuth scope MUST be `https://www.googleapis.com/auth/bigquery` (see gotchas #24).
+- L4a Redis: if REDIS_URL points to a Redis Cluster (e.g. Azure Cache for Redis cluster), set REDIS_CLUSTER=true so the session store uses the cluster client and follows MOVED redirects (see gotchas #25).

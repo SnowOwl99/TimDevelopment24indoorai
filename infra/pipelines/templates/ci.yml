@@ -1,0 +1,19 @@
+# CI Template - Run tests and linting for all services
+
+stages:
+  - stage: CI
+    displayName: CI (Lint & Tests)
+    jobs:
+      - job: LintTest
+        pool:
+          vmImage: ubuntu-latest
+        steps:
+          - checkout: self
+          
+          - script: |
+              bash infra/scripts/lint-all.sh
+            displayName: Lint all
+            
+          - script: |
+              bash infra/scripts/test-all.sh
+            displayName: Test all

@@ -1,0 +1,19 @@
+# Shared Variables - Common values across all environments
+# Non-secret configuration values only
+# Secrets are managed via Azure Key Vault
+
+variables:
+  # Azure Service Connection (configure in Azure DevOps)
+  AzureSubscription: "AzureSubscriptionServiceConnectionName"
+  
+  # Azure Container Registry
+  ACR_NAME: "acr24indoor"
+  
+  # Image tag (commit SHA)
+  IMAGE_TAG: "$(Build.SourceVersion)"
+  
+  # Terraform State Configuration
+  TF_STATE_RG: "rg-24indoor-tfstate"
+  TF_STATE_SA: "sa24indoortfstate"
+  TF_STATE_CONTAINER: "tfstate"
+

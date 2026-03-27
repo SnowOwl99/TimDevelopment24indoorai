@@ -1,0 +1,63 @@
+# Azure DevOps Pipeline - Entry Point
+# This file orchestrates the CI/CD pipeline by calling reusable templates
+
+trigger:
+  branches:
+    include:
+      - main
+  paths:
+    include:
+      - L2_frontend/*
+      - L3_gateway/*
+      - L4_services/*
+      - L5_runtime/*
+      - shared/*
+      - infra/*
+      - env/*
+
+pr:
+  branches:
+    include:
+      - "*"
+  paths:
+    include:
+      - L2_frontend/*
+      - L3_gateway/*
+      - L4_services/*
+      - L5_runtime/*
+      - shared/*
+      - infra/*
+
+stages:
+  - template: infra/pipelines/templates/ci.yml
+
+  - stage: BuildPush
+    displayName: Build & Push Images (ACR)
+    condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/main'))
+    jobs:
+      - template: infra/pipelines/templates/build-push.yml
+
+  - stage: DeployStaging
+    displayName: Deploy to Staging (ACA)
+    dependsOn: BuildPush
+    condition: succeeded()
+    variables:
+      - template: infra/pipelines/variables/shared.yml
+      - template: infra/pipelines/variables/staging.yml
+    jobs:
+      - template: infra/pipelines/templates/deploy-aca.yml
+        parameters:
+          environmentName: staging
+
+  - stage: DeployProd
+    displayName: Deploy to Production (ACA)
+    dependsOn: DeployStaging
+    condition: succeeded()
+    variables:
+      - template: infra/pipelines/variables/shared.yml
+      - template: infra/pipelines/variables/prod.yml
+    jobs:
+      - template: infra/pipelines/templates/deploy-aca.yml
+        parameters:
+          environmentName: prod
+        # In ADO you typically gate prod via Environments approvals or a manual validation job.

@@ -1,0 +1,900 @@
+{
+  "app": {
+    "title": "24Indoor.AI",
+    "description": "Business Intelligence Dashboard"
+  },
+  "dashboard": {
+    "title": "Personeelsdashboard",
+    "subtitle": "Overzicht van uw personeelsadministratie",
+    "kpis": {
+      "totalEmployees": "Totaal Medewerkers",
+      "activeEmployees": "Actieve medewerkers",
+      "newHires": "Nieuwe Medewerkers",
+      "sicknessRate": "Ziektepercentage",
+      "leaveRequests": "Verlof in periode",
+      "avgContractHours": "Gem. Contracturen",
+      "activeInService": "actief in dienst",
+      "activeInServiceAsOf": "actief in dienst per {{date}}",
+      "inPeriod": "in periode",
+      "sickInPeriod": "ziek in periode",
+      "pendingApproval": "overlapt geselecteerde periode"
+    },
+    "region": {
+      "other": "Overig"
+    },
+    "sections": {
+      "departmentDistribution": "Afdelingverdeling",
+      "recentEmployees": "Recente Medewerkers",
+      "activeSickness": "Actieve Ziekterapporten",
+      "quickStats": "Snelle Statistieken",
+      "departments": "Afdelingen",
+      "teams": "Teams",
+      "activeContracts": "Actieve Contracten"
+    },
+    "tabs": {
+      "overview": "Overzicht",
+      "futurePast": "Loonkosten %",
+      "employees": "Medewerkers",
+      "departments": "Afdelingen",
+      "sicknessLeave": "Verlof & Ziekte",
+      "sickness": "Ziekte",
+      "leave": "Verlof",
+      "analysis": "Analyse"
+    },
+    "analysis": {
+      "title": "Analyse overzicht",
+      "subtitle": "Scores per pijler en risico-vestigingen",
+      "viewDetails": "Bekijk details",
+      "descriptives": "Sanity checks op uren en tijden",
+      "productivity": "Omzet per uur en bezettingsgraad",
+      "planning": "Gepland vs gerealiseerd",
+      "administration": "Contracten en loonafspraken",
+      "stability": "Verloop en ziekteverzuim",
+      "compliance": "VOG, ID-verificatie, trainingen",
+      "staffMix": "Leeftijdsmix, compliance dekking en kostenoptimalisatie",
+      "futurePast": {
+        "title": "Loonkosten %",
+        "subtitle": "Heden/toekomst wekelijks historisch en prognosevergelijk per vestiging",
+        "loadingVenues": "Vestigingen laden...",
+        "venuesSummary": "{{count}} vestigingen over {{regions}} regio's",
+        "gridTitle": "Wekelijkse matrix",
+        "gridTitleMonthly": "Maandelijkse matrix",
+        "gridTitleDaily": "Dagelijkse matrix",
+        "gridDesc": "Verleden: omzet = werkelijk, personeelskosten % = werkelijke kosten (uren × salaris) / werkelijke omzet × 100, uren vs budget = gewerkte uren / budget. Heden: omzet = prognose, personeelskosten % = begrote kosten (Data Pull) / prognose omzet × 100, uren vs budget = geplande uren / budget.",
+        "gridDescShort": "Hoe omzet, personeelskosten % en geplande uren worden berekend.",
+        "viewDaily": "Dagelijks",
+        "viewWeekly": "Wekelijks",
+        "viewMonthly": "Maandelijks",
+        "revenueInterpretation": "Omzet: weken in het verleden tonen actuals; huidige/toekomstige weken tonen budget of prognose.",
+        "revenueTooltipPast": "Verleden-bucket: omzet gebruikt actuals.",
+        "revenueTooltipFuture": "Huidige/toekomst-bucket: omzet gebruikt budget/prognose.",
+        "region": "Regio",
+        "venue": "Vestiging",
+        "unknownRegion": "Onbekend",
+        "unknownVenue": "Onbekende vestiging",
+        "loadError": "Kon vestigingen niet laden",
+        "noVenues": "Geen vestigingen gevonden",
+        "groups": {
+          "past": "Verleden",
+          "present": "Heden"
+        },
+        "columns": {
+          "prev2": "Twee weken terug (-2)",
+          "prev1": "Afgelopen week (-1)",
+          "curr": "Deze week (0)",
+          "next1": "Aankomende week (+1)",
+          "next2": "Week exp (+2)",
+          "currentMonth": "huidig"
+        },
+        "metrics": {
+          "turnoverVsBudget": "Omzet",
+          "turnoverVsBudgetTooltip": "Werkelijke omzet / prognose (percentage%)",
+          "personnelCostsPct": "Personeelskosten %",
+          "personnelCostsPctTooltip": "per week (als percentage van omzet)",
+          "plannedHoursVsBudget": "Gepland vs budget uren",
+          "plannedHoursVsBudgetTooltip": "Gepland (Planning) / begrotingsuren (Data Pull)",
+          "hoursVsBudget": "Uren vs budget",
+          "hoursVsBudgetTooltip": "Verleden: werkelijk gewerkte uren vs budget. Heden: geplande uren vs budget.",
+          "efficiencyGap": "Eff. Kloof",
+          "efficiencyGapTooltip": "Omzetafwijking % minus urenafwijking % (vs budget). Positief = omzet groeide sneller dan uren (efficiënt). Alleen afgelopen weken."
+        },
+        "plannedBreakdown": {
+          "total": "Totaal gepland",
+          "stagiaire": "Stagiaire",
+          "sick": "Ziek",
+          "leave": "Verlof",
+          "adjusted": "Gecorrigeerd gepland"
+        },
+        "workedBreakdown": {
+          "total": "Totaal gewerkt",
+          "adjusted": "Gecorrigeerd gewerkt"
+        },
+        "costBreakdown": {
+          "actualCosts": "Werkelijke personeelskosten",
+          "actualRevenue": "Werkelijke omzet",
+          "budgetedCosts": "Begrote personeelskosten",
+          "plannedCosts": "Geplande personeelskosten",
+          "prognosisRevenue": "Prognose omzet"
+        }
+      },
+      "pillars": {
+        "descriptives": "Descriptives",
+        "productivity": "Productiviteit",
+        "planning": "Planning & Inzet",
+        "administration": "Administratie & HR",
+        "stability": "Personeelsstabiliteit",
+        "compliance": "Compliance",
+        "staff-mix": "Staff Mix Optimizer"
+      }
+    },
+    "table": {
+      "name": "Naam",
+      "employee": "Medewerker",
+      "startDate": "Startdatum",
+      "endDate": "Einddatum",
+      "days": "Dagen",
+      "status": "Status",
+      "type": "Type"
+    },
+    "leaveSummary": {
+      "pendingLeave": "Wachtend op goedkeuring",
+      "approvedLeave": "Goedgekeurd verlof",
+      "activeSickness": "Actieve ziekmeldingen",
+      "currentlySick": "Momenteel ziek",
+      "currentlyOnLeave": "Momenteel met verlof",
+      "outOfOffice": "Niet op kantoor",
+      "asOfEndDate": "Peildatum einddatum filter",
+      "andMore": "en {{count}} meer"
+    },
+    "statusBadge": {
+      "pending": "In behandeling",
+      "approved": "Goedgekeurd",
+      "rejected": "Afgewezen",
+      "ongoing": "Lopend"
+    },
+    "messages": {
+      "noRecentEmployees": "Geen recente medewerkers",
+      "noDepartments": "Geen afdelingen gevonden",
+      "noSickness": "Geen actieve ziektemeldingen",
+      "noLeave": "Geen verlof in periode",
+      "noSicknessRecords": "Geen ziekmeldingen in periode",
+      "noLeaveRecords": "Geen medewerkers momenteel met verlof",
+      "started": "Gestart",
+      "personnelNumber": "Personeelsnr.",
+      "active": "Actief",
+      "inactive": "Inactief",
+      "ongoing": "lopend",
+      "sickness": "Ziekte"
+    }
+  },
+  "facilities": {
+    "matrix": {
+      "impact": {
+        "laag": "Laag",
+        "midden": "Midden",
+        "hoog": "Hoog",
+        "critical": "Kritiek"
+      }
+    }
+  },
+  "common": {
+    "back": "Terug",
+    "open": "Openen",
+    "retry": "Opnieuw proberen"
+  },
+  "languages": {
+    "en": "Engels",
+    "nl": "Nederlands",
+    "de": "Duits"
+  },
+  "userMenu": {
+    "open": "Gebruikersmenu",
+    "profile": "Profiel",
+    "settings": "Instellingen",
+    "languagePreference": "Taalvoorkeur",
+    "signOut": "Uitloggen"
+  },
+  "landing": {
+    "welcomePrefix": "Welkom bij",
+    "welcomeMiddle": "de interne analytics- en tooling-app van",
+    "signingIn": "Bezig met inloggen...",
+    "signInMicrosoft": "Inloggen met Microsoft",
+    "helperText": "Gebruik je 24 Indoor Microsoft-account om verder te gaan",
+    "secureAuthentication": "Veilige authenticatie",
+    "rightsReserved": "Alle rechten voorbehouden.",
+    "termsOfService": "Servicevoorwaarden",
+    "privacyPolicy": "Privacybeleid"
+  },
+  "pages": {
+    "departments": {
+      "title": "Afdelingen",
+      "subtitle": "Toegang tot afdelingsspecifieke tools en resources"
+    },
+    "reporting": {
+      "title": "Rapportage",
+      "subtitle": "Toegang tot rapportagetools en dashboards"
+    },
+    "analytics": {
+      "title": "Analytics",
+      "subtitle": "Geavanceerde analytics en AI-gedreven inzichten"
+    },
+    "admin": {
+      "title": "Beheer",
+      "subtitle": "Beheertools en systeembeheer",
+      "noAccess": "Je hebt geen rechten om beheerfuncties te openen."
+    },
+    "start": {
+      "subtitle": "Welkom! Hier vind je je beschikbare tools en resources."
+    },
+    "dashboards": {
+      "subtitle": "Open en beheer alle rapportagedashboards. Wissel tussen grafiek- en tabelweergave.",
+      "searchPlaceholder": "Zoek dashboards...",
+      "addFavourite": "Toevoegen aan favorieten",
+      "removeFavourite": "Verwijderen uit favorieten",
+      "maxFavourites": "Maximaal {{count}} favorieten toegestaan",
+      "noFavourites": "Nog geen favoriete dashboards. Klik op het ster-icoon om een dashboard toe te voegen.",
+      "noResults": "Geen dashboards gevonden die overeenkomen met je criteria."
+    },
+    "common": {
+      "toolsTitle": "Tools",
+      "noResourcesFound": "Geen resources gevonden die overeenkomen met je zoekopdracht."
+    },
+    "finance": {
+      "title": "Finance afdeling",
+      "subtitle": "Financiele data, rapportages en tools voor de Finance afdeling",
+      "searchPlaceholder": "Zoek finance resources...",
+      "toolsTitle": "Finance tools en integraties"
+    },
+    "ops": {
+      "title": "Operations afdeling",
+      "subtitle": "Operationeel beheer, prestatiemetrics en tools voor Ops",
+      "searchPlaceholder": "Zoek operations resources...",
+      "toolsTitle": "Operations tools en integraties"
+    },
+    "marketing": {
+      "title": "Marketing afdeling",
+      "subtitle": "Marketing analytics, campagnes en klantinzichten voor Marketing",
+      "searchPlaceholder": "Zoek marketing resources...",
+      "toolsTitle": "Marketing tools en integraties"
+    },
+    "commerce": {
+      "title": "Commerce afdeling",
+      "subtitle": "Verkoopdata, productanalytics en commercetools voor de Commerce afdeling",
+      "searchPlaceholder": "Zoek commerce resources...",
+      "toolsTitle": "Commerce tools en integraties"
+    },
+    "facilities": {
+      "subtitle": "Facilitaire operatie, onderhoud en planningsworkflows",
+      "searchPlaceholder": "Zoek facilitaire resources..."
+    },
+    "hr": {
+      "subtitle": "People operations, staffing en HR-workflowtools",
+      "searchPlaceholder": "Zoek HR resources..."
+    },
+    "itDevelopment": {
+      "subtitle": "Development, infrastructuur en IT-tools voor IT & Development",
+      "searchPlaceholder": "Zoek IT & Development resources..."
+    },
+    "serviceCentre": {
+      "subtitle": "Klantenservicebeheer, supporttools en verkoopresources",
+      "searchPlaceholder": "Zoek servicecentrum resources...",
+      "toolsTitle": "Servicecentrum tools en integraties"
+    },
+    "hqExpansion": {
+      "title": "HQ-uitbreiding afdeling",
+      "subtitle": "Planning van HQ-uitbreiding, projectmanagement en locatieanalyse",
+      "searchPlaceholder": "Zoek HQ-uitbreidingsresources...",
+      "toolsTitle": "HQ-uitbreiding tools en integraties"
+    },
+    "jobControl": {
+      "subtitle": "Beheer achtergrondjobs, schema's en uitvoeringscapaciteit"
+    },
+    "dataPull": {
+      "title": "Data Pull",
+      "subtitle": "Upload en beheer externe gegevensbronnen",
+      "noAccess": "Je hebt geen toestemming om de data pull functies te gebruiken.",
+      "budgetPrognosis": {
+        "title": "Budget Prognose",
+        "description": "Upload begrote uren en personeelskosten per vestiging",
+        "uploadTitle": "Budget Prognose Uploaden",
+        "uploadSubtitle": "Upload een Excel-bestand (.xlsx) met begrote uren en personeelskosten per vestiging per dag.",
+        "selectFile": "Selecteer .xlsx bestand",
+        "upload": "Uploaden",
+        "uploading": "Bezig met uploaden...",
+        "uploadingProgress": "Bezig met uploaden... {{percent}}%",
+        "processing": "Verwerken...",
+        "uploadSuccess": "Upload succesvol afgerond",
+        "uploadError": "Upload mislukt",
+        "noFile": "Selecteer eerst een .xlsx bestand.",
+        "matchedVenues": "Gevonden vestigingen",
+        "unmatchedVenues": "Niet gevonden vestigingen",
+        "skippedVenues": "Overgeslagen vestigingen (buiten bereik)",
+        "rowsUpserted": "Verwerkte rijen",
+        "statusTitle": "Upload Status",
+        "lastUpload": "Laatste upload",
+        "fileName": "Bestandsnaam",
+        "uploadedAt": "Geüpload op",
+        "venueCoverage": "Vestiging Dekking",
+        "venueName": "Vestiging",
+        "rowCount": "Rijen",
+        "dateRange": "Datumbereik",
+        "totalRows": "Totaal rijen",
+        "noData": "Er zijn nog geen budget prognose gegevens geüpload.",
+        "back": "Terug naar Data Pull",
+        "statusMatched": "Gevonden",
+        "statusUnmatched": "Niet gevonden",
+        "statusSkipped": "Overgeslagen"
+      }
+    },
+    "jobs": {
+      "title": "Jobs",
+      "subtitle": "Beheer jobdefinities en templates",
+      "noPermission": "Je hebt geen rechten om jobs te bekijken.",
+      "create": "Job maken",
+      "searchPlaceholder": "Zoek jobs op naam of type..."
+    },
+    "runs": {
+      "title": "Runs",
+      "subtitle": "Bekijk jobuitvoering en logs",
+      "noPermission": "Je hebt geen rechten om job-runs te bekijken.",
+      "searchPlaceholder": "Zoek op JobRunId, CorrelationId of foutmelding..."
+    },
+    "capacity": {
+      "title": "Capaciteit",
+      "subtitle": "Monitor en beheer jobuitvoeringscapaciteit",
+      "noPermission": "Je hebt geen rechten om capaciteit te bekijken."
+    },
+    "schedules": {
+      "title": "Schema's",
+      "noPermission": "Je hebt geen rechten om schema's te bekijken.",
+      "searchPlaceholder": "Zoek schema's..."
+    },
+    "sessions": {
+      "noPermission": "Je hebt geen rechten om sessies te bekijken."
+    },
+    "roles": {
+      "noPermission": "Je hebt geen rechten om rollen te bekijken."
+    },
+    "users": {
+      "noPermission": "Je hebt geen rechten om gebruikers te bekijken.",
+      "email": "E-mail",
+      "displayName": "Weergavenaam",
+      "user": "Gebruiker",
+      "department": "Afdeling",
+      "jobTitle": "Functietitel",
+      "status": "Status",
+      "active": "Actief",
+      "inactive": "Inactief",
+      "roles": "Rollen",
+      "dataScope": "Gegevensbereik",
+      "dashboards": "Dashboards",
+      "lastLogin": "Laatste login",
+      "actions": "Acties",
+      "notSet": "Niet ingesteld",
+      "never": "Nooit",
+      "dataScopeDashboards": "Gegevensbereik / Dashboards",
+      "fullAccess": "Volledige toegang",
+      "notRestricted": "Niet beperkt",
+      "notRestrictedFromRoles": "Niet beperkt (uit rollen)",
+      "scopeRestrictionsCount": "{{n}} bereikbeperking(en)",
+      "allDepartmentsItDev": "Alle afdelingen (IT & Development)",
+      "noDepartmentAssigned": "Geen afdeling toegewezen",
+      "departmentOnly": "Alleen {{dept}}",
+      "userIsActive": "Gebruiker is actief",
+      "assignedDepartment": "Toegewezen afdeling",
+      "selectDepartment": "Selecteer afdeling",
+      "none": "Geen",
+      "entraDepartment": "Entra-afdeling",
+      "roleAssignments": "Roltoewijzingen",
+      "selectRoleToAssign": "Selecteer een rol om toe te wijzen",
+      "assign": "Toewijzen",
+      "noRolesAssigned": "Geen rollen toegewezen",
+      "removeRoleConfirm": "Rol \"{{role}}\" van deze gebruiker verwijderen?",
+      "permissionsOversight": "Rechten (overzicht)",
+      "permissionsFromRoles": "{{count}} recht(en) uit {{roles}} rol(len)",
+      "noPermissionsAssignRoles": "Geen rechten (wijs hierboven rollen toe)",
+      "noPermissionsGrantedYet": "Nog geen rechten toegekend. Wijs rollen toe om rechten te geven.",
+      "dataScopeDashboardAccess": "Gegevensbereik en dashboardtoegang",
+      "dataScopeDescription": "Welke gegevens deze gebruiker kan zien op dashboards en voor welke vestigingen. Dashboardtoegang wordt beperkt door toegewezen afdeling; IT & Development heeft volledige toegang.",
+      "dataScopeLabel": "Gegevensbereik (vestigingen, landen, regio's)",
+      "reportingDashboards": "Rapportage-dashboards",
+      "venuesCount": "{{n}} vestiging(en)",
+      "countriesCount": "{{n}} land(en)",
+      "regionsCount": "{{n}} regio('s)",
+      "moreRoles": "+{{n}} meer",
+      "failedToLoad": "Gegevens laden mislukt. Controleer je rechten.",
+      "failedToUpdate": "Gebruiker bijwerken mislukt",
+      "failedToAssignRole": "Rol toewijzen mislukt",
+      "failedToRemoveRole": "Rol verwijderen mislukt",
+      "userDetailsTitle": "Gebruikersgegevens",
+      "enterDisplayName": "Voer weergavenaam in"
+    },
+    "profile": {
+      "myProfile": "Mijn profiel",
+      "subtitle": "Bekijk je accountinformatie, rollen en rechten",
+      "refresh": "Vernieuwen",
+      "refreshSession": "Sessie vernieuwen",
+      "activeAccount": "Actief account",
+      "userId": "Gebruikers-ID",
+      "entraDepartment": "Entra-afdeling",
+      "entraJobTitle": "Entra-functietitel",
+      "notSetInEntra": "Niet ingesteld in Entra ID",
+      "profileExpires": "Profiel verloopt",
+      "accountStatus": "Accountstatus",
+      "active": "Actief",
+      "inactive": "Inactief",
+      "rolesTitle": "Rollen",
+      "rolesAssigned": "{{count}} rol(len) toegewezen",
+      "noRolesAssigned": "Geen rollen toegewezen",
+      "contactAdmin": "Neem contact op met een beheerder om toegang aan te vragen.",
+      "fromGroup": "Via groep",
+      "direct": "Direct",
+      "department": "Afdeling:",
+      "na": "N.v.t.",
+      "scopeRestrictions": "Scopebeperkingen:",
+      "countries": "Landen:",
+      "venues": "Locaties:",
+      "regions": "Regio's:",
+      "permissionsTitle": "Rechten",
+      "permissionsGrantedSummary": "{{permissions}} rechten toegekend via {{roles}} rol(len)",
+      "noPermissionsGranted": "Geen rechten toegekend",
+      "permissionsThroughRoles": "Rechten toegekend via je {{count}} rol(len)",
+      "permissionCount": "{{count}} recht(en)",
+      "availableThrough": "Beschikbaar via:",
+      "moreRoles": "+{{count}} extra rol(len)",
+      "permissionsAssignedThroughRoles": "Rechten worden via rollen toegekend.",
+      "accessScopeTitle": "Toegangsscope",
+      "accessScopeDescription": "Geografische en organisatorische beperkingen op je toegang",
+      "countriesList": "Landen",
+      "venuesList": "Locaties",
+      "regionsList": "Regio's",
+      "profileDetailsTitle": "Profieldetails",
+      "profileDetailsDescription": "Technische informatie over je toegangsprofiel",
+      "policyVersion": "Beleidsversie",
+      "computedAt": "Berekend op",
+      "expiresAt": "Verloopt op",
+      "permissionActions": {
+        "read": "Bekijken en openen",
+        "create": "Nieuw aanmaken",
+        "update": "Bestaande wijzigen",
+        "delete": "Verwijderen",
+        "manageRoles": "Rollen toewijzen en verwijderen",
+        "managePermissions": "Rechten configureren"
+      },
+      "permissionResources": {
+        "roles": "gebruikersrollen en configuraties",
+        "users": "gebruikersaccounts en profielen",
+        "permissions": "rechtendefinities",
+        "departments": "afdelingsconfiguraties",
+        "dashboards": "dashboarddata en visualisaties",
+        "kpis": "key performance indicators",
+        "reports": "rapporten en exports",
+        "audit": "auditlogs en beveiligingsgebeurtenissen"
+      },
+      "resourceNames": {
+        "roles": "Rollenbeheer",
+        "users": "Gebruikersbeheer",
+        "permissions": "Rechtenbeheer",
+        "departments": "Afdelingsbeheer",
+        "dashboards": "Dashboards",
+        "kpis": "KPI's en analytics",
+        "reports": "Rapporten en exports",
+        "audit": "Auditlogs",
+        "admin": "Admin (sessies, locaties, jobbeheer, scope)",
+        "workforce": "Workforce",
+        "facilitiesInsights": "Facilitair inzicht",
+        "opsFacilitiesInsights": "Ops facilitair inzicht",
+        "kanban": "Kanban",
+        "facilitiesMatrix": "Facilitair matrix",
+        "facilitiesTickets": "Facilitair tickets",
+        "opsFacilitiesTicketing": "Ops facilitair ticketing",
+        "dataPull": "Data Pull"
+      },
+      "permissionCategories": {
+        "admin": "Admin & RBAC",
+        "data": "Data & rapportage",
+        "departmental": "Afdeling / operatie",
+        "ops": "Ops",
+        "facilities": "Facilitair",
+        "other": "Overig"
+      },
+      "appDepartments": "App-afdelingen",
+      "noAppDepartments": "Geen app-afdelingen toegewezen"
+    },
+    "budgetting": {
+      "title": "Budgetting App",
+      "subtitle": "Uitgebreide budgettools voor financiele planning"
+    },
+    "ideas": {
+      "title": "Ideeenbord",
+      "backToItDev": "Terug naar IT & Development",
+      "searchPlaceholder": "Zoek ideeen..."
+    },
+    "design": {
+      "title": "Design",
+      "subtitle": "Designtools en resources voor marketingmateriaal"
+    },
+    "facilitiesTickets": {
+      "title": "Ticketconsole"
+    },
+    "opsFacilitiesTicketing": {
+      "title": "Facilitair ticketing"
+    },
+    "brandPortalManager": {
+      "title": "Brand Portal Manager"
+    },
+    "brandingStudio": {
+      "title": "Branding Studio"
+    },
+    "brandShopManagement": {
+      "title": "Brand Shop Management"
+    },
+    "financeKanban": {
+      "allStreamsLabel": "Alle Finance",
+      "backToFinance": "Terug naar Finance"
+    },
+    "opsKanban": {
+      "allStreamsLabel": "Alle Ops",
+      "backToOps": "Terug naar Ops"
+    },
+    "hrKanban": {
+      "allStreamsLabel": "Alle HR",
+      "backToHr": "Terug naar HR"
+    },
+    "itKanban": {
+      "allStreamsLabel": "Alle IT & Development",
+      "backToIt": "Terug naar IT & Development"
+    },
+    "facilitiesKanban": {
+      "allStreamsLabel": "Alle Faciliteiten",
+      "backToFacilities": "Terug naar Faciliteiten"
+    },
+    "facilitiesOverview": {
+      "openTickets": "Open tickets (peildatum)"
+    },
+    "assetIntelligence": {
+      "repeatIssueIndex": "Herhaalprobleem-index"
+    },
+    "financials": {
+      "averageCostPerTicket": "Gemiddelde kosten per ticket"
+    },
+    "preventiveAnalytics": {
+      "onTimeCompletionRate": "Op tijd afgerond percentage"
+    },
+    "slaPerformance": {
+      "slaBreachesOpen": "SLA-overschrijdingen (open)"
+    },
+    "kitchenEfficiency": {
+      "title": "Kitchen Efficiency Dashboard",
+      "subtitle": "Monitor servicetijden, orderdoorvoer en keukenprestatie-metrics"
+    }
+  },
+  "legal": {
+    "lastUpdated": "Laatst bijgewerkt",
+    "returnHome": "Terug naar home",
+    "terms": {
+      "title": "Servicevoorwaarden"
+    },
+    "privacy": {
+      "title": "Privacybeleid"
+    }
+  },
+  "navigation": {
+    "start": "Start",
+    "faq": "FAQ",
+    "manuals_and_guidelines": "Handleidingen en richtlijnen",
+    "brand_portal": "Brand portal",
+    "brand_store": "Brand store",
+    "reporting": "Rapportage",
+    "dashboards": "Dashboards",
+    "reports": "Rapporten",
+    "data_pull": "Data-export",
+    "analytics": "Analytics",
+    "ai_analytics": "AI-analytics",
+    "actionable_insights": "Actiegerichte inzichten",
+    "departments": "Afdelingen",
+    "finance": "Finance",
+    "hr": "HR",
+    "it_and_development": "IT & Development",
+    "ops": "Ops",
+    "facilities": "Facilitair",
+    "marketing": "Marketing",
+    "commerce": "Commercie",
+    "service_centre_sales": "Servicecentrum/Verkoop",
+    "hq_expansion": "HQ-uitbreiding",
+    "admin": "Beheer",
+    "role_management": "Rollenbeheer",
+    "user_management": "Gebruikersbeheer",
+    "venue_management": "Locatiebeheer",
+    "job_control": "Jobbeheer",
+    "jobs": "Jobs",
+    "schedules": "Schema's",
+    "runs": "Runs",
+    "capacity": "Capaciteit",
+    "session_management": "Sessiebeheer",
+    "kanban_board": "Kanban-bord",
+    "tickets": "Tickets",
+    "preventive_tasks": "Preventieve taken",
+    "matrix": "Matrix",
+    "contract_register": "Contractenregister",
+    "invoice_router": "Factuurrouter",
+    "collapseSubmenu": "Submenu inklappen",
+    "expandSubmenu": "Submenu uitklappen"
+  },
+  "contracts": {
+    "title": "Contractenregister",
+    "upload_contract": "Contract uploaden",
+    "search_placeholder": "Zoek contracten...",
+    "filter_status": "Status",
+    "filter_renewal_type": "Verlengingstype",
+    "filter_expiring_within": "Verloopt binnen",
+    "all": "Alle",
+    "status_processing": "Verwerken",
+    "status_active": "Actief",
+    "status_expired": "Verlopen",
+    "status_terminated": "Beëindigd",
+    "renewal_silent": "Stilzwijgend",
+    "renewal_manual": "Handmatig",
+    "renewal_none": "Geen",
+    "renewal_unknown": "Onbekend",
+    "days_30": "30 dagen",
+    "days_60": "60 dagen",
+    "days_90": "90 dagen",
+    "col_title": "Titel",
+    "col_parties": "Partijen",
+    "col_status": "Status",
+    "col_signed_date": "Ondertekeningsdatum",
+    "col_expiration_date": "Verloopdatum",
+    "col_renewal_type": "Verlengingstype",
+    "col_days_until_expiry": "Dagen tot verloop",
+    "col_extraction_status": "Extractiestatus",
+    "extraction_pending": "In wachtrij",
+    "extraction_running": "Bezig",
+    "extraction_completed": "Voltooid",
+    "extraction_failed": "Mislukt",
+    "detail_overview": "Overzicht",
+    "detail_parties": "Partijen",
+    "detail_document": "Document",
+    "detail_notes": "Notities",
+    "detail_audit_log": "Auditlogboek",
+    "signed_date": "Ondertekeningsdatum",
+    "effective_date": "Ingangsdatum",
+    "expiration_date": "Verloopdatum",
+    "renewal_type": "Verlengingstype",
+    "cancellation_notice_days": "Opzegtermijn (dagen)",
+    "cancellation_terms": "Opzegvoorwaarden",
+    "tags": "Labels",
+    "description": "Beschrijving",
+    "add_party": "Partij toevoegen",
+    "remove_party": "Partij verwijderen",
+    "party_name": "Partijnaam",
+    "party_role": "Rol",
+    "party_side": "Zijde",
+    "our_entity": "Onze organisatie",
+    "counterparty": "Tegenpartij",
+    "other": "Overig",
+    "representative_name": "Naam vertegenwoordiger",
+    "representative_email": "E-mail",
+    "representative_phone": "Telefoon",
+    "download_pdf": "PDF downloaden",
+    "re_extract": "Opnieuw extraheren",
+    "add_note": "Notitie toevoegen",
+    "delete_contract": "Contract verwijderen",
+    "confirm_delete": "Weet u zeker dat u dit contract wilt verwijderen?",
+    "confirm_remove_party": "Weet u zeker dat u deze partij wilt verwijderen?",
+    "upload_title": "Contract uploaden",
+    "upload_drop_zone": "Sleep een PDF hierheen, of klik om te selecteren",
+    "upload_file_label": "Contract-PDF",
+    "upload_title_label": "Titel",
+    "upload_description_label": "Beschrijving (optioneel)",
+    "upload_submit": "Uploaden",
+    "upload_max_size": "Maximale bestandsgrootte: 20MB",
+    "upload_pdf_only": "Alleen PDF-bestanden worden geaccepteerd",
+    "tabs": {
+      "register": "Register",
+      "actionCenter": "Actiecentrum",
+      "insights": "Inzichten"
+    },
+    "queue": {
+      "expiring": "Binnenkort verlopend",
+      "expiringDesc": "Actieve contracten die binnen 90 dagen verlopen",
+      "extractionFailed": "Extractie mislukt",
+      "extractionFailedDesc": "Contracten waarbij AI-extractie niet is gelukt",
+      "missingFields": "Ontbrekende velden",
+      "missingFieldsDesc": "Contracten zonder ondertekeningsdatum, verloopdatum of verlengingstype",
+      "needsReview": "Beoordeling nodig",
+      "needsReviewDesc": "Contracten die nog worden verwerkt of wachten op extractie",
+      "allClear": "Alle contracten zijn in orde — niets vereist aandacht.",
+      "summary": "{{count}} contract(en) vereisen aandacht",
+      "emptyTitle": "Alles in orde",
+      "emptyDesc": "Geen contracten in deze wachtrij op dit moment."
+    },
+    "kpi": {
+      "activeContracts": "Actieve contracten",
+      "expiring30": "Verloopt binnen 30 dagen",
+      "expiring90": "Verloopt binnen 90 dagen",
+      "extractionRate": "Extractiesucces",
+      "renewalRisk": "Stilzwijgende verlengingen",
+      "extractionFailed": "Extractie mislukt",
+      "count": "Aantal"
+    },
+    "insights": {
+      "subtitle": "Belangrijke statistieken en verdelingen van uw contractenportefeuille.",
+      "statusDistribution": "Statusverdeling",
+      "statusDistributionDesc": "Verdeling van alle contracten op huidige status",
+      "renewalDistribution": "Verdeling verlengingstype",
+      "renewalDistributionDesc": "Actieve contracten gegroepeerd op verlengingsmechanisme",
+      "noData": "Geen gegevens beschikbaar"
+    }
+  },
+  "invoiceRouter": {
+    "title": "Factuurrouter",
+    "tabs": {
+      "queue": "Wachtrij",
+      "history": "Geschiedenis",
+      "config": "Configuratie"
+    },
+    "health": {
+      "title": "Pijplijnstatus",
+      "totalTickets": "Totaal tickets",
+      "totalAttachments": "Totaal bijlagen",
+      "pendingReview": "In afwachting van beoordeling",
+      "lastSync": "Laatste synchronisatie"
+    },
+    "queue": {
+      "title": "Beoordelingswachtrij",
+      "subtitle": "Facturen die handmatige beoordeling of routeringsbeslissingen vereisen.",
+      "empty": "Geen items in de wachtrij.",
+      "filterStatus": "Filter op status",
+      "allStatuses": "Alle statussen",
+      "columns": {
+        "file": "Bestand",
+        "ticket": "Ticket",
+        "sender": "Afzender",
+        "supplier": "Leverancier",
+        "entity": "Entiteit",
+        "type": "Type",
+        "confidence": "Vertrouwen",
+        "status": "Status",
+        "destination": "Bestemming",
+        "created": "Aangemaakt",
+        "actions": "Acties"
+      },
+      "resolve": "Oplossen",
+      "resolveDialog": {
+        "title": "Wachtrijitem oplossen",
+        "action": "Actie",
+        "approved": "Goedkeuren",
+        "rerouted": "Omleiden",
+        "skipped": "Overslaan",
+        "retried": "Opnieuw proberen",
+        "overrideEntity": "Entiteit overschrijven",
+        "overrideEmail": "E-mail overschrijven",
+        "notes": "Notities",
+        "submit": "Verzenden",
+        "cancel": "Annuleren"
+      }
+    },
+    "history": {
+      "title": "Ticketgeschiedenis",
+      "subtitle": "Alle verwerkte Zoho Desk tickets.",
+      "empty": "Nog geen tickets verwerkt.",
+      "columns": {
+        "zohoId": "Zoho ID",
+        "subject": "Onderwerp",
+        "sender": "Afzender",
+        "status": "Status",
+        "attachments": "Bijlagen",
+        "threads": "Threads",
+        "created": "Aangemaakt"
+      }
+    },
+    "config": {
+      "title": "Routeringsconfiguratie",
+      "subtitle": "Beheer entiteitsroutering en leverancierspatroonoverschrijvingen.",
+      "entities": {
+        "title": "Entiteitsroutering",
+        "subtitle": "Koppel entiteitsnamen aan bestemmings-e-mailadressen.",
+        "empty": "Geen entiteitsrouteringsregels geconfigureerd.",
+        "add": "Entiteit toevoegen",
+        "columns": {
+          "entityName": "Entiteitsnaam",
+          "email": "Bestemmings-e-mail",
+          "country": "Land",
+          "active": "Actief",
+          "actions": "Acties"
+        }
+      },
+      "patterns": {
+        "title": "Leverancierspatronen",
+        "subtitle": "Overschrijf entiteitsroutering op basis van leveranciersnaampatronen.",
+        "empty": "Geen leverancierspatronen geconfigureerd.",
+        "add": "Patroon toevoegen",
+        "columns": {
+          "pattern": "Leverancierspatroon",
+          "matchType": "Match type",
+          "overrideEntity": "Overschrijf entiteit",
+          "active": "Actief",
+          "actions": "Acties"
+        }
+      },
+      "edit": "Bewerken",
+      "delete": "Verwijderen",
+      "save": "Opslaan",
+      "cancel": "Annuleren"
+    }
+  },
+  "finance": {
+    "title": "Financieel — Exact Online",
+    "subtitle": "Crediteuren- en debiteurenanalyse, veroudering en betalingsplanning",
+    "allDivisions": "Alle administraties",
+    "noTransactions": "Geen transacties gevonden.",
+    "tabs": {
+      "creditors": "Crediteuren",
+      "debtors": "Debiteuren",
+      "aging": "Veroudering",
+      "paymentPlan": "Betaalplan"
+    },
+    "columns": {
+      "division": "Administratie",
+      "code": "Code",
+      "name": "Naam",
+      "vat": "BTW-nummer",
+      "city": "Plaats",
+      "country": "Land",
+      "status": "Status",
+      "blocked": "Geblokkeerd",
+      "openBalance": "Open saldo",
+      "transactions": "Transacties",
+      "total": "Totaal",
+      "currency": "Valuta",
+      "amount": "Bedrag",
+      "oldestOpenDate": "Oudste open",
+      "latestDate": "Laatste datum",
+      "latestInvoice": "Laatste factuur #"
+    },
+    "intercompany": {
+      "all": "Alle",
+      "exclude": "Excl. IC",
+      "only": "Alleen IC"
+    },
+    "statusLabel": {
+      "A": "Actief",
+      "C": "Klant",
+      "P": "Prospect",
+      "S": "Verdacht"
+    },
+    "statusTooltip": "Exact Online relatiestatus: A = Actief, C = Klant, P = Prospect, S = Verdacht",
+    "totalRow": "Totaal",
+    "creditors": {
+      "title": "Crediteurenlijst",
+      "subtitle": "Alle leveranciersrekeningen uit Exact Online met openstaande saldi.",
+      "transactionDetails": "Transactiedetails"
+    },
+    "debtors": {
+      "title": "Debiteurenlijst",
+      "subtitle": "Alle klantrekeningen uit Exact Online met openstaande saldi.",
+      "transactionDetails": "Transactiedetails"
+    },
+    "aging": {
+      "title": "Verouderingsanalyse",
+      "subtitle": "Openstaande facturen met vervaldatums en dagen achterstallig.",
+      "payables": "Crediteuren",
+      "receivables": "Debiteuren",
+      "daysOverdue": "Dagen achterstallig"
+    },
+    "paymentPlan": {
+      "title": "Wekelijks betaalplan",
+      "subtitle": "Openstaande crediteurenfacturen gegroepeerd per vervaldatumweek. Selecteer items voor een betaalrun.",
+      "week": "Week",
+      "invoice": "Factuur #",
+      "description": "Omschrijving",
+      "dueDate": "Vervaldatum",
+      "yourRef": "Uw referentie",
+      "totalOpen": "Totaal openstaand",
+      "selected": "Geselecteerd voor betaling",
+      "selectedTotal": "Geselecteerd bedrag",
+      "exportSelected": "Selectie exporteren"
+    }
+  }
+}

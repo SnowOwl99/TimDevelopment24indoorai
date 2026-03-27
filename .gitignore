@@ -1,0 +1,93 @@
+# Environment files
+.env
+.env.*
+**/.env
+**/.env.*
+.env.local
+.env.*.local
+!.env.example
+!**/.env.example
+env/dev/*.env
+env/staging/*.env
+env/prod/*.env
+**/oauth-tokens.json
+
+# Dependencies
+node_modules/
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+ENV/
+.venv
+
+# Build outputs
+dist/
+build/
+*.egg-info/
+.next/
+.next-dev/
+.turbo/
+.vercel/
+out/
+*.tsbuildinfo
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+*.log.*
+.eslintcache
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+.terraform.lock.hcl
+
+# Docker
+docker-compose.override.yml
+.buildx-cache-l2/
+
+# Testing
+.coverage
+.pytest_cache/
+htmlcov/
+.tox/
+
+# Misc
+*.tmp
+*.bak
+*.cache
+
+# Database scripts (local development)
+L5_runtime/L5a_DB/
+
+# Large binaries
+*.zip
+*.psd
+*.mp4
+*.mov
+*.ai
+*.ttf
+*.otf
+*.pdf
+*.xlsx
+
+# Mockup assets (non-technical design files)
+Mockup/
+Mockup/**
+

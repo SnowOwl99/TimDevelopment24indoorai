@@ -1,0 +1,39 @@
+---
+description: Cursor model selection guidance — which AI model to use for which task type
+globs: 
+alwaysApply: true
+---
+
+# Model Selection
+
+Cursor offers multiple models. Choose based on the task, balancing intelligence, speed, and cost.
+
+## Recommended Defaults
+
+| Task | Recommended Model | Why |
+|------|-------------------|-----|
+| **Day-to-day coding** (edits, features, refactors) | Claude 4.6 Opus / Sonnet | Best coding models, deep reasoning |
+| **Quick fixes** (typos, small edits, renames) | Claude 4.5 Haiku or GPT-5 Mini | Fast, cheap, sufficient for simple changes |
+| **Large codebase exploration** (architecture review, multi-file analysis) | Claude 4.6 Opus (1M context) or Gemini 3.1 Pro (1M) | Extended context window for reading many files |
+| **Complex architecture decisions** | Claude 4.6 Opus | Deepest reasoning capability |
+| **Bulk generation** (boilerplate, repetitive patterns, test stubs) | Claude 4.5 Haiku or GPT-5 Fast | Cost-efficient for mechanical work |
+| **Documentation writing** | Claude 4.6 Sonnet or GPT-5 | Strong prose quality |
+
+## Context Window Strategy
+
+- **Under 200k tokens** (most tasks): any model works, pick by task type above
+- **Large refactors spanning 10+ files**: prefer 1M context models (Claude 4.5 Sonnet 1M, Gemini 3.1 Pro) to avoid losing context mid-task
+- **Single-file edits, utility creation, docs updates**: low context sensitivity — use faster/cheaper models
+
+## Multi-Agent / Subagent Selection
+
+When the **orchestrator** (e.g. Auto) spawns subagents: see **subagents.mdc** for when to use subagents and how to describe tasks. **Model selection for each subagent** is set in the subagent file: the **`model` field in `.cursor/agents/*.md`** (`fast`, `inherit`, or a specific model ID) per [Cursor Subagents](https://cursor.com/docs/subagents). The Task tool’s per-call model param is often ignored. The orchestrator chooses which subagent to invoke (and thus which model) per the rules (e.g. plan bulletproof review → invoke three subagents that are each configured with a different model in their file). For typical subtasks:
+- Use `fast` model for straightforward, tightly-scoped subtasks (search, simple edits)
+- Default model for anything requiring reasoning across multiple files or architectural decisions
+- Never use expensive models for simple grep/read operations
+
+## Cost Awareness
+
+- Premium models (Claude 4.6 Opus, GPT-5.4) should be reserved for tasks where their extra capability actually matters
+- For iterative trial-and-error work (debugging CSS, tweaking configs), cheaper models save budget without quality loss
+- When reviewing a model's output, if it's clearly sufficient for the task, don't re-run with a more expensive model

@@ -1,0 +1,71 @@
+---
+description: Layer map (L2–L6, L5a/L5b/L5c/L5f), hard routing rules, S2S auth whitelist, and key doc links for 24Indoor.AI
+globs:
+alwaysApply: true
+---
+
+# 24Indoor.AI — Architecture
+
+24Indoor.AI is a multi-layered internal platform for 24 Indoor's operations (HR, Finance, Facilities, Ops). It uses a strict layered architecture with clear separation of concerns, a single gateway choke point, and job-backed async processing for heavy work.
+
+## Layer Map
+
+**Application components**
+
+```
+L2_frontend      Next.js (TypeScript)     UI, dashboards, forms
+L3_gateway       Express (TypeScript)     Auth, authz, routing, S2S tokens
+L4a_app_services FastAPI (Python)         Business logic, domain API
+L4b_data_access  FastAPI (Python)         Upstream API access, normalization
+L4c_audit_viewer FastAPI (Python)         Read-only audit access
+L5d_workers      Python                   Background jobs (async processing)
+L5e_scheduler    Python                   Job scheduling / triggers
+L6_aggregator    FastAPI (Python)         External DB access (Aggregator + LucaNet)
+```
+
+**Data & runtime (Azure managed)**
+
+```
+L5a_app_db       Azure SQL                App database (state, jobs, KPIs, schedules; read/write: L4a, L5d; read-only: L5e)
+L5b_redis        Azure Cache for Redis    Cache + session store (L4a, L4b, L5d; L3 uses L4a for session, not Redis directly)
+L5c_service_bus  Azure Service Bus        Job queue (enqueue: L4a, L5e; consume: L5d only)
+L5f_blob_storage Azure Blob               Binary object storage (direct access: L4a, L5d per ADR-0018)
+```
+
+## Hard Routing Rules
+
+1. L2 never calls L4, L5, or databases directly.
+2. L2 talks only to L3 via `/api/*`, `/admin/*`, `/auth/*`.
+3. L3 is the **only** public API surface.
+4. L4a calls upstream APIs only via L4b — never directly.
+5. L5d workers call external APIs only via L4b.
+6. L5d workers may access internal Azure services directly (Blob, Document Intelligence, Azure OpenAI / Foundry) per ADR-0018.
+7. L3 owns identity responsibilities (Entra token validation, Graph profile, sessions).
+8. L4 services never validate Entra tokens.
+
+## S2S Authentication
+
+Internal endpoints between L3 → L4a require an `X-Internal-Token` header. When adding new API domains, you must add the endpoint prefix to the whitelist in `L3_gateway/src/clients/base-client.ts`.
+
+## Key Reference Documents
+
+| Document | Path |
+|----------|------|
+| System Architecture | `docs/architecture/SAD.md` |
+| Design Principles | `docs/architecture/engineering-practice/design-principles.md` |
+| Coding Principles | `docs/architecture/engineering-practice/coding-principles.md` |
+| Module Network | `docs/architecture/core-boundary/module-network.md` |
+| Routing Policy | `docs/architecture/core-boundary/routing-policy.md` |
+| Routing Matrix | `docs/architecture/core-boundary/routing-matrix.md` |
+| Agent Rules | `docs/architecture/_drawer/agent-implementation-rules.md` |
+| API Structure | `docs/architecture/core-boundary/api-structure.md` |
+| DB Schema Ref | `docs/architecture/data-scope-schema/database-schema-reference.md` |
+| Endpoint Map | `docs/architecture/data-scope-schema/endpoint-usage-map.md` |
+| Permission Map | `docs/architecture/security-identity-access/permission-mappings.md` |
+| ADRs | `docs/adrs/ADR-*.md` |
+| Frontend UX | `docs/architecture/engineering-practice/frontend-ux-principles.md` |
+| Devlogs | `docs/devlogs/YYYY-MM-DD-<slug>.md` |
+| AG Charts Options API | https://www.ag-grid.com/charts/options/ |
+| AG Charts Maps Topology | https://www.ag-grid.com/charts/react/map-topology/ |
+| AG Charts Maps Markers | https://www.ag-grid.com/charts/react/map-markers/ |
+| AG Charts Maps Shapes | https://www.ag-grid.com/charts/react/map-shapes/ |

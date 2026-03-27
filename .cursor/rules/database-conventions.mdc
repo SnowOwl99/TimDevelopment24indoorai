@@ -1,0 +1,14 @@
+---
+description: Database naming conventions and constraint rules for SQL Server
+globs: **/*.sql,**/models/database/**,**/schemas/**
+alwaysApply: false
+---
+
+# Database Conventions
+
+- All business data lives in named schemas (e.g., `workforce`, `invoices`, `contracts`), not in `dbo`.
+- PascalCase for table and column names (SQL Server convention).
+- Every table has `CreatedAt DATETIME2 DEFAULT GETUTCDATE()` and (where applicable) `UpdatedAt DATETIME2`.
+- Use unique constraints to enforce business key deduplication.
+- For every sync table, keep aligned: DB unique constraints, worker dedupe key, worker MERGE ON key, setup SQL scripts.
+- For large syncs (10K+ rows), use staging + chunked MERGE and index the staging join key; see **large-data-and-sync-jobs.mdc**.

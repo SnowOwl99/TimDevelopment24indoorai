@@ -1,0 +1,32 @@
+---
+description: When to use browser (client) caching vs Redis (server) caching; reference for high-request or expensive data. See docs/architecture/caching-audit.md for concrete findings.
+globs: L2_frontend/**/*.tsx,L4_services/**/*.py
+alwaysApply: false
+---
+
+# Caching Guidance
+
+## When to consider caching
+
+- **Same data requested often** (e.g. reference lists: users, roles, permissions, venues, SpendCloud administrations).
+- **Polling or refetch on focus** without a good reason to always hit the server.
+- **Heavy or expensive queries** (aggregations, joins, external service calls) that don’t need to be real-time.
+
+## Browser (client-side) caching
+
+- **Use React Query** for list/read APIs in the L2 frontend. We already have `QueryProvider` with `staleTime: 5 * 60 * 1000` and `refetchOnWindowFocus: false`.
+- Prefer **stable query keys** (e.g. `['admin', 'venue-refs', 'users']`) so multiple pages can share the same cache.
+- Good for: reference data (users, roles, permissions, departments, venue dropdowns, entity configs, SpendCloud admin list), profile data, dashboard filters.
+- Avoid caching: auth/session checks that must be fresh; one-off mutations; data that changes every second (use short `staleTime` or no cache).
+
+## Redis (server-side) caching
+
+- Use in **L4a** or **L4b** when the same expensive result is used by many users or many requests (e.g. list of SpendCloud administrations, roles list, venue list, aggregator responses).
+- **TTL:** 1–2 min for frequently changing data (e.g. job runs list); 5–15 min for reference data (roles, permissions, administrations).
+- **Invalidate** on write: when roles/permissions/venues/administrations are created/updated/deleted, clear the relevant cache keys.
+- We already use Redis for: L4a venue access (office/venue IDs per user), L4a job live workers, L4b aggregator (venues/distinct, revenue endpoints). See `docs/architecture/caching-audit.md` for full list and candidates.
+
+## Reference
+
+- **Full audit and recommendations:** `docs/architecture/caching-audit.md`
+- **Large data / sync jobs:** `.cursor/rules/large-data-and-sync-jobs.mdc` (staging, MERGE, bulk — different from request caching).

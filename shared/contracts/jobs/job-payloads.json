@@ -1,0 +1,28 @@
+{
+  "jobTypes": {
+    "compute_kpi": {
+      "description": "Compute KPI values",
+      "payload": {
+        "kpi_id": "string",
+        "time_range": {
+          "start": "datetime",
+          "end": "datetime"
+        }
+      }
+    },
+    "generate_export": {
+      "description": "Generate data export",
+      "payload": {
+        "export_type": "string",
+        "filters": {}
+      }
+    },
+    "refresh_materialized_kpis": {
+      "description": "Refresh materialized KPI views",
+      "payload": {
+        "kpi_ids": ["string"]
+      }
+    }
+  }
+}
+

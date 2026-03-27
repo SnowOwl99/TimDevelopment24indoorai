@@ -1,0 +1,45 @@
+[project]
+name = "l4a-app-services"
+version = "1.0.0"
+description = "24Indoor.AI App Services"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.104.0",
+    "uvicorn[standard]>=0.24.0",
+    "pydantic>=2.0.0",
+    "pydantic-settings>=2.0.0",
+    "sqlalchemy>=2.0.0",
+    "pyodbc>=5.0.0",  # SQL Server driver
+    "redis>=5.0.0",
+    "azure-servicebus>=7.11.0",
+    "azure-storage-blob>=12.25.0",
+    "httpx>=0.25.0",  # HTTP client for L4b calls
+    "croniter>=2.0.0",  # Cron expression parsing
+    "pytz>=2023.3",  # Timezone support
+    "openpyxl>=3.1.0",  # Excel file parsing for data-pull uploads
+    "python-multipart>=0.0.6",  # Required by FastAPI for File/UploadFile endpoints
+    "azure-ai-documentintelligence>=1.0.0",  # Contract text extraction
+    "openai>=1.0.0",  # LLM-based contract field extraction via Azure OpenAI
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4.0",
+    "pytest-asyncio>=0.21.0",
+    "ruff>=0.1.0",
+    "mypy>=1.7.0",
+]
+
+[build-system]
+requires = ["setuptools>=65.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.mypy]
+python_version = "3.11"
+warn_return_any = true
+warn_unused_configs = true
+

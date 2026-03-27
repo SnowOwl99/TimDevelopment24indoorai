@@ -1,0 +1,40 @@
+---
+description: Documentation update requirements, commit message format, and devlog rules
+globs: 
+alwaysApply: false
+---
+
+# Documentation Requirements
+
+Any change that touches endpoint behavior, table constraints, or worker merge keys must update:
+
+- `docs/architecture/data-scope-schema/endpoint-usage-map.md`
+- `docs/architecture/data-scope-schema/database-schema-reference.md`
+- `docs/architecture/_drawer/api-contracts/coverage-status.md`
+
+Any change that adds or modifies permissions must update:
+
+- `docs/architecture/security-identity-access/permission-mappings.md`
+
+Every code or database change must be recorded in a devlog:
+
+- `docs/devlogs/YYYY-MM-DD-<slug>.md`
+
+The versioning file (`versioning.md`) derives its release notes from devlogs. If there's no devlog entry, the change is invisible to the release process.
+
+## Commit Message Format
+
+Use conventional commits:
+```
+<type>: <short description>
+
+<optional body with context>
+```
+
+Types: `feat`, `fix`, `refactor`, `docs`, `test`, `chore`, `perf`, `ci`
+
+Examples:
+- `feat: add SpendCloud BigQuery sync jobs`
+- `fix: correct BDW franchise venue scoping`
+- `refactor: extract workforce sync base class`
+- `docs: update endpoint-usage-map for reminders`

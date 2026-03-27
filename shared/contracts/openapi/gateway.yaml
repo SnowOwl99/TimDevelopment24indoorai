@@ -1,0 +1,1233 @@
+openapi: 3.0.0
+info:
+  title: L3 Gateway API
+  version: 2.0.0
+  description: |
+    Public-facing API gateway for 24Indoor.AI.
+    All endpoints require session authentication (cookie-based).
+    Venue-scoped endpoints resolve the user's accessible venues from their
+    access profile and intersect with any frontend-supplied venue_codes filter.
+servers:
+  - url: http://localhost:3001
+    description: Local development
+  - url: https://gateway.24indoor.ai
+    description: Production
+
+paths:
+  /health:
+    get:
+      summary: Health check
+      tags: [system]
+      responses:
+        '200':
+          description: Service is healthy
+
+  # ---------------------------------------------------------------------------
+  # Aggregator — direct data  (L3 -> L4b -> L6)
+  # ---------------------------------------------------------------------------
+
+  /api/aggregator/venues:
+    get:
+      summary: Distinct venues from the Aggregator Database
+      description: |
+        Returns venues the current user has access to.
+        Admin users (scope.all) see all venues; scoped users see only
+        their assigned aggregator venues (from um.VenueMappings).
+      tags: [aggregator-data]
+      security:
+        - sessionAuth: []
+      parameters:
+        - $ref: '#/components/parameters/VenueCodes'
+      responses:
+        '200':
+          description: List of venues
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  venues:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/AggregatorVenue'
+                  total:
+                    type: integer
+                  cached:
+                    type: boolean
+              example:
+                venues:
+                  - venue_code: "MT Almelo"
+                    venue_name: "Monkey Town Almelo"
+                    venue_city: "Almelo"
+                    country_code: "NL"
+                total: 45
+                cached: false
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+
+  /api/aggregator/revenue/daily:
+    get:
+      summary: Daily revenue per venue (aggregated)
+      description: |
+        Aggregated daily revenue by venue with internal venue code
+        normalization. Venue scope is enforced from user session.
+      tags: [aggregator-data]
+      security:
+        - sessionAuth: []
+      parameters:
+        - $ref: '#/components/parameters/DateFrom'
+        - $ref: '#/components/parameters/DateTo'
+        - $ref: '#/components/parameters/VenueCodes'
+        - $ref: '#/components/parameters/Refresh'
+      responses:
+        '200':
+          description: Daily revenue data
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/DailyVenueRevenue'
+                  total:
+                    type: integer
+                  venue_mapping_loaded:
+                    type: boolean
+                  cached:
+                    type: boolean
+              example:
+                data:
+                  - date: "2026-02-20"
+                    aggregator_venue_code: "MT Almelo"
+                    venue_code: "ALM"
+                    venue_name: "MT Almelo"
+                    region: "ZUID"
+                    revenue: 5047.00
+                    net_revenue: 5275.28
+                    quantity: 1505
+                    order_count: 768
+                    budget: 233308.00
+                total: 353
+                venue_mapping_loaded: true
+                cached: false
+        '400':
+          description: Missing date_from or date_to
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+
+  /api/aggregator/revenue/hourly:
+    get:
+      summary: Hourly revenue per venue (aggregated)
+      tags: [aggregator-data]
+      security:
+        - sessionAuth: []
+      parameters:
+        - $ref: '#/components/parameters/DateFrom'
+        - $ref: '#/components/parameters/DateTo'
+        - $ref: '#/components/parameters/VenueCodes'
+        - $ref: '#/components/parameters/Refresh'
+      responses:
+        '200':
+          description: Hourly revenue data
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/HourlyVenueRevenue'
+                  total:
+                    type: integer
+                  venue_mapping_loaded:
+                    type: boolean
+                  cached:
+                    type: boolean
+        '400':
+          description: Missing date_from or date_to
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+
+  /api/aggregator/revenue/by-venue:
+    get:
+      summary: Total revenue per venue over a date range
+      tags: [aggregator-data]
+      security:
+        - sessionAuth: []
+      parameters:
+        - $ref: '#/components/parameters/DateFrom'
+        - $ref: '#/components/parameters/DateTo'
+        - $ref: '#/components/parameters/VenueCodes'
+        - name: country
+          in: query
+          schema: { type: string }
+          description: ISO country code filter (e.g. NL, DE)
+        - name: ownership
+          in: query
+          schema: { type: string }
+          description: Venue ownership filter
+        - $ref: '#/components/parameters/Refresh'
+      responses:
+        '200':
+          description: Revenue totals per venue
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      type: object
+                      description: Per-venue revenue totals with normalized venue_code, venue_name, region
+                  total:
+                    type: integer
+                  venue_mapping_loaded:
+                    type: boolean
+                  cached:
+                    type: boolean
+        '400':
+          description: Missing date_from or date_to
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+
+  /api/aggregator/revenue/daily-by-category:
+    get:
+      summary: Daily revenue broken down by product category
+      tags: [aggregator-data]
+      security:
+        - sessionAuth: []
+      parameters:
+        - $ref: '#/components/parameters/DateFrom'
+        - $ref: '#/components/parameters/DateTo'
+        - $ref: '#/components/parameters/VenueCodes'
+        - name: country
+          in: query
+          schema: { type: string }
+        - name: main_category
+          in: query
+          schema: { type: string }
+          description: Filter by main product category (e.g. F&B, Tickets)
+        - $ref: '#/components/parameters/Refresh'
+      responses:
+        '200':
+          description: Revenue by category
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      type: object
+                  total:
+                    type: integer
+                  venue_mapping_loaded:
+                    type: boolean
+                  cached:
+                    type: boolean
+        '400':
+          description: Missing date_from or date_to
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+
+  /api/aggregator/revenue/comparison:
+    get:
+      summary: Period-over-period revenue comparison
+      description: |
+        Compare revenue between two date ranges (e.g. this week vs last week).
+        Returns per-venue current and previous totals plus aggregated deltas.
+      tags: [aggregator-data]
+      security:
+        - sessionAuth: []
+      parameters:
+        - name: curr_from
+          in: query
+          required: true
+          schema: { type: string, format: date }
+        - name: curr_to
+          in: query
+          required: true
+          schema: { type: string, format: date }
+        - name: prev_from
+          in: query
+          required: true
+          schema: { type: string, format: date }
+        - name: prev_to
+          in: query
+          required: true
+          schema: { type: string, format: date }
+        - $ref: '#/components/parameters/VenueCodes'
+        - name: country
+          in: query
+          schema: { type: string }
+        - $ref: '#/components/parameters/Refresh'
+      responses:
+        '200':
+          description: Comparison data per venue
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      type: object
+                  total:
+                    type: integer
+                  venue_mapping_loaded:
+                    type: boolean
+                  cached:
+                    type: boolean
+        '400':
+          description: Missing required date parameters
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+
+  /api/aggregator/products/top:
+    get:
+      summary: Top N products by revenue
+      tags: [aggregator-data]
+      security:
+        - sessionAuth: []
+      parameters:
+        - $ref: '#/components/parameters/DateFrom'
+        - $ref: '#/components/parameters/DateTo'
+        - $ref: '#/components/parameters/VenueCodes'
+        - name: country
+          in: query
+          schema: { type: string }
+        - name: top_n
+          in: query
+          schema: { type: integer, default: 50, minimum: 1, maximum: 500 }
+        - name: main_category
+          in: query
+          schema: { type: string }
+        - $ref: '#/components/parameters/Refresh'
+      responses:
+        '200':
+          description: Top products data
+        '400':
+          description: Missing date_from or date_to
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+
+  # ---------------------------------------------------------------------------
+  # Aggregator — analytics / computed metrics  (L3 -> L4a -> L4b -> L6)
+  # ---------------------------------------------------------------------------
+
+  /api/aggregator/analytics/revenue-kpis:
+    get:
+      summary: Computed revenue KPIs
+      description: |
+        Total revenue, net revenue, average per venue, average per day,
+        venue count, day count, total quantity, total orders.
+        Computed by L4a from daily-by-venue data.
+      tags: [aggregator-analytics]
+      security:
+        - sessionAuth: []
+      parameters:
+        - $ref: '#/components/parameters/DateFrom'
+        - $ref: '#/components/parameters/DateTo'
+        - $ref: '#/components/parameters/VenueCodes'
+      responses:
+        '200':
+          description: Revenue KPIs
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RevenueKpis'
+              example:
+                total_revenue: 1495636.26
+                total_net_revenue: 1324959.55
+                avg_revenue_per_venue: 33236.36
+                avg_daily_revenue: 186954.53
+                venue_count: 45
+                day_count: 8
+                total_quantity: 403535
+                total_order_count: 189716
+        '400':
+          description: Missing date_from or date_to
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+
+  /api/aggregator/analytics/revenue-trend:
+    get:
+      summary: Daily revenue trend with moving average
+      description: |
+        Returns one row per day with total revenue and a rolling N-day
+        moving average (default 7 days).
+      tags: [aggregator-analytics]
+      security:
+        - sessionAuth: []
+      parameters:
+        - $ref: '#/components/parameters/DateFrom'
+        - $ref: '#/components/parameters/DateTo'
+        - $ref: '#/components/parameters/VenueCodes'
+      responses:
+        '200':
+          description: Revenue trend
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  trend:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/RevenueTrendPoint'
+                  total_days:
+                    type: integer
+              example:
+                trend:
+                  - date: "2026-02-20"
+                    revenue: 302679.85
+                    moving_avg_7d: 302679.85
+                  - date: "2026-02-21"
+                    revenue: 383265.73
+                    moving_avg_7d: 342972.79
+                total_days: 8
+        '400':
+          description: Missing date_from or date_to
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+
+  /api/aggregator/analytics/comparison-deltas:
+    get:
+      summary: Period-over-period revenue deltas
+      description: |
+        Aggregated absolute and percentage change between two periods.
+        Includes revenue, net revenue, and order count deltas.
+      tags: [aggregator-analytics]
+      security:
+        - sessionAuth: []
+      parameters:
+        - name: curr_from
+          in: query
+          required: true
+          schema: { type: string, format: date }
+        - name: curr_to
+          in: query
+          required: true
+          schema: { type: string, format: date }
+        - name: prev_from
+          in: query
+          required: true
+          schema: { type: string, format: date }
+        - name: prev_to
+          in: query
+          required: true
+          schema: { type: string, format: date }
+        - $ref: '#/components/parameters/VenueCodes'
+      responses:
+        '200':
+          description: Comparison deltas
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ComparisonDeltas'
+              example:
+                current_revenue: 1495636.26
+                previous_revenue: 1879551.20
+                delta: -383914.94
+                delta_pct: -20.43
+                current_net_revenue: 1324959.55
+                previous_net_revenue: 1704132.88
+                net_delta: -379173.33
+                net_delta_pct: -22.25
+                current_orders: 189716
+                previous_orders: 245474
+                venue_count: 45
+        '400':
+          description: Missing required date parameters
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+
+  /api/aggregator/analytics/productivity:
+    get:
+      summary: Revenue-per-employee and revenue-per-FTE
+      description: |
+        Cross-domain metric combining aggregator revenue with workforce
+        employee counts and average contract hours.
+      tags: [aggregator-analytics]
+      security:
+        - sessionAuth: []
+      parameters:
+        - $ref: '#/components/parameters/DateFrom'
+        - $ref: '#/components/parameters/DateTo'
+        - $ref: '#/components/parameters/VenueCodes'
+      responses:
+        '200':
+          description: Productivity metrics
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProductivityMetrics'
+              example:
+                total_revenue: 1495636.26
+                active_employees: 563
+                fte_count: 457.44
+                revenue_per_employee: 2656.55
+                revenue_per_fte: 3269.60
+        '400':
+          description: Missing date_from or date_to
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+
+  # ---------------------------------------------------------------------------
+  # Contract Register  (L3 -> L4a)
+  # ---------------------------------------------------------------------------
+
+  /api/contracts:
+    get:
+      summary: List contracts
+      tags: [contracts]
+      parameters:
+        - name: status
+          in: query
+          schema: { type: string, enum: [processing, active, expired, terminated] }
+        - name: renewal_type
+          in: query
+          schema: { type: string, enum: [silent, manual, none, unknown] }
+        - name: expiring_before
+          in: query
+          schema: { type: string, format: date }
+        - name: search
+          in: query
+          schema: { type: string }
+        - name: limit
+          in: query
+          schema: { type: integer, default: 100 }
+        - name: offset
+          in: query
+          schema: { type: integer, default: 0 }
+      responses:
+        '200':
+          description: Paginated contract list
+    post:
+      summary: Upload contract PDF
+      tags: [contracts]
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                file: { type: string, format: binary }
+                title: { type: string }
+                description: { type: string }
+              required: [file, title]
+      responses:
+        '201':
+          description: Contract created, extraction queued
+
+  /api/contracts/{contractId}:
+    get:
+      summary: Get contract detail
+      tags: [contracts]
+      parameters:
+        - name: contractId
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        '200':
+          description: Contract with parties and notes
+    patch:
+      summary: Update contract fields
+      tags: [contracts]
+      parameters:
+        - name: contractId
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        '200':
+          description: Updated contract
+    delete:
+      summary: Soft delete contract
+      tags: [contracts]
+      parameters:
+        - name: contractId
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        '204':
+          description: Contract soft deleted
+
+  /api/contracts/{contractId}/restore:
+    post:
+      summary: Restore soft-deleted contract
+      tags: [contracts]
+      responses:
+        '200':
+          description: Contract restored
+
+  /api/contracts/{contractId}/view-url:
+    get:
+      summary: Get SAS URL for in-browser PDF viewing
+      tags: [contracts]
+      responses:
+        '200':
+          description: Temporary read-only SAS URL
+
+  /api/contracts/{contractId}/download:
+    get:
+      summary: Get SAS URL for PDF download
+      tags: [contracts]
+      responses:
+        '200':
+          description: Temporary download SAS URL
+
+  /api/contracts/{contractId}/parties:
+    post:
+      summary: Add party to contract
+      tags: [contracts]
+      responses:
+        '201':
+          description: Party added
+
+  /api/contracts/{contractId}/parties/{partyId}:
+    patch:
+      summary: Update party fields
+      tags: [contracts]
+      responses:
+        '200':
+          description: Party updated
+    delete:
+      summary: Remove party
+      tags: [contracts]
+      responses:
+        '204':
+          description: Party removed
+
+  /api/contracts/{contractId}/notes:
+    get:
+      summary: List contract notes
+      tags: [contracts]
+      responses:
+        '200':
+          description: Notes array
+    post:
+      summary: Add note
+      tags: [contracts]
+      responses:
+        '201':
+          description: Note added
+
+  /api/contracts/{contractId}/notes/{noteId}:
+    patch:
+      summary: Edit note (author only)
+      tags: [contracts]
+      responses:
+        '200':
+          description: Note updated
+    delete:
+      summary: Delete note (author only)
+      tags: [contracts]
+      responses:
+        '204':
+          description: Note deleted
+
+  /api/contracts/{contractId}/re-extract:
+    post:
+      summary: Re-enqueue extraction
+      tags: [contracts]
+      responses:
+        '202':
+          description: Extraction re-queued
+
+  /api/contracts/{contractId}/extractions:
+    get:
+      summary: Extraction run history
+      tags: [contracts]
+      responses:
+        '200':
+          description: List of extraction runs
+
+  /api/contracts/{contractId}/audit-log:
+    get:
+      summary: Audit log
+      tags: [contracts]
+      responses:
+        '200':
+          description: Audit log entries
+
+# ---------------------------------------------------------------------------
+# Components
+# ---------------------------------------------------------------------------
+
+components:
+  securitySchemes:
+    sessionAuth:
+      type: apiKey
+      in: cookie
+      name: sessionId
+      description: Session cookie set by /auth/exchange
+
+  parameters:
+    DateFrom:
+      name: date_from
+      in: query
+      required: true
+      schema: { type: string, format: date }
+      description: Start date (YYYY-MM-DD)
+    DateTo:
+      name: date_to
+      in: query
+      required: true
+      schema: { type: string, format: date }
+      description: End date (YYYY-MM-DD)
+    VenueCodes:
+      name: venue_codes
+      in: query
+      required: false
+      schema: { type: string }
+      description: |
+        Comma-separated aggregator venue codes to filter by.
+        If omitted, all venues the user has access to are included.
+        The gateway intersects this with the user's venue scope so
+        only permitted venues are ever returned.
+    Refresh:
+      name: refresh
+      in: query
+      required: false
+      schema: { type: boolean, default: false }
+      description: Bypass Redis cache and fetch fresh data
+
+  responses:
+    Unauthorized:
+      description: No session cookie or session expired
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              error: { type: string }
+    Forbidden:
+      description: User lacks aggregator.read permission
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              error: { type: string }
+              message: { type: string }
+
+  schemas:
+    AggregatorVenue:
+      type: object
+      properties:
+        venue_code: { type: string, description: Aggregator DB venue code }
+        venue_name: { type: string }
+        venue_city: { type: string }
+        country_code: { type: string, description: ISO country code }
+
+    DailyVenueRevenue:
+      type: object
+      properties:
+        date: { type: string, format: date }
+        aggregator_venue_code: { type: string, description: Original code from Aggregator DB }
+        venue_code: { type: string, description: Internal venue code (from um.VenueMappings) }
+        venue_name: { type: string }
+        region: { type: string }
+        revenue: { type: number, description: Gross revenue incl. VAT }
+        net_revenue: { type: number, description: Net revenue excl. VAT }
+        quantity: { type: integer }
+        order_count: { type: integer }
+        budget: { type: number }
+
+    HourlyVenueRevenue:
+      type: object
+      properties:
+        date: { type: string, format: date }
+        hour: { type: integer, minimum: 0, maximum: 23 }
+        aggregator_venue_code: { type: string }
+        venue_code: { type: string }
+        venue_name: { type: string }
+        revenue: { type: number }
+        net_revenue: { type: number }
+        quantity: { type: integer }
+        order_count: { type: integer }
+
+    RevenueKpis:
+      type: object
+      properties:
+        total_revenue: { type: number }
+        total_net_revenue: { type: number }
+        avg_revenue_per_venue: { type: number }
+        avg_daily_revenue: { type: number }
+        venue_count: { type: integer }
+        day_count: { type: integer }
+        total_quantity: { type: integer }
+        total_order_count: { type: integer }
+
+    RevenueTrendPoint:
+      type: object
+      properties:
+        date: { type: string, format: date }
+        revenue: { type: number }
+        moving_avg_7d: { type: number }
+
+    ComparisonDeltas:
+      type: object
+      properties:
+        current_revenue: { type: number }
+        previous_revenue: { type: number }
+        delta: { type: number }
+        delta_pct: { type: number, nullable: true }
+        current_net_revenue: { type: number }
+        previous_net_revenue: { type: number }
+        net_delta: { type: number }
+        net_delta_pct: { type: number, nullable: true }
+        current_orders: { type: integer }
+        previous_orders: { type: integer }
+        venue_count: { type: integer }
+
+    ProductivityMetrics:
+      type: object
+      properties:
+        total_revenue: { type: number }
+        active_employees: { type: integer }
+        fte_count: { type: number }
+        revenue_per_employee: { type: number, nullable: true }
+        revenue_per_fte: { type: number, nullable: true }
+
+  # ---------------------------------------------------------------------------
+  # Finance API — LucaNet Financial Reporting
+  # ---------------------------------------------------------------------------
+
+  /api/finance/overview:
+    get:
+      summary: Financial overview KPI cards
+      description: |
+        Returns KPI cards for the given period range with venue scoping.
+        Requires finance.lucanet.read permission.
+      tags: [finance]
+      security:
+        - sessionAuth: []
+      parameters:
+        - name: period_from
+          in: query
+          required: true
+          schema:
+            type: string
+          description: Start period (YYYY-MM format)
+        - name: period_to
+          in: query
+          required: true
+          schema:
+            type: string
+          description: End period (YYYY-MM format)
+        - name: org_ids
+          in: query
+          schema:
+            type: string
+          description: Comma-separated LucaNet organization IDs
+        - name: data_level_id
+          in: query
+          schema:
+            type: integer
+            default: 1201
+          description: Data level ID (1201=Actuals, 2600008=Budget)
+        - name: adjustment_level_id
+          in: query
+          schema:
+            type: integer
+            default: 2410875
+          description: Adjustment level ID
+      responses:
+        '200':
+          description: Financial KPI overview
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/FinanceKpi'
+                  meta:
+                    $ref: '#/components/schemas/StalenessEnvelope'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+
+  # ---------------------------------------------------------------------------
+  # Brand Management API
+  # ---------------------------------------------------------------------------
+
+  /api/admin/brands:
+    get:
+      summary: List brands
+      description: |
+        Lists all brands with optional filtering.
+        Requires marketing.brands.read permission.
+      tags: [brands]
+      security:
+        - sessionAuth: []
+      parameters:
+        - name: include_inactive
+          in: query
+          schema:
+            type: boolean
+            default: false
+          description: Include inactive brands
+      responses:
+        '200':
+          description: List of brands
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  brands:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Brand'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+    post:
+      summary: Create brand
+      description: |
+        Creates a new brand.
+        Requires marketing.brands.write permission.
+      tags: [brands]
+      security:
+        - sessionAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BrandCreateRequest'
+      responses:
+        '201':
+          description: Brand created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Brand'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+
+  /api/admin/brands/{brandId}:
+    get:
+      summary: Get brand
+      description: |
+        Retrieves a specific brand by ID.
+        Requires marketing.brands.read permission.
+      tags: [brands]
+      security:
+        - sessionAuth: []
+      parameters:
+        - name: brandId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Brand details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Brand'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+
+  # ---------------------------------------------------------------------------
+  # Email Templates API
+  # ---------------------------------------------------------------------------
+
+  /api/admin/email-templates:
+    get:
+      summary: List email templates
+      description: |
+        Lists email templates with optional filtering and pagination.
+        Requires admin.email.read permission.
+      tags: [email]
+      security:
+        - sessionAuth: []
+      parameters:
+        - name: category
+          in: query
+          schema:
+            type: string
+            enum: [transactional, marketing, system]
+          description: Filter by category
+        - name: locale
+          in: query
+          schema:
+            type: string
+            enum: [nl, en, de]
+          description: Filter by locale
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 500
+            default: 100
+          description: Results per page
+        - name: offset
+          in: query
+          schema:
+            type: integer
+            minimum: 0
+            default: 0
+          description: Results offset
+      responses:
+        '200':
+          description: List of email templates
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  templates:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/EmailTemplate'
+                  total:
+                    type: integer
+        '403':
+          $ref: '#/components/responses/Forbidden'
+    post:
+      summary: Create email template
+      description: |
+        Creates a new email template.
+        Requires admin.email.write permission.
+      tags: [email]
+      security:
+        - sessionAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EmailTemplateCreateRequest'
+      responses:
+        '201':
+          description: Email template created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EmailTemplate'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+
+  # ---------------------------------------------------------------------------
+  # HR Employee Management API
+  # ---------------------------------------------------------------------------
+
+  /api/hr/requests:
+    get:
+      summary: List employee requests
+      description: |
+        Lists employee requests with filtering and pagination.
+        Requires hr-employee-management.read or hr-overview.read permission.
+      tags: [hr]
+      security:
+        - sessionAuth: []
+      parameters:
+        - name: venue_id
+          in: query
+          schema:
+            type: string
+            format: uuid
+          description: Filter by venue
+        - name: status
+          in: query
+          schema:
+            type: string
+            enum: [pending, approved, rejected, completed]
+          description: Filter by status
+        - name: request_type
+          in: query
+          schema:
+            type: string
+            enum: [new_hire, contract_change, termination]
+          description: Filter by request type
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 200
+            default: 50
+          description: Results per page
+        - name: offset
+          in: query
+          schema:
+            type: integer
+            minimum: 0
+            default: 0
+          description: Results offset
+      responses:
+        '200':
+          description: List of employee requests
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  requests:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/EmployeeRequest'
+                  total:
+                    type: integer
+        '403':
+          $ref: '#/components/responses/Forbidden'
+    post:
+      summary: Create employee request
+      description: |
+        Creates a new employee request.
+        Requires hr-employee-management.write permission.
+      tags: [hr]
+      security:
+        - sessionAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EmployeeRequestCreateRequest'
+      responses:
+        '201':
+          description: Employee request created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EmployeeRequest'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+
+    # Additional schemas for the new APIs
+    FinanceKpi:
+      type: object
+      properties:
+        KpiCode: { type: string }
+        KpiName: { type: string }
+        KpiCategory: { type: string }
+        Value: { type: number }
+        DisplayCurrency: { type: string }
+
+    StalenessEnvelope:
+      type: object
+      properties:
+        data_as_of: { type: string, format: date-time }
+        sync_healthy: { type: boolean }
+        last_sync_duration_s: { type: number, nullable: true }
+
+    Brand:
+      type: object
+      properties:
+        brand_id: { type: string, format: uuid }
+        name: { type: string }
+        slug: { type: string }
+        is_active: { type: boolean }
+        created_at: { type: string, format: date-time }
+        updated_at: { type: string, format: date-time }
+        active_pack_version: { type: integer, nullable: true }
+        asset_count: { type: integer, nullable: true }
+
+    BrandCreateRequest:
+      type: object
+      required: [name, slug]
+      properties:
+        name: { type: string, maxLength: 100 }
+        slug: { type: string, maxLength: 50, pattern: '^[a-z0-9-]+$' }
+
+    EmailTemplate:
+      type: object
+      properties:
+        template_id: { type: string, format: uuid }
+        slug: { type: string }
+        display_name: { type: string }
+        description: { type: string, nullable: true }
+        category: { type: string, enum: [transactional, marketing, system] }
+        from_address: { type: string, format: email }
+        subject_template: { type: string }
+        body_html: { type: string }
+        variables_schema: { type: string, nullable: true }
+        locale: { type: string, enum: [nl, en, de] }
+        is_active: { type: boolean }
+        created_at: { type: string, format: date-time }
+        updated_at: { type: string, format: date-time }
+        version: { type: integer }
+
+    EmailTemplateCreateRequest:
+      type: object
+      required: [slug, display_name, category, from_address, subject_template, body_html, locale]
+      properties:
+        slug: { type: string }
+        display_name: { type: string, maxLength: 200 }
+        description: { type: string }
+        category: { type: string, enum: [transactional, marketing, system] }
+        from_address: { type: string, format: email }
+        subject_template: { type: string, maxLength: 500 }
+        body_html: { type: string }
+        variables_schema: { type: string }
+        locale: { type: string, enum: [nl, en, de] }
+
+    EmployeeRequest:
+      type: object
+      properties:
+        request_id: { type: string, format: uuid }
+        venue_id: { type: string, format: uuid }
+        venue_name: { type: string }
+        requester_user_id: { type: string, format: uuid }
+        request_type: { type: string, enum: [new_hire, contract_change, termination] }
+        status: { type: string, enum: [pending, approved, rejected, completed] }
+        employee_first_name: { type: string }
+        employee_last_name: { type: string }
+        employee_email: { type: string, format: email }
+        employee_phone: { type: string, nullable: true }
+        employee_birth_date: { type: string, format: date, nullable: true }
+        employee_type_id: { type: string, format: uuid }
+        start_date: { type: string, format: date }
+        end_date: { type: string, format: date, nullable: true }
+        hours_per_week: { type: integer, minimum: 1, maximum: 80 }
+        hourly_rate: { type: string }
+        notes: { type: string, nullable: true }
+        created_at: { type: string, format: date-time }
+        updated_at: { type: string, format: date-time }
+        approved_at: { type: string, format: date-time, nullable: true }
+        approved_by_user_id: { type: string, format: uuid, nullable: true }
+
+    EmployeeRequestCreateRequest:
+      type: object
+      required: [venue_id, request_type, employee_first_name, employee_last_name, employee_email, employee_type_id, start_date, hours_per_week, hourly_rate]
+      properties:
+        venue_id: { type: string, format: uuid }
+        request_type: { type: string, enum: [new_hire, contract_change, termination] }
+        employee_first_name: { type: string, maxLength: 100 }
+        employee_last_name: { type: string, maxLength: 100 }
+        employee_email: { type: string, format: email }
+        employee_phone: { type: string }
+        employee_birth_date: { type: string, format: date }
+        employee_type_id: { type: string, format: uuid }
+        start_date: { type: string, format: date }
+        end_date: { type: string, format: date }
+        hours_per_week: { type: integer, minimum: 1, maximum: 80 }
+        hourly_rate: { type: string }
+        notes: { type: string }

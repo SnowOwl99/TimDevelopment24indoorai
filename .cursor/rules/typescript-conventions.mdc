@@ -1,0 +1,32 @@
+---
+description: TypeScript coding conventions for L2 frontend and L3 gateway — strict types, immutability, error handling, validation
+globs: L2_frontend/**/*.{ts,tsx},L3_gateway/**/*.ts
+alwaysApply: false
+---
+
+# TypeScript Conventions (L2, L3)
+
+## Naming & Types
+- Strict mode, no `any` types
+- Explicit return types, `interface` over `type` alias for object shapes
+- camelCase for variables/functions, PascalCase for types/classes/components
+- Use `readonly` on properties that should not be mutated after creation
+
+## Immutability
+- Prefer spread (`{ ...obj, field: newVal }`) over in-place mutation for state updates
+- Use `Array.map/filter/reduce` over mutating loops where readability permits
+- React state: always produce new objects/arrays, never mutate existing state
+
+## Error Handling
+- Custom error types for each layer (`GatewayError` in L3, domain-specific in L2)
+- Async/await with try-catch — never leave a promise rejection unhandled
+- L3 route handlers: always catch and return structured JSON errors, never leak raw stack traces
+
+## Validation
+- Use Zod schemas for runtime validation of external input (API responses, form data, query params)
+- Type narrowing with discriminated unions over type assertions (`as`)
+
+## Code Hygiene
+- No `console.log` in production code — use proper error boundaries (L2) or structured logging (L3)
+- No `eslint-disable` without a comment explaining why
+- Prefer named exports over default exports for better refactoring support

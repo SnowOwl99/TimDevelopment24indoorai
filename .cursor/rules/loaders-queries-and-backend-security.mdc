@@ -1,0 +1,58 @@
+---
+description: Separation of concerns for L2 data loading — loaders for routing/auth, queries for page data; backend is authoritative for security. See ADR-0024 and SAD Section 4.1.
+globs: L2_frontend/**/*.tsx,L2_frontend/**/*.ts
+alwaysApply: false
+---
+
+# Loaders vs Queries and Backend-Authoritative Security
+
+This rule encodes the split between **routing/access concerns** and **application data concerns** in the frontend (L2). The backend (L3 Gateway, L4 app services) remains the **authoritative** source for authorization and data scope.
+
+## Ownership
+
+| Concern | Owner | Answer |
+|--------|--------|--------|
+| “Is the user allowed to be here? Is the route valid?” | **Load functions** (route loaders, auth, guards) | Yes/No, redirect, deny |
+| “What data should this page show?” | **Queries** (e.g. React Query) | Lists, tables, cards, dropdowns, filters |
+| “What data is this user actually allowed to receive?” | **L3 Gateway, L4 app services** | Enforce permissions, scope, field visibility |
+
+## Use load functions for
+
+- Auth (logged in, session valid)
+- Roles and permissions checks
+- Route guards
+- Entity existence checks (e.g. “does this ID exist?”)
+- Redirects and deny-access behavior
+
+Keep loaders **minimal and fast** so the route resolves quickly and the page shell can render; do not block navigation on heavy data.
+
+## Use queries for
+
+- Slow page data
+- Table data
+- Summary cards
+- Dropdown options (entity lists, venue lists, config-backed selectors)
+- Filters
+- Detail panels
+- Anything that benefits from caching, refetch, or independent loading/retry
+
+Use **deliberate query keys** (filters, pagination, selectors) so caches do not stomp each other. Prefer stable keys and appropriate `staleTime` for reference data.
+
+## Backend is authoritative
+
+- **Frontend** permission/visibility checks are **optimistic UX enforcement** only (hide tabs, buttons, sections).
+- **L3 and L4** must enforce permissions, row/data-scope filtering, and session-aware behavior on every request.
+- A user must not be able to obtain data outside their scope by calling endpoints directly.
+
+Do not rely on the loader as the only place where permissions are “known”; the backend is the source of truth.
+
+## Example (e.g. invoice router)
+
+- **Loader**: user logged in, has invoice-router access; which sections/tabs are visible.
+- **Queries**: reminders list, summary cards, dropdown options, entity/config data.
+- **Gateway/L4**: whether this user may see all venues or only some; whether disputed items are visible; whether write actions are allowed; filtering by region/entity/scope.
+
+## Reference
+
+- **ADR-0024**: `docs/adrs/ADR-0024-frontend-loaders-queries-and-backend-authoritative-security.md`
+- **SAD**: `docs/architecture/SAD.md` — Section 4.1 (Data loading and authorization ownership), Section 9 (Security model).

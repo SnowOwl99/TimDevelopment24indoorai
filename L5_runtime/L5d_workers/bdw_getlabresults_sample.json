@@ -1,0 +1,783 @@
+{
+	"totalnumberoflabresults" : 1111,
+	"numberoflabresults" : 5,
+	"more" : true,
+	"continueat" : "05/12/2016 14:32:44",
+	"labresults" : [
+		{
+			"labresultid" : 260840,
+			"locationid" : 40736,
+			"location" : "Monkey Town Breda",
+			"externallocationid" : 0,
+			"deleted" : false,
+			"city" : "BREDA",
+			"sampledate" : "2016-05-26T15:49:12Z",
+			"description" : "VOEDING",
+			"contactperson" : "Mevr. Maud",
+			"linktoreport" : "https://www.bdwdashboard.nl/admin/locatie/40736/visits",
+			"changedon" : "30/05/2016 16:48:27",
+			"samples" : [
+				{
+					"sampleid" : 4717,
+					"normbook" : "Hygi&euml;necode Horeca",
+					"productgroup" : "450 - Vlees gaar",
+					"description" : "Stoofvlees uit koelwerkbank",
+					"expirationdate" : "",
+					"temperature" : "4.6",
+					"evaluation" : "Goed",
+					"note" : "",
+					"analyses" : [
+						{
+							"analysis" : "Enterobacteriaceae 37&deg;C kve/g",
+							"uppernorm" : "<= 1.000",
+							"lowernorm" : "<= 100",
+							"result" : "<100",
+							"resultdate" : "30/05/2016 12:06:54",
+							"evaluation" : "Goed"
+						},
+						{
+							"analysis" : "Totaal a&euml;roob kiemgetal kve/g",
+							"uppernorm" : "<= 1.000.000",
+							"lowernorm" : "<= 100.000",
+							"result" : "1000",
+							"resultdate" : "30/05/2016 09:13:38",
+							"evaluation" : "Goed"
+						}
+					]
+				},
+				{
+					"sampleid" : 4718,
+					"normbook" : "Hygi&euml;necode Horeca",
+					"productgroup" : "465 - Gesneden vleeswaar niet gefermenteerd",
+					"description" : "Schouderham in gesloten verpakking",
+					"expirationdate" : "",
+					"temperature" : "4.5",
+					"evaluation" : "Goed",
+					"note" : "",
+					"analyses" : [
+						{
+							"analysis" : "Enterobacteriaceae 37&deg;C kve/g",
+							"uppernorm" : "<= 1.000",
+							"lowernorm" : "<= 100",
+							"result" : "<10",
+							"resultdate" : "30/05/2016 12:06:54",
+							"evaluation" : "Goed"
+						},
+						{
+							"analysis" : "Totaal a&euml;roob kiemgetal kve/g",
+							"uppernorm" : "<= 10.000.000",
+							"lowernorm" : "<= 1.000.000",
+							"result" : "130000",
+							"resultdate" : "30/05/2016 09:13:39",
+							"evaluation" : "Goed"
+						}
+					]
+				},
+				{
+					"sampleid" : 4719,
+					"normbook" : "Hygi&euml;necode Horeca",
+					"productgroup" : "440 - Vleesbereidingen, Rauw vlees bewerkt / gemar",
+					"description" : "Hamburger rauw in gesloten verpakking",
+					"expirationdate" : "",
+					"temperature" : "4.5",
+					"evaluation" : "Goed",
+					"note" : "",
+					"analyses" : [
+						{
+							"analysis" : "E.coli kve/g",
+							"uppernorm" : "<= 5.000",
+							"lowernorm" : "<= 500",
+							"result" : "<10",
+							"resultdate" : "30/05/2016 09:05:21",
+							"evaluation" : "Goed"
+						},
+						{
+							"analysis" : "Totaal a&euml;roob kiemgetal kve/g",
+							"uppernorm" : "<= 5.000.000",
+							"lowernorm" : "<= 1.000.000",
+							"result" : "710000",
+							"resultdate" : "30/05/2016 09:17:51",
+							"evaluation" : "Goed"
+						}
+					]
+				},
+				{
+					"sampleid" : 4720,
+					"normbook" : "Hygi&euml;necode Horeca",
+					"productgroup" : "800 - Oppervlakteproef PCA",
+					"description" : "Oppervlakteproef snijplank",
+					"expirationdate" : "",
+					"temperature" : "",
+					"evaluation" : "Goed",
+					"note" : "",
+					"analyses" : [
+						{
+							"analysis" : "Afdruk VWA-methode score 0-4",
+							"uppernorm" : "<= 2",
+							"lowernorm" : "<= 1",
+							"result" : "0",
+							"resultdate" : "30/05/2016 14:24:32",
+							"evaluation" : "Goed"
+						},
+						{
+							"analysis" : "Oppervlakte monster Kiemgetal kve/10 cm²",
+							"uppernorm" : "<= 30",
+							"lowernorm" : "<= 10",
+							"result" : "1",
+							"resultdate" : "30/05/2016 14:24:31",
+							"evaluation" : "Goed"
+						}
+					]
+				},
+				{
+					"sampleid" : 4721,
+					"normbook" : "Hygi&euml;necode Horeca",
+					"productgroup" : "800 - Oppervlakteproef PCA",
+					"description" : "Oppervlakteproef mes aan magneetstrip",
+					"expirationdate" : "",
+					"temperature" : "",
+					"evaluation" : "Goed",
+					"note" : "",
+					"analyses" : [
+						{
+							"analysis" : "Afdruk VWA-methode score 0-4",
+							"uppernorm" : "<= 2",
+							"lowernorm" : "<= 1",
+							"result" : "1",
+							"resultdate" : "30/05/2016 14:24:38",
+							"evaluation" : "Goed"
+						},
+						{
+							"analysis" : "Oppervlakte monster Kiemgetal kve/10 cm²",
+							"uppernorm" : "<= 30",
+							"lowernorm" : "<= 10",
+							"result" : "4",
+							"resultdate" : "30/05/2016 14:24:35",
+							"evaluation" : "Goed"
+						}
+					]
+				}
+			]
+		},
+		{
+			"labresultid" : 264482,
+			"locationid" : 40736,
+			"location" : "Monkey Town Breda",
+			"externallocationid" : 0,
+			"deleted" : false,
+			"city" : "BREDA",
+			"sampledate" : "2016-07-28T13:46:58Z",
+			"description" : "VOEDING",
+			"contactperson" : "Lisa",
+			"linktoreport" : "https://www.bdwdashboard.nl/admin/locatie/40736/visits",
+			"changedon" : "01/08/2016 14:16:24",
+			"samples" : [
+				{
+					"sampleid" : 4711,
+					"normbook" : "Hygi&euml;necode Horeca",
+					"productgroup" : "450 - Vlees gaar",
+					"description" : "Knakworst in gesloten verpakking",
+					"expirationdate" : "10-11-2018",
+					"temperature" : "26.5",
+					"evaluation" : "Goed",
+					"note" : "",
+					"analyses" : [
+						{
+							"analysis" : "Enterobacteriaceae 37&deg;C kve/g",
+							"uppernorm" : "<= 1.000",
+							"lowernorm" : "<= 100",
+							"result" : "<100",
+							"resultdate" : "01/08/2016 08:27:13",
+							"evaluation" : "Goed"
+						},
+						{
+							"analysis" : "Totaal a&euml;roob kiemgetal kve/g",
+							"uppernorm" : "<= 1.000.000",
+							"lowernorm" : "<= 100.000",
+							"result" : "1000",
+							"resultdate" : "01/08/2016 10:36:20",
+							"evaluation" : "Goed"
+						}
+					]
+				},
+				{
+					"sampleid" : 4712,
+					"normbook" : "Hygi&euml;necode Horeca",
+					"productgroup" : "490 - Rauw vleeswaar voor consumptie",
+					"description" : "Carpaccio",
+					"expirationdate" : "",
+					"temperature" : "4.9",
+					"evaluation" : "Goed",
+					"note" : "",
+					"analyses" : [
+						{
+							"analysis" : "E.coli kve/g",
+							"uppernorm" : "<= 1.000",
+							"lowernorm" : "<= 100",
+							"result" : "<10",
+							"resultdate" : "01/08/2016 08:15:21",
+							"evaluation" : "Goed"
+						},
+						{
+							"analysis" : "Totaal a&euml;roob kiemgetal kve/g",
+							"uppernorm" : "<= 1.000.000",
+							"lowernorm" : "<= 100.000",
+							"result" : "<1000",
+							"resultdate" : "01/08/2016 10:36:35",
+							"evaluation" : "Goed"
+						}
+					]
+				},
+				{
+					"sampleid" : 4713,
+					"normbook" : "Hygi&euml;necode Horeca",
+					"productgroup" : "600 - Dranken, concentraten, frisdrank",
+					"description" : "Ranja uit kan",
+					"expirationdate" : "",
+					"temperature" : "21.2",
+					"evaluation" : "Goed",
+					"note" : "",
+					"analyses" : [
+						{
+							"analysis" : "Enterobacteriaceae 37&deg;C kve/g",
+							"uppernorm" : "<= 10",
+							"lowernorm" : "<= 5",
+							"result" : "<10",
+							"resultdate" : "01/08/2016 08:28:42",
+							"evaluation" : "Goed"
+						},
+						{
+							"analysis" : "Totaal a&euml;roob kiemgetal kve/g",
+							"uppernorm" : "<= 10.000",
+							"lowernorm" : "<= 1.000",
+							"result" : "180",
+							"resultdate" : "01/08/2016 10:28:18",
+							"evaluation" : "Goed"
+						}
+					]
+				},
+				{
+					"sampleid" : 4714,
+					"normbook" : "Hygi&euml;necode Horeca",
+					"productgroup" : "800 - Oppervlakteproef PCA",
+					"description" : "Oppervlakteproef binnenzijde bruine bak",
+					"expirationdate" : "",
+					"temperature" : "",
+					"evaluation" : "Goed",
+					"note" : "",
+					"analyses" : [
+						{
+							"analysis" : "Afdruk VWA-methode score 0-4",
+							"uppernorm" : "<= 2",
+							"lowernorm" : "<= 1",
+							"result" : "1",
+							"resultdate" : "01/08/2016 09:06:46",
+							"evaluation" : "Goed"
+						},
+						{
+							"analysis" : "Oppervlakte monster Kiemgetal kve/10 cm²",
+							"uppernorm" : "<= 30",
+							"lowernorm" : "<= 10",
+							"result" : "6",
+							"resultdate" : "01/08/2016 09:06:46",
+							"evaluation" : "Goed"
+						}
+					]
+				},
+				{
+					"sampleid" : 4715,
+					"normbook" : "Hygi&euml;necode Horeca",
+					"productgroup" : "800 - Oppervlakteproef PCA",
+					"description" : "Oppervlakteproef messenstrip",
+					"expirationdate" : "",
+					"temperature" : "",
+					"evaluation" : "Goed",
+					"note" : "",
+					"analyses" : [
+						{
+							"analysis" : "Afdruk VWA-methode score 0-4",
+							"uppernorm" : "<= 2",
+							"lowernorm" : "<= 1",
+							"result" : "0",
+							"resultdate" : "01/08/2016 09:06:49",
+							"evaluation" : "Goed"
+						},
+						{
+							"analysis" : "Oppervlakte monster Kiemgetal kve/10 cm²",
+							"uppernorm" : "<= 30",
+							"lowernorm" : "<= 10",
+							"result" : "0",
+							"resultdate" : "01/08/2016 09:06:48",
+							"evaluation" : "Goed"
+						}
+					]
+				}
+			]
+		},
+		{
+			"labresultid" : 267614,
+			"locationid" : 40736,
+			"location" : "Monkey Town Breda",
+			"externallocationid" : 0,
+			"deleted" : false,
+			"city" : "BREDA",
+			"sampledate" : "2016-09-22T11:16:32Z",
+			"description" : "VOEDING",
+			"contactperson" : "Mevr. Lisa",
+			"linktoreport" : "https://www.bdwdashboard.nl/admin/locatie/40736/visits",
+			"changedon" : "26/09/2016 15:20:57",
+			"samples" : [
+				{
+					"sampleid" : 4706,
+					"normbook" : "Hygi&euml;necode Horeca",
+					"productgroup" : "490 - Rauw vleeswaar voor consumptie",
+					"description" : "Carpaccio uit werkbank",
+					"expirationdate" : "",
+					"temperature" : "5.5",
+					"evaluation" : "Goed",
+					"note" : "",
+					"analyses" : [
+						{
+							"analysis" : "E.coli kve/g",
+							"uppernorm" : "<= 1.000",
+							"lowernorm" : "<= 100",
+							"result" : "<10",
+							"resultdate" : "26/09/2016 11:30:38",
+							"evaluation" : "Goed"
+						},
+						{
+							"analysis" : "Totaal a&euml;roob kiemgetal kve/g",
+							"uppernorm" : "<= 1.000.000",
+							"lowernorm" : "<= 100.000",
+							"result" : "<1000",
+							"resultdate" : "26/09/2016 13:47:24",
+							"evaluation" : "Goed"
+						}
+					]
+				},
+				{
+					"sampleid" : 4707,
+					"normbook" : "Hygi&euml;necode Horeca",
+					"productgroup" : "90 - Eieren, eiprodukten",
+					"description" : "Ei gekookt",
+					"expirationdate" : "",
+					"temperature" : "4.4",
+					"evaluation" : "Goed",
+					"note" : "",
+					"analyses" : [
+						{
+							"analysis" : "Enterobacteriaceae 37&deg;C kve/g",
+							"uppernorm" : "<= 1.000",
+							"lowernorm" : "<= 100",
+							"result" : "<100",
+							"resultdate" : "26/09/2016 13:29:32",
+							"evaluation" : "Goed"
+						},
+						{
+							"analysis" : "Totaal a&euml;roob kiemgetal kve/g",
+							"uppernorm" : "<= 1.000.000",
+							"lowernorm" : "<= 100.000",
+							"result" : "5000",
+							"resultdate" : "26/09/2016 13:47:24",
+							"evaluation" : "Goed"
+						}
+					]
+				},
+				{
+					"sampleid" : 4708,
+					"normbook" : "Hygi&euml;necode Horeca",
+					"productgroup" : "262 - Kaas geraspt / gemalen",
+					"description" : "Pizzakaas uit bak uit werkbank",
+					"expirationdate" : "",
+					"temperature" : "5.6",
+					"evaluation" : "Goed",
+					"note" : "",
+					"analyses" : [
+						{
+							"analysis" : "Enterobacteriaceae 37&deg;C kve/g",
+							"uppernorm" : "<= 1.000",
+							"lowernorm" : "<= 100",
+							"result" : "<100",
+							"resultdate" : "26/09/2016 13:29:32",
+							"evaluation" : "Goed"
+						},
+						{
+							"analysis" : "Niet-Melkzuurbacteri&euml;n kve/g",
+							"uppernorm" : "<= 1.000.000",
+							"lowernorm" : "<= 100.000",
+							"result" : "25000",
+							"resultdate" : "26/09/2016 13:52:11",
+							"evaluation" : "Goed"
+						}
+					]
+				},
+				{
+					"sampleid" : 4709,
+					"normbook" : "Hygi&euml;necode Horeca",
+					"productgroup" : "800 - Oppervlakteproef PCA",
+					"description" : "Oppervlakteproef schoon bord",
+					"expirationdate" : "",
+					"temperature" : "",
+					"evaluation" : "Goed",
+					"note" : "",
+					"analyses" : [
+						{
+							"analysis" : "Afdruk VWA-methode score 0-4",
+							"uppernorm" : "<= 2",
+							"lowernorm" : "<= 1",
+							"result" : "0",
+							"resultdate" : "26/09/2016 13:31:17",
+							"evaluation" : "Goed"
+						},
+						{
+							"analysis" : "Oppervlakte monster Kiemgetal kve/10 cm²",
+							"uppernorm" : "<= 30",
+							"lowernorm" : "<= 10",
+							"result" : "0",
+							"resultdate" : "26/09/2016 13:31:16",
+							"evaluation" : "Goed"
+						}
+					]
+				},
+				{
+					"sampleid" : 4710,
+					"normbook" : "Hygi&euml;necode Horeca",
+					"productgroup" : "800 - Oppervlakteproef PCA",
+					"description" : "Oppervlakteproef binnenzijde rvs bak",
+					"expirationdate" : "",
+					"temperature" : "",
+					"evaluation" : "Goed",
+					"note" : "",
+					"analyses" : [
+						{
+							"analysis" : "Afdruk VWA-methode score 0-4",
+							"uppernorm" : "<= 2",
+							"lowernorm" : "<= 1",
+							"result" : "1",
+							"resultdate" : "26/09/2016 13:31:21",
+							"evaluation" : "Goed"
+						},
+						{
+							"analysis" : "Oppervlakte monster Kiemgetal kve/10 cm²",
+							"uppernorm" : "<= 30",
+							"lowernorm" : "<= 10",
+							"result" : "4",
+							"resultdate" : "26/09/2016 13:31:20",
+							"evaluation" : "Goed"
+						}
+					]
+				}
+			]
+		},
+		{
+			"labresultid" : 272168,
+			"locationid" : 40736,
+			"location" : "Monkey Town Breda",
+			"externallocationid" : 0,
+			"deleted" : false,
+			"city" : "BREDA",
+			"sampledate" : "2016-12-01T12:15:00Z",
+			"description" : "VOEDING",
+			"contactperson" : "Mevr. Lisa",
+			"linktoreport" : "https://www.bdwdashboard.nl/admin/locatie/40736/visits",
+			"changedon" : "05/12/2016 13:44:29",
+			"samples" : [
+				{
+					"sampleid" : 1605,
+					"normbook" : "Hygi&euml;necode Horeca",
+					"productgroup" : "510 - Gesneden AGF / rauwkostsalade VERS",
+					"description" : "Gesneden tomaat uit koelwerkbank",
+					"expirationdate" : "",
+					"temperature" : "2.3",
+					"evaluation" : "Goed",
+					"note" : "",
+					"analyses" : [
+						{
+							"analysis" : "E.coli kve/g",
+							"uppernorm" : "<= 1.000",
+							"lowernorm" : "<= 100",
+							"result" : "<10",
+							"resultdate" : "05/12/2016 10:23:12",
+							"evaluation" : "Goed"
+						},
+						{
+							"analysis" : "Melkzuurbacteri&euml;n kve/g",
+							"uppernorm" : "<= 1.000.000",
+							"lowernorm" : "<= 100.000",
+							"result" : "<10000",
+							"resultdate" : "05/12/2016 08:58:23",
+							"evaluation" : "Goed"
+						}
+					]
+				},
+				{
+					"sampleid" : 1606,
+					"normbook" : "Hygi&euml;necode Horeca",
+					"productgroup" : "465 - Gesneden vleeswaar niet gefermenteerd",
+					"description" : "Schouderham uit koelwerkbank",
+					"expirationdate" : "",
+					"temperature" : "3.2",
+					"evaluation" : "Voldoende",
+					"note" : "",
+					"analyses" : [
+						{
+							"analysis" : "Enterobacteriaceae 37&deg;C kve/g",
+							"uppernorm" : "<= 1.000",
+							"lowernorm" : "<= 100",
+							"result" : "<10",
+							"resultdate" : "05/12/2016 09:11:25",
+							"evaluation" : "Goed"
+						},
+						{
+							"analysis" : "Totaal a&euml;roob kiemgetal kve/g",
+							"uppernorm" : "<= 10.000.000",
+							"lowernorm" : "<= 1.000.000",
+							"result" : "1190000",
+							"resultdate" : "05/12/2016 08:43:14",
+							"evaluation" : "Voldoende"
+						}
+					]
+				},
+				{
+					"sampleid" : 1607,
+					"normbook" : "Hygi&euml;necode Horeca",
+					"productgroup" : "40W - Bereide maaltijden/componenten in terugkoelt",
+					"description" : "Kaasbroodje uit warme presenatie",
+					"expirationdate" : "",
+					"temperature" : "63.0",
+					"evaluation" : "Goed",
+					"note" : "",
+					"analyses" : [
+						{
+							"analysis" : "Enterobacteriaceae 37&deg;C kve/g",
+							"uppernorm" : "<= 100",
+							"lowernorm" : "<= 10",
+							"result" : "<10",
+							"resultdate" : "05/12/2016 09:11:25",
+							"evaluation" : "Goed"
+						},
+						{
+							"analysis" : "Totaal a&euml;roob kiemgetal kve/g",
+							"uppernorm" : "<= 10.000",
+							"lowernorm" : "<= 1.000",
+							"result" : "<1000",
+							"resultdate" : "05/12/2016 08:35:40",
+							"evaluation" : "Goed"
+						}
+					]
+				},
+				{
+					"sampleid" : 1608,
+					"normbook" : "Hygi&euml;necode Horeca",
+					"productgroup" : "800 - Oppervlakteproef PCA",
+					"description" : "Oppervlakteproef Schone snacktang aan haak",
+					"expirationdate" : "",
+					"temperature" : "",
+					"evaluation" : "Voldoende",
+					"note" : "",
+					"analyses" : [
+						{
+							"analysis" : "Afdruk VWA-methode score 0-4",
+							"uppernorm" : "<= 2",
+							"lowernorm" : "<= 1",
+							"result" : "2",
+							"resultdate" : "05/12/2016 13:24:17",
+							"evaluation" : "Voldoende"
+						},
+						{
+							"analysis" : "Oppervlakte monster Kiemgetal kve/10 cm²",
+							"uppernorm" : "<= 30",
+							"lowernorm" : "<= 10",
+							"result" : "12",
+							"resultdate" : "05/12/2016 13:24:15",
+							"evaluation" : "Voldoende"
+						}
+					]
+				},
+				{
+					"sampleid" : 1609,
+					"normbook" : "Hygi&euml;necode Horeca",
+					"productgroup" : "800 - Oppervlakteproef PCA",
+					"description" : "Oppervlakteproef Zoutstrooier bij frituur",
+					"expirationdate" : "",
+					"temperature" : "",
+					"evaluation" : "Goed",
+					"note" : "",
+					"analyses" : [
+						{
+							"analysis" : "Afdruk VWA-methode score 0-4",
+							"uppernorm" : "<= 2",
+							"lowernorm" : "<= 1",
+							"result" : "1",
+							"resultdate" : "05/12/2016 13:24:26",
+							"evaluation" : "Goed"
+						},
+						{
+							"analysis" : "Oppervlakte monster Kiemgetal kve/10 cm²",
+							"uppernorm" : "<= 30",
+							"lowernorm" : "<= 10",
+							"result" : "9",
+							"resultdate" : "05/12/2016 13:24:25",
+							"evaluation" : "Goed"
+						}
+					]
+				}
+			]
+		},
+		{
+			"labresultid" : 271938,
+			"locationid" : 41936,
+			"location" : "Monkey Town Purmerend B.V.",
+			"externallocationid" : 0,
+			"deleted" : false,
+			"city" : "PURMEREND",
+			"sampledate" : "2016-11-29T12:20:26Z",
+			"description" : "HACCP",
+			"contactperson" : "Patrick",
+			"linktoreport" : "https://www.bdwdashboard.nl/admin/locatie/41936/visits",
+			"changedon" : "05/12/2016 14:32:44",
+			"samples" : [
+				{
+					"sampleid" : 3447,
+					"normbook" : "Hygi&euml;necode Horeca",
+					"productgroup" : "220 - IJS zonder yoghurt en gefermenteerde bestand",
+					"description" : "Slush bosvruchten uit dispenser",
+					"expirationdate" : "",
+					"temperature" : "-2.1",
+					"evaluation" : "Goed",
+					"note" : "",
+					"analyses" : [
+						{
+							"analysis" : "Enterobacteriaceae 37&deg;C kve/g",
+							"uppernorm" : "<= 1000",
+							"lowernorm" : "<= 100",
+							"result" : "<10",
+							"resultdate" : "01/12/2016 14:02:00",
+							"evaluation" : "Goed"
+						},
+						{
+							"analysis" : "Kiemgetal zuivel kve/g",
+							"uppernorm" : "<= 1.000.000",
+							"lowernorm" : "<= 500.000",
+							"result" : "1000",
+							"resultdate" : "05/12/2016 09:15:26",
+							"evaluation" : "Goed"
+						}
+					]
+				},
+				{
+					"sampleid" : 3448,
+					"normbook" : "Hygi&euml;necode Horeca",
+					"productgroup" : "30W - Soepen en sauzen",
+					"description" : "Pindasaus uit bak in bain marie",
+					"expirationdate" : "",
+					"temperature" : "77.4",
+					"evaluation" : "Goed",
+					"note" : "",
+					"analyses" : [
+						{
+							"analysis" : "Enterobacteriaceae 37&deg;C kve/g",
+							"uppernorm" : "<= 100",
+							"lowernorm" : "<= 10",
+							"result" : "<10",
+							"resultdate" : "01/12/2016 14:02:51",
+							"evaluation" : "Goed"
+						},
+						{
+							"analysis" : "Totaal a&euml;roob kiemgetal kve/g",
+							"uppernorm" : "<= 10.000",
+							"lowernorm" : "<= 1.000",
+							"result" : "<1000",
+							"resultdate" : "05/12/2016 10:25:28",
+							"evaluation" : "Goed"
+						}
+					]
+				},
+				{
+					"sampleid" : 3449,
+					"normbook" : "Hygi&euml;necode Horeca",
+					"productgroup" : "440 - Vleesbereidingen, Rauw vlees bewerkt / gemar",
+					"description" : "Rauwe hamburger uit folie in vriescel",
+					"expirationdate" : "",
+					"temperature" : "-18",
+					"evaluation" : "Voldoende",
+					"note" : "",
+					"analyses" : [
+						{
+							"analysis" : "E.coli kve/g",
+							"uppernorm" : "<= 5.000",
+							"lowernorm" : "<= 500",
+							"result" : "<10",
+							"resultdate" : "01/12/2016 13:41:29",
+							"evaluation" : "Goed"
+						},
+						{
+							"analysis" : "Totaal a&euml;roob kiemgetal kve/g",
+							"uppernorm" : "<= 5.000.000",
+							"lowernorm" : "<= 1.000.000",
+							"result" : "1200000",
+							"resultdate" : "05/12/2016 10:19:43",
+							"evaluation" : "Voldoende"
+						}
+					]
+				},
+				{
+					"sampleid" : 3450,
+					"normbook" : "Hygi&euml;necode Horeca",
+					"productgroup" : "800 - Oppervlakteproef PCA",
+					"description" : "Oppervlakteproef: plastic schenkkan",
+					"expirationdate" : "",
+					"temperature" : "",
+					"evaluation" : "Goed",
+					"note" : "",
+					"analyses" : [
+						{
+							"analysis" : "Afdruk VWA-methode score 0-4",
+							"uppernorm" : "<= 2",
+							"lowernorm" : "<= 1",
+							"result" : "0",
+							"resultdate" : "01/12/2016 15:18:34",
+							"evaluation" : "Goed"
+						},
+						{
+							"analysis" : "Oppervlakte monster Kiemgetal kve/10 cm²",
+							"uppernorm" : "<= 30",
+							"lowernorm" : "<= 10",
+							"result" : "2",
+							"resultdate" : "01/12/2016 15:18:32",
+							"evaluation" : "Goed"
+						}
+					]
+				},
+				{
+					"sampleid" : 3451,
+					"normbook" : "Hygi&euml;necode Horeca",
+					"productgroup" : "800 - Oppervlakteproef PCA",
+					"description" : "Oppervlakteproef: kartelmes uit messenblok",
+					"expirationdate" : "",
+					"temperature" : "",
+					"evaluation" : "Goed",
+					"note" : "",
+					"analyses" : [
+						{
+							"analysis" : "Afdruk VWA-methode score 0-4",
+							"uppernorm" : "<= 2",
+							"lowernorm" : "<= 1",
+							"result" : "0",
+							"resultdate" : "01/12/2016 15:18:37",
+							"evaluation" : "Goed"
+						},
+						{
+							"analysis" : "Oppervlakte monster Kiemgetal kve/10 cm²",
+							"uppernorm" : "<= 30",
+							"lowernorm" : "<= 10",
+							"result" : "0",
+							"resultdate" : "01/12/2016 15:18:36",
+							"evaluation" : "Goed"
+						}
+					]
+				}
+			]
+		}
+	]
+}

@@ -1,0 +1,100 @@
+---
+description: When and how to use Cursor subagents — built-in vs custom, file format, invocation, and model selection
+globs:
+alwaysApply: true
+---
+
+# Subagents
+
+Subagents are specialized AI assistants the Cursor agent can delegate tasks to. Each runs in its own context window, handles specific work, and returns a result to the parent. Use them for context isolation, parallel execution, and specialized expertise.
+
+**Official docs:** [Cursor Subagents](https://cursor.com/docs/subagents)
+
+## Built-in subagents (no config)
+
+Cursor provides three built-in subagents; Agent uses them automatically when appropriate:
+
+| Subagent | Purpose | Why subagent |
+|----------|---------|--------------|
+| **Explore** | Searches and analyzes the codebase | Large intermediate output; uses a faster model for parallel searches. |
+| **Bash** | Runs shell commands | Verbose output stays in the subagent; parent sees decisions, not logs. |
+| **Browser** | Browser automation via MCP | Noisy DOM/screenshots filtered to relevant results. |
+
+You do not configure these. Agent delegates to them based on task type.
+
+## Custom subagents (this project)
+
+Project subagents live in **`.cursor/agents/`** as markdown files with YAML frontmatter.
+
+### File format
+
+```yaml
+---
+name: my-agent          # Optional; defaults to filename
+description: When to use this subagent. Agent reads this for delegation.
+model: fast             # fast | inherit | or specific model ID. Default: inherit
+readonly: false         # If true, restricted write permissions
+background: false      # If true, runs in background, no wait
+---
+
+Prompt body: what the subagent does when invoked.
+```
+
+### Invocation
+
+- **Explicit:** Use `/name` in the prompt, e.g. `/verifier confirm the auth flow is complete`, or say "Use the verifier subagent to..."
+- **Automatic:** Agent delegates based on task complexity, scope, and each subagent's `description`. Phrases like "use proactively" or "always use for" in the description encourage automatic use.
+
+### Subagents in this repo
+
+Defined in `.cursor/agents/` (see that folder’s README):
+
+- **verifier** — Validates completed work; checks implementations and tests.
+- **debugger** — Root cause analysis and minimal fix for errors/test failures.
+- **test-runner** — Proactively runs tests and fixes failures.
+- **security-auditor** — Reviews auth, payments, and sensitive data.
+
+### Model selection for custom subagents
+
+The **reliable** way to set a subagent’s model in Cursor is the **`model` field in its `.cursor/agents/*.md` file** (`fast`, `inherit`, or a specific model ID). The Task tool’s per-invocation model parameter is not always respected (subagents may inherit the parent model). For workflows that need different models per subagent (e.g. plan bulletproof review), define separate subagent files with different `model` values and invoke by name. See **plan-bulletproof-review.mdc** for that workflow.
+
+## When to use subagents vs skills
+
+| Use subagents when… | Use skills when… |
+|---------------------|------------------|
+| You need context isolation for long research | The task is single-purpose (changelog, format) |
+| Running multiple workstreams in parallel | You want a quick, repeatable action |
+| Task needs specialized expertise across many steps | The task completes in one shot |
+| You want independent verification of work | You don’t need a separate context window |
+
+For simple, single-purpose tasks (e.g. "generate changelog", "format imports"), prefer a **skill** instead of a subagent.
+
+## Foreground vs background
+
+| Mode | Behavior | Best for |
+|------|----------|----------|
+| **Foreground** | Blocks until the subagent completes; result returned. | Sequential work where you need the output. |
+| **Background** | Returns immediately; subagent runs independently. | Long-running or parallel work. |
+
+Set `background: true` in the subagent file for background mode.
+
+## Task description (when spawning)
+
+Subagents start with a **clean context**; the parent’s prompt is their main input. Be explicit:
+
+- **Scope** — What to look at (paths, patterns, or "the whole repo").
+- **Goal** — What to find, change, or verify.
+- **Constraints** — e.g. "do not modify X", "match existing pattern in Y".
+- **Deliverable** — What to return (e.g. list of endpoints, summary, exact command).
+
+## Parallel execution
+
+You can **launch multiple subagents in parallel** (e.g. explore + test-runner). Agent can send multiple Task tool calls in one message so they run at the same time. Use when tasks are independent; avoid spawning many at once.
+
+## Resuming
+
+Subagent runs can return an agent ID. Use "Resume agent &lt;id&gt; and …" to continue with context preserved. Background subagents write state as they run; you can resume after they finish.
+
+## Plan bulletproof review
+
+For the 3-iteration failure-mode review (see **plan-bulletproof-review.mdc**), use **custom subagent files** with different `model` values and invoke them by name — e.g. `/plan-review-opus`, `/plan-review-gpt` — so each iteration uses the intended model.

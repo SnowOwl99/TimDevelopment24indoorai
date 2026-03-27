@@ -1,0 +1,37 @@
+# Deploy to ACA Template - Update Azure Container Apps with new revisions
+# Implements blue/green deployment using ACA revision traffic splitting
+
+parameters:
+  - name: environmentName
+    type: string
+
+jobs:
+  - deployment: DeployACA
+    displayName: Deploy to ACA (${{ parameters.environmentName }})
+    environment: ${{ parameters.environmentName }}   # Use ADO Environments for approvals on prod
+    strategy:
+      runOnce:
+        deploy:
+          steps:
+            - checkout: self
+
+            - task: AzureCLI@2
+              displayName: Deploy revision(s) to ACA
+              inputs:
+                azureSubscription: $(AzureSubscription)
+                scriptType: bash
+                scriptLocation: inlineScript
+                inlineScript: |
+                  if [ "${{ parameters.environmentName }}" = "staging" ]; then
+                    bash infra/deploy/deploy-staging.sh
+                  else
+                    bash infra/deploy/deploy-prod.sh
+                  fi
+
+            - script: |
+                bash infra/deploy/smoke_test.sh ${{ parameters.environmentName }}
+              displayName: Smoke tests
+
+            - script: |
+                bash infra/deploy/healthchecks.sh ${{ parameters.environmentName }}
+              displayName: Health checks

@@ -1,0 +1,13 @@
+---
+description: Frontend UI conventions for the Next.js L2 frontend layer
+globs: L2_frontend/**
+alwaysApply: false
+---
+
+# Frontend Conventions (L2)
+
+- Next.js App Router with `'use client'` for interactive pages
+- AG Grid for data tables (enterprise license available)
+- Tailwind CSS for styling
+- i18n via `next-intl` — all user-visible text in locale files (`en`, `nl`, `de`)
+- Tab-based layouts for multi-view dashboards (see existing patterns in `staff-insights/`, `contracts/`)

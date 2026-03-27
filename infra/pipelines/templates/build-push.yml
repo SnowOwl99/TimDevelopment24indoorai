@@ -1,0 +1,24 @@
+# Build and Push Template - Build Docker images and push to ACR
+# Supports building only changed services based on path filters
+
+jobs:
+  - job: BuildPush
+    displayName: Build & Push to ACR
+    pool:
+      vmImage: ubuntu-latest
+    steps:
+      - checkout: self
+
+      # Auth to Azure + ACR via service connection
+      - task: AzureCLI@2
+        displayName: Azure login + ACR login
+        inputs:
+          azureSubscription: $(AzureSubscription)
+          scriptType: bash
+          scriptLocation: inlineScript
+          inlineScript: |
+            az acr login --name $(ACR_NAME)
+
+      - script: |
+          bash infra/deploy/build_push.sh
+        displayName: Build & push images

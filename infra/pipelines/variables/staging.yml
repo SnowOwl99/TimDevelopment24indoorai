@@ -1,0 +1,18 @@
+# Staging Environment Variables
+# These are non-secret configuration values for the staging environment
+# Secrets are managed via Azure Key Vault
+
+variables:
+  ENV: "staging"
+  RESOURCE_GROUP: "rg-24indoor-ai-staging"
+  ACA_ENV: "aca-env-staging"
+  
+  # Container App Names
+  CA_FRONTEND: "ca-frontend-staging"
+  CA_GATEWAY: "ca-gateway-staging"
+  CA_APP: "ca-app-services-staging"
+  CA_DATA: "ca-data-access-staging"
+  CA_AUDIT: "ca-audit-viewer-staging"
+  CA_WORKERS: "ca-workers-staging"
+  CA_SCHEDULER: "ca-scheduler-staging"
+

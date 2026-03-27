@@ -1,0 +1,900 @@
+{
+  "app": {
+    "title": "24Indoor.AI",
+    "description": "Business Intelligence Dashboard"
+  },
+  "dashboard": {
+    "title": "Personal-Dashboard",
+    "subtitle": "Übersicht Ihrer Personalverwaltung",
+    "kpis": {
+      "totalEmployees": "Gesamtmitarbeiter",
+      "activeEmployees": "Aktive Mitarbeiter",
+      "newHires": "Neue Mitarbeiter",
+      "sicknessRate": "Krankheitsrate",
+      "leaveRequests": "Urlaub im Zeitraum",
+      "avgContractHours": "Durchschn. Vertragsstunden",
+      "activeInService": "aktiv im Dienst",
+      "activeInServiceAsOf": "aktiv im Dienst zum {{date}}",
+      "inPeriod": "im Zeitraum",
+      "sickInPeriod": "krank im Zeitraum",
+      "pendingApproval": "überschneidet gewählten Zeitraum"
+    },
+    "region": {
+      "other": "Sonstige"
+    },
+    "sections": {
+      "departmentDistribution": "Abteilungsverteilung",
+      "recentEmployees": "Neue Mitarbeiter",
+      "activeSickness": "Aktive Krankmeldungen",
+      "quickStats": "Schnellstatistiken",
+      "departments": "Abteilungen",
+      "teams": "Teams",
+      "activeContracts": "Aktive Verträge"
+    },
+    "tabs": {
+      "overview": "Übersicht",
+      "futurePast": "Lohnkosten %",
+      "employees": "Mitarbeiter",
+      "departments": "Abteilungen",
+      "sicknessLeave": "Urlaub & Krankheit",
+      "sickness": "Krankheit",
+      "leave": "Urlaub",
+      "analysis": "Analyse"
+    },
+    "analysis": {
+      "title": "Analyse-Übersicht",
+      "subtitle": "Scores pro Säule und Risikostandorte",
+      "viewDetails": "Details anzeigen",
+      "descriptives": "Plausibilitätsprüfungen zu Stunden und Zeiten",
+      "productivity": "Umsatz pro Stunde und Auslastung",
+      "planning": "Geplant vs. realisiert",
+      "administration": "Verträge und Lohnabsprachen",
+      "stability": "Fluktuation und Krankenstand",
+      "compliance": "VOG, ID-Verifizierung, Schulungen",
+      "staffMix": "Altersmix, Compliance-Abdeckung und Kostenoptimierung",
+      "futurePast": {
+        "title": "Lohnkosten %",
+        "subtitle": "Gegenwart/Zukunft: wöchentlicher Historie- und Prognosevergleich je Standort",
+        "loadingVenues": "Standorte werden geladen...",
+        "venuesSummary": "{{count}} Standorte über {{regions}} Regionen",
+        "gridTitle": "Wöchentliche Matrix",
+        "gridTitleMonthly": "Monatliche Matrix",
+        "gridTitleDaily": "Tägliche Matrix",
+        "gridDesc": "Vergangenheit: Umsatz = Ist-Werte, Personalkosten % = Ist-Kosten (Stunden × Gehalt) / Ist-Umsatz × 100, Stunden vs Budget = gearbeitete Stunden / Budget. Gegenwart: Umsatz = Prognose, Personalkosten % = budgetierte Kosten (Data Pull) / Prognose-Umsatz × 100, Stunden vs Budget = geplante Stunden / Budget.",
+        "gridDescShort": "Wie Umsatz, Personalkosten % und geplante Stunden berechnet werden.",
+        "viewDaily": "Täglich",
+        "viewWeekly": "Wöchentlich",
+        "viewMonthly": "Monatlich",
+        "revenueInterpretation": "Umsatz: Vergangene Wochen zeigen Ist-Werte; aktuelle/kommende Wochen zeigen Budget oder Prognose.",
+        "revenueTooltipPast": "Vergangenheits-Bucket: Umsatz nutzt Ist-Werte.",
+        "revenueTooltipFuture": "Aktueller/Zukünftiger Bucket: Umsatz nutzt Budget/Prognose.",
+        "region": "Region",
+        "venue": "Standort",
+        "unknownRegion": "Unbekannt",
+        "unknownVenue": "Unbekannter Standort",
+        "loadError": "Standorte konnten nicht geladen werden",
+        "noVenues": "Keine Standorte gefunden",
+        "groups": {
+          "past": "Vergangenheit",
+          "present": "Gegenwart"
+        },
+        "columns": {
+          "prev2": "Vor zwei Wochen (-2)",
+          "prev1": "Letzte Woche (-1)",
+          "curr": "Diese Woche (0)",
+          "next1": "Kommende Woche (+1)",
+          "next2": "Woche exp (+2)",
+          "currentMonth": "aktuell"
+        },
+        "metrics": {
+          "turnoverVsBudget": "Umsatz",
+          "turnoverVsBudgetTooltip": "Ist-Umsatz / Prognose (Prozent%)",
+          "personnelCostsPct": "Personalkosten %",
+          "personnelCostsPctTooltip": "pro Woche (als Prozentsatz vom Umsatz)",
+          "plannedHoursVsBudget": "Geplant vs Budget-Stunden",
+          "plannedHoursVsBudgetTooltip": "Geplant (Planung) / Budget-Stunden (Data Pull)",
+          "hoursVsBudget": "Stunden vs Budget",
+          "hoursVsBudgetTooltip": "Vergangenheit: tatsächlich gearbeitete Stunden vs Budget. Gegenwart: geplante Stunden vs Budget.",
+          "efficiencyGap": "Eff. Lücke",
+          "efficiencyGapTooltip": "Umsatzabweichung % minus Stundenabweichung % (vs Budget). Positiv = Umsatz wuchs schneller als Stunden (effizient). Nur vergangene Wochen."
+        },
+        "plannedBreakdown": {
+          "total": "Gesamt geplant",
+          "stagiaire": "Praktikant",
+          "sick": "Krank",
+          "leave": "Urlaub",
+          "adjusted": "Bereinigt geplant"
+        },
+        "workedBreakdown": {
+          "total": "Gesamt gearbeitet",
+          "adjusted": "Bereinigt gearbeitet"
+        },
+        "costBreakdown": {
+          "actualCosts": "Tatsächliche Personalkosten",
+          "actualRevenue": "Tatsächlicher Umsatz",
+          "budgetedCosts": "Budgetierte Personalkosten",
+          "plannedCosts": "Geplante Personalkosten",
+          "prognosisRevenue": "Prognose Umsatz"
+        }
+      },
+      "pillars": {
+        "descriptives": "Descriptives",
+        "productivity": "Produktivität",
+        "planning": "Planung & Einsatz",
+        "administration": "Verwaltung & HR",
+        "stability": "Personalstabilität",
+        "compliance": "Compliance",
+        "staff-mix": "Staff Mix Optimizer"
+      }
+    },
+    "table": {
+      "name": "Name",
+      "employee": "Mitarbeiter",
+      "startDate": "Startdatum",
+      "endDate": "Enddatum",
+      "days": "Tage",
+      "status": "Status",
+      "type": "Typ"
+    },
+    "leaveSummary": {
+      "pendingLeave": "Warten auf Genehmigung",
+      "approvedLeave": "Genehmigter Urlaub",
+      "activeSickness": "Aktive Krankmeldungen",
+      "currentlySick": "Derzeit krank",
+      "currentlyOnLeave": "Derzeit im Urlaub",
+      "outOfOffice": "Nicht im Büro",
+      "asOfEndDate": "Stand Enddatum Filter",
+      "andMore": "und {{count}} weitere"
+    },
+    "statusBadge": {
+      "pending": "In Bearbeitung",
+      "approved": "Genehmigt",
+      "rejected": "Abgelehnt",
+      "ongoing": "Laufend"
+    },
+    "messages": {
+      "noRecentEmployees": "Keine neuen Mitarbeiter",
+      "noDepartments": "Keine Abteilungen gefunden",
+      "noSickness": "Keine aktiven Krankmeldungen",
+      "noLeave": "Kein Urlaub im Zeitraum",
+      "noSicknessRecords": "Keine Krankmeldungen im Zeitraum",
+      "noLeaveRecords": "Keine Mitarbeiter derzeit im Urlaub",
+      "started": "Gestartet",
+      "personnelNumber": "Personalnr.",
+      "active": "Aktiv",
+      "inactive": "Inaktiv",
+      "ongoing": "laufend",
+      "sickness": "Krankheit"
+    }
+  },
+  "facilities": {
+    "matrix": {
+      "impact": {
+        "laag": "Niedrig",
+        "midden": "Mittel",
+        "hoog": "Hoch",
+        "critical": "Kritisch"
+      }
+    }
+  },
+  "common": {
+    "back": "Zurück",
+    "open": "Öffnen",
+    "retry": "Erneut versuchen"
+  },
+  "languages": {
+    "en": "Englisch",
+    "nl": "Niederländisch",
+    "de": "Deutsch"
+  },
+  "userMenu": {
+    "open": "Benutzermenü",
+    "profile": "Profil",
+    "settings": "Einstellungen",
+    "languagePreference": "Spracheinstellung",
+    "signOut": "Abmelden"
+  },
+  "landing": {
+    "welcomePrefix": "Willkommen bei",
+    "welcomeMiddle": "der internen Analytics- und Tooling-App von",
+    "signingIn": "Anmeldung läuft...",
+    "signInMicrosoft": "Mit Microsoft anmelden",
+    "helperText": "Verwenden Sie Ihr 24-Indoor-Microsoft-Konto, um fortzufahren",
+    "secureAuthentication": "Sichere Authentifizierung",
+    "rightsReserved": "Alle Rechte vorbehalten.",
+    "termsOfService": "Nutzungsbedingungen",
+    "privacyPolicy": "Datenschutzrichtlinie"
+  },
+  "pages": {
+    "departments": {
+      "title": "Abteilungen",
+      "subtitle": "Zugriff auf abteilungsspezifische Tools und Ressourcen"
+    },
+    "reporting": {
+      "title": "Reporting",
+      "subtitle": "Zugriff auf Reporting-Tools und Dashboards"
+    },
+    "analytics": {
+      "title": "Analytics",
+      "subtitle": "Erweiterte Analytics und KI-gestützte Einblicke"
+    },
+    "admin": {
+      "title": "Admin",
+      "subtitle": "Administrative Werkzeuge und Systemverwaltung",
+      "noAccess": "Sie haben keine Berechtigung für Admin-Funktionen."
+    },
+    "start": {
+      "subtitle": "Willkommen! Hier finden Sie Ihre verfügbaren Tools und Ressourcen."
+    },
+    "dashboards": {
+      "subtitle": "Zugriff auf alle Reporting-Dashboards und deren Verwaltung. Wechseln Sie zwischen Diagramm- und Tabellenansicht.",
+      "searchPlaceholder": "Dashboards suchen...",
+      "addFavourite": "Zu Favoriten hinzufügen",
+      "removeFavourite": "Aus Favoriten entfernen",
+      "maxFavourites": "Maximal {{count}} Favoriten erlaubt",
+      "noFavourites": "Noch keine Favoriten-Dashboards. Klicken Sie auf den Stern, um eines hinzuzufügen.",
+      "noResults": "Keine Dashboards gefunden, die Ihren Kriterien entsprechen."
+    },
+    "common": {
+      "toolsTitle": "Tools",
+      "noResourcesFound": "Keine Ressourcen gefunden, die Ihrer Suche entsprechen."
+    },
+    "finance": {
+      "title": "Finanzabteilung",
+      "subtitle": "Finanzdaten, Berichte und Tools fur die Finanzabteilung",
+      "searchPlaceholder": "Finanzressourcen suchen...",
+      "toolsTitle": "Finanz-Tools und Integrationen"
+    },
+    "ops": {
+      "title": "Operations-Abteilung",
+      "subtitle": "Operations-Management, Leistungskennzahlen und Tools fur Ops",
+      "searchPlaceholder": "Operations-Ressourcen suchen...",
+      "toolsTitle": "Operations-Tools und Integrationen"
+    },
+    "marketing": {
+      "title": "Marketing-Abteilung",
+      "subtitle": "Marketing-Analysen, Kampagnen und Kundeneinblicke fur Marketing",
+      "searchPlaceholder": "Marketing-Ressourcen suchen...",
+      "toolsTitle": "Marketing-Tools und Integrationen"
+    },
+    "commerce": {
+      "title": "Commerce-Abteilung",
+      "subtitle": "Verkaufsdaten, Produktanalysen und Commerce-Tools fur die Commerce-Abteilung",
+      "searchPlaceholder": "Commerce-Ressourcen suchen...",
+      "toolsTitle": "Commerce-Tools und Integrationen"
+    },
+    "facilities": {
+      "subtitle": "Facility-Betrieb, Wartung und Planungs-Workflows",
+      "searchPlaceholder": "Facility-Ressourcen suchen..."
+    },
+    "hr": {
+      "subtitle": "People Operations, Staffing und HR-Workflow-Tools",
+      "searchPlaceholder": "HR-Ressourcen suchen..."
+    },
+    "itDevelopment": {
+      "subtitle": "Entwicklung, Infrastruktur und IT-Tools fur IT & Entwicklung",
+      "searchPlaceholder": "IT- und Entwicklungsressourcen suchen..."
+    },
+    "serviceCentre": {
+      "subtitle": "Kundenservice-Management, Support-Tools und Vertriebsressourcen",
+      "searchPlaceholder": "Service-Center-Ressourcen suchen...",
+      "toolsTitle": "Service-Center-Tools und Integrationen"
+    },
+    "hqExpansion": {
+      "title": "HQ-Erweiterungsabteilung",
+      "subtitle": "Planung der HQ-Erweiterung, Projektmanagement und Standortanalyse",
+      "searchPlaceholder": "HQ-Erweiterungsressourcen suchen...",
+      "toolsTitle": "HQ-Erweiterungs-Tools und Integrationen"
+    },
+    "jobControl": {
+      "subtitle": "Hintergrundjobs, Zeitpläne und Ausführungskapazität verwalten"
+    },
+    "dataPull": {
+      "title": "Data Pull",
+      "subtitle": "Externe Datenquellen hochladen und verwalten",
+      "noAccess": "Sie haben keine Berechtigung für die Data Pull Funktionen.",
+      "budgetPrognosis": {
+        "title": "Budget Prognose",
+        "description": "Budgetierte Stunden und Personalkosten pro Standort hochladen",
+        "uploadTitle": "Budget Prognose Hochladen",
+        "uploadSubtitle": "Laden Sie eine Excel-Datei (.xlsx) mit budgetierten Stunden und Personalkosten pro Standort pro Tag hoch.",
+        "selectFile": ".xlsx Datei auswählen",
+        "upload": "Hochladen",
+        "uploading": "Wird hochgeladen...",
+        "uploadingProgress": "Wird hochgeladen... {{percent}}%",
+        "processing": "Wird verarbeitet...",
+        "uploadSuccess": "Upload erfolgreich abgeschlossen",
+        "uploadError": "Upload fehlgeschlagen",
+        "noFile": "Bitte wählen Sie zuerst eine .xlsx Datei aus.",
+        "matchedVenues": "Gefundene Standorte",
+        "unmatchedVenues": "Nicht gefundene Standorte",
+        "skippedVenues": "Übersprungene Standorte (außerhalb des Bereichs)",
+        "rowsUpserted": "Verarbeitete Zeilen",
+        "statusTitle": "Upload Status",
+        "lastUpload": "Letzter Upload",
+        "fileName": "Dateiname",
+        "uploadedAt": "Hochgeladen am",
+        "venueCoverage": "Standort Abdeckung",
+        "venueName": "Standort",
+        "rowCount": "Zeilen",
+        "dateRange": "Datumsbereich",
+        "totalRows": "Gesamte Zeilen",
+        "noData": "Es wurden noch keine Budget Prognose Daten hochgeladen.",
+        "back": "Zurück zu Data Pull",
+        "statusMatched": "Gefunden",
+        "statusUnmatched": "Nicht gefunden",
+        "statusSkipped": "Übersprungen"
+      }
+    },
+    "jobs": {
+      "title": "Jobs",
+      "subtitle": "Jobdefinitionen und Vorlagen verwalten",
+      "noPermission": "Sie haben keine Berechtigung, Jobs anzuzeigen.",
+      "create": "Job erstellen",
+      "searchPlaceholder": "Jobs nach Name oder Typ suchen..."
+    },
+    "runs": {
+      "title": "Läufe",
+      "subtitle": "Jobausführungsverlauf und Logs anzeigen",
+      "noPermission": "Sie haben keine Berechtigung, Job-Läufe anzuzeigen.",
+      "searchPlaceholder": "Nach JobRunId, CorrelationId oder Fehlermeldung suchen..."
+    },
+    "capacity": {
+      "title": "Kapazität",
+      "subtitle": "Jobausführungskapazität überwachen und verwalten",
+      "noPermission": "Sie haben keine Berechtigung, Kapazität anzuzeigen."
+    },
+    "schedules": {
+      "title": "Zeitpläne",
+      "noPermission": "Sie haben keine Berechtigung, Zeitpläne anzuzeigen.",
+      "searchPlaceholder": "Zeitpläne suchen..."
+    },
+    "sessions": {
+      "noPermission": "Sie haben keine Berechtigung, Sitzungen anzuzeigen."
+    },
+    "roles": {
+      "noPermission": "Sie haben keine Berechtigung, Rollen anzuzeigen."
+    },
+    "users": {
+      "noPermission": "Sie haben keine Berechtigung, Benutzer anzuzeigen.",
+      "email": "E-Mail",
+      "displayName": "Anzeigename",
+      "user": "Benutzer",
+      "department": "Abteilung",
+      "jobTitle": "Position",
+      "status": "Status",
+      "active": "Aktiv",
+      "inactive": "Inaktiv",
+      "roles": "Rollen",
+      "dataScope": "Datenbereich",
+      "dashboards": "Dashboards",
+      "lastLogin": "Letzte Anmeldung",
+      "actions": "Aktionen",
+      "notSet": "Nicht festgelegt",
+      "never": "Nie",
+      "dataScopeDashboards": "Datenbereich / Dashboards",
+      "fullAccess": "Voller Zugriff",
+      "notRestricted": "Nicht eingeschränkt",
+      "notRestrictedFromRoles": "Nicht eingeschränkt (aus Rollen)",
+      "scopeRestrictionsCount": "{{n}} Bereichseinschränkung(en)",
+      "allDepartmentsItDev": "Alle Abteilungen (IT & Development)",
+      "noDepartmentAssigned": "Keine Abteilung zugewiesen",
+      "departmentOnly": "Nur {{dept}}",
+      "userIsActive": "Benutzer ist aktiv",
+      "assignedDepartment": "Zugewiesene Abteilung",
+      "selectDepartment": "Abteilung auswählen",
+      "none": "Keine",
+      "entraDepartment": "Entra-Abteilung",
+      "roleAssignments": "Rollenzuweisungen",
+      "selectRoleToAssign": "Rolle zum Zuweisen auswählen",
+      "assign": "Zuweisen",
+      "noRolesAssigned": "Keine Rollen zugewiesen",
+      "removeRoleConfirm": "Rolle \"{{role}}\" von diesem Benutzer entfernen?",
+      "permissionsOversight": "Berechtigungen (Übersicht)",
+      "permissionsFromRoles": "{{count}} Berechtigung(en) aus {{roles}} Rolle(n)",
+      "noPermissionsAssignRoles": "Keine Berechtigungen (Rollen oben zuweisen)",
+      "noPermissionsGrantedYet": "Noch keine Berechtigungen erteilt. Rollen zuweisen, um Berechtigungen zu erteilen.",
+      "dataScopeDashboardAccess": "Datenbereich und Dashboard-Zugriff",
+      "dataScopeDescription": "Welche Daten dieser Benutzer in Dashboards sehen kann und für welche Standorte. Der Dashboard-Zugriff wird durch die zugewiesene Abteilung begrenzt; IT & Development hat vollen Zugriff.",
+      "dataScopeLabel": "Datenbereich (Standorte, Länder, Regionen)",
+      "reportingDashboards": "Reporting-Dashboards",
+      "venuesCount": "{{n}} Standort(e)",
+      "countriesCount": "{{n}} Land/Länder",
+      "regionsCount": "{{n}} Region(en)",
+      "moreRoles": "+{{n}} weitere",
+      "failedToLoad": "Daten konnten nicht geladen werden. Bitte Berechtigungen prüfen.",
+      "failedToUpdate": "Benutzer konnte nicht aktualisiert werden",
+      "failedToAssignRole": "Rolle konnte nicht zugewiesen werden",
+      "failedToRemoveRole": "Rolle konnte nicht entfernt werden",
+      "userDetailsTitle": "Benutzerdetails",
+      "enterDisplayName": "Anzeigename eingeben"
+    },
+    "profile": {
+      "myProfile": "Mein Profil",
+      "subtitle": "Sehen Sie Ihre Kontoinformationen, Rollen und Berechtigungen",
+      "refresh": "Aktualisieren",
+      "refreshSession": "Sitzung aktualisieren",
+      "activeAccount": "Aktives Konto",
+      "userId": "Benutzer-ID",
+      "entraDepartment": "Entra-Abteilung",
+      "entraJobTitle": "Entra-Jobtitel",
+      "notSetInEntra": "In Entra ID nicht gesetzt",
+      "profileExpires": "Profil läuft ab",
+      "accountStatus": "Kontostatus",
+      "active": "Aktiv",
+      "inactive": "Inaktiv",
+      "rolesTitle": "Rollen",
+      "rolesAssigned": "{{count}} Rolle(n) zugewiesen",
+      "noRolesAssigned": "Keine Rollen zugewiesen",
+      "contactAdmin": "Kontaktieren Sie einen Administrator, um Zugriff anzufordern.",
+      "fromGroup": "Aus Gruppe",
+      "direct": "Direkt",
+      "department": "Abteilung:",
+      "na": "k.A.",
+      "scopeRestrictions": "Einschränkungen im Geltungsbereich:",
+      "countries": "Länder:",
+      "venues": "Standorte:",
+      "regions": "Regionen:",
+      "permissionsTitle": "Berechtigungen",
+      "permissionsGrantedSummary": "{{permissions}} Berechtigung(en) über {{roles}} Rolle(n) gewährt",
+      "noPermissionsGranted": "Keine Berechtigungen gewährt",
+      "permissionsThroughRoles": "Berechtigungen über Ihre {{count}} Rolle(n) gewährt",
+      "permissionCount": "{{count}} Berechtigung(en)",
+      "availableThrough": "Verfügbar über:",
+      "moreRoles": "+{{count}} weitere Rolle(n)",
+      "permissionsAssignedThroughRoles": "Berechtigungen werden über Rollen zugewiesen.",
+      "accessScopeTitle": "Zugriffsbereich",
+      "accessScopeDescription": "Geografische und organisatorische Einschränkungen Ihres Zugriffs",
+      "countriesList": "Länder",
+      "venuesList": "Standorte",
+      "regionsList": "Regionen",
+      "profileDetailsTitle": "Profildetails",
+      "profileDetailsDescription": "Technische Informationen zu Ihrem Zugriffsprofil",
+      "policyVersion": "Richtlinienversion",
+      "computedAt": "Berechnet am",
+      "expiresAt": "Läuft ab am",
+      "permissionActions": {
+        "read": "Anzeigen und zugreifen",
+        "create": "Neu erstellen",
+        "update": "Bestehendes ändern",
+        "delete": "Entfernen",
+        "manageRoles": "Rollen zuweisen und entfernen",
+        "managePermissions": "Berechtigungen konfigurieren"
+      },
+      "permissionResources": {
+        "roles": "Benutzerrollen und deren Konfigurationen",
+        "users": "Benutzerkonten und Profile",
+        "permissions": "Berechtigungsdefinitionen",
+        "departments": "Abteilungskonfigurationen",
+        "dashboards": "Dashboard-Daten und Visualisierungen",
+        "kpis": "Leistungskennzahlen",
+        "reports": "Berichte und Exporte",
+        "audit": "Audit-Logs und Sicherheitsereignisse"
+      },
+      "resourceNames": {
+        "roles": "Rollenverwaltung",
+        "users": "Benutzerverwaltung",
+        "permissions": "Berechtigungsverwaltung",
+        "departments": "Abteilungsverwaltung",
+        "dashboards": "Dashboards",
+        "kpis": "KPIs und Analytics",
+        "reports": "Berichte und Exporte",
+        "audit": "Audit-Logs",
+        "admin": "Admin (Sitzungen, Standorte, Job-Steuerung, Scope)",
+        "workforce": "Workforce",
+        "facilitiesInsights": "Facilities-Insights",
+        "opsFacilitiesInsights": "Ops Facilities-Insights",
+        "kanban": "Kanban",
+        "facilitiesMatrix": "Facilities-Matrix",
+        "facilitiesTickets": "Facilities-Tickets",
+        "opsFacilitiesTicketing": "Ops Facilities-Ticketing",
+        "dataPull": "Data Pull"
+      },
+      "permissionCategories": {
+        "admin": "Admin & RBAC",
+        "data": "Daten & Reporting",
+        "departmental": "Abteilung / Betrieb",
+        "ops": "Ops",
+        "facilities": "Facilities",
+        "other": "Sonstiges"
+      },
+      "appDepartments": "App-Abteilungen",
+      "noAppDepartments": "Keine App-Abteilungen zugewiesen"
+    },
+    "budgetting": {
+      "title": "Budgetting App",
+      "subtitle": "Umfassende Budgetierungswerkzeuge für die Finanzplanung"
+    },
+    "ideas": {
+      "title": "Ideenboard",
+      "backToItDev": "Zurück zu IT & Entwicklung",
+      "searchPlaceholder": "Ideen suchen..."
+    },
+    "design": {
+      "title": "Design",
+      "subtitle": "Design-Tools und Ressourcen zur Erstellung von Marketingmaterialien"
+    },
+    "facilitiesTickets": {
+      "title": "Ticket-Konsole"
+    },
+    "opsFacilitiesTicketing": {
+      "title": "Facility-Ticketing"
+    },
+    "brandPortalManager": {
+      "title": "Brand Portal Manager"
+    },
+    "brandingStudio": {
+      "title": "Branding Studio"
+    },
+    "brandShopManagement": {
+      "title": "Brand Shop Management"
+    },
+    "financeKanban": {
+      "allStreamsLabel": "Alle Finance",
+      "backToFinance": "Zurück zu Finance"
+    },
+    "opsKanban": {
+      "allStreamsLabel": "Alle Ops",
+      "backToOps": "Zurück zu Ops"
+    },
+    "hrKanban": {
+      "allStreamsLabel": "Alle HR",
+      "backToHr": "Zurück zu HR"
+    },
+    "itKanban": {
+      "allStreamsLabel": "Alle IT & Entwicklung",
+      "backToIt": "Zurück zu IT & Entwicklung"
+    },
+    "facilitiesKanban": {
+      "allStreamsLabel": "Alle Facilities",
+      "backToFacilities": "Zurück zu Facilities"
+    },
+    "facilitiesOverview": {
+      "openTickets": "Offene Tickets (Stichtag)"
+    },
+    "assetIntelligence": {
+      "repeatIssueIndex": "Wiederholungsproblem-Index"
+    },
+    "financials": {
+      "averageCostPerTicket": "Durchschnittliche Kosten pro Ticket"
+    },
+    "preventiveAnalytics": {
+      "onTimeCompletionRate": "Pünktliche Abschlussrate"
+    },
+    "slaPerformance": {
+      "slaBreachesOpen": "SLA-Verletzungen (offen)"
+    },
+    "kitchenEfficiency": {
+      "title": "Kitchen Efficiency Dashboard",
+      "subtitle": "Servicezeiten, Auftragsdurchsatz und Küchenleistungskennzahlen überwachen"
+    }
+  },
+  "legal": {
+    "lastUpdated": "Zuletzt aktualisiert",
+    "returnHome": "Zuruck zur Startseite",
+    "terms": {
+      "title": "Nutzungsbedingungen"
+    },
+    "privacy": {
+      "title": "Datenschutzrichtlinie"
+    }
+  },
+  "navigation": {
+    "start": "Start",
+    "faq": "FAQ",
+    "manuals_and_guidelines": "Handbücher und Richtlinien",
+    "brand_portal": "Brand-Portal",
+    "brand_store": "Brand Store",
+    "reporting": "Reporting",
+    "dashboards": "Dashboards",
+    "reports": "Berichte",
+    "data_pull": "Datenexport",
+    "analytics": "Analytics",
+    "ai_analytics": "KI-Analytics",
+    "actionable_insights": "Umsetzbare Einblicke",
+    "departments": "Abteilungen",
+    "finance": "Finanzen",
+    "hr": "HR",
+    "it_and_development": "IT & Entwicklung",
+    "ops": "Ops",
+    "facilities": "Facility",
+    "marketing": "Marketing",
+    "commerce": "Commerce",
+    "service_centre_sales": "Service-Center/Vertrieb",
+    "hq_expansion": "HQ-Erweiterung",
+    "admin": "Admin",
+    "role_management": "Rollenverwaltung",
+    "user_management": "Benutzerverwaltung",
+    "venue_management": "Standortverwaltung",
+    "job_control": "Job-Steuerung",
+    "jobs": "Jobs",
+    "schedules": "Zeitpläne",
+    "runs": "Läufe",
+    "capacity": "Kapazität",
+    "session_management": "Sitzungsverwaltung",
+    "kanban_board": "Kanban-Board",
+    "tickets": "Tickets",
+    "preventive_tasks": "Präventive Aufgaben",
+    "matrix": "Matrix",
+    "contract_register": "Vertragsregister",
+    "invoice_router": "Rechnungsrouter",
+    "collapseSubmenu": "Untermenü einklappen",
+    "expandSubmenu": "Untermenü ausklappen"
+  },
+  "contracts": {
+    "title": "Vertragsregister",
+    "upload_contract": "Vertrag hochladen",
+    "search_placeholder": "Verträge suchen...",
+    "filter_status": "Status",
+    "filter_renewal_type": "Verlängerungsart",
+    "filter_expiring_within": "Läuft ab innerhalb",
+    "all": "Alle",
+    "status_processing": "Verarbeitung",
+    "status_active": "Aktiv",
+    "status_expired": "Abgelaufen",
+    "status_terminated": "Gekündigt",
+    "renewal_silent": "Stillschweigend",
+    "renewal_manual": "Manuell",
+    "renewal_none": "Keine",
+    "renewal_unknown": "Unbekannt",
+    "days_30": "30 Tage",
+    "days_60": "60 Tage",
+    "days_90": "90 Tage",
+    "col_title": "Titel",
+    "col_parties": "Parteien",
+    "col_status": "Status",
+    "col_signed_date": "Unterzeichnungsdatum",
+    "col_expiration_date": "Ablaufdatum",
+    "col_renewal_type": "Verlängerungsart",
+    "col_days_until_expiry": "Tage bis Ablauf",
+    "col_extraction_status": "Extraktionsstatus",
+    "extraction_pending": "Ausstehend",
+    "extraction_running": "Läuft",
+    "extraction_completed": "Abgeschlossen",
+    "extraction_failed": "Fehlgeschlagen",
+    "detail_overview": "Übersicht",
+    "detail_parties": "Parteien",
+    "detail_document": "Dokument",
+    "detail_notes": "Notizen",
+    "detail_audit_log": "Prüfprotokoll",
+    "signed_date": "Unterzeichnungsdatum",
+    "effective_date": "Wirksamkeitsdatum",
+    "expiration_date": "Ablaufdatum",
+    "renewal_type": "Verlängerungsart",
+    "cancellation_notice_days": "Kündigungsfrist (Tage)",
+    "cancellation_terms": "Kündigungsbedingungen",
+    "tags": "Tags",
+    "description": "Beschreibung",
+    "add_party": "Partei hinzufügen",
+    "remove_party": "Partei entfernen",
+    "party_name": "Parteiname",
+    "party_role": "Rolle",
+    "party_side": "Seite",
+    "our_entity": "Unsere Organisation",
+    "counterparty": "Gegenpartei",
+    "other": "Sonstige",
+    "representative_name": "Vertretername",
+    "representative_email": "E-Mail",
+    "representative_phone": "Telefon",
+    "download_pdf": "PDF herunterladen",
+    "re_extract": "Erneut extrahieren",
+    "add_note": "Notiz hinzufügen",
+    "delete_contract": "Vertrag löschen",
+    "confirm_delete": "Sind Sie sicher, dass Sie diesen Vertrag löschen möchten?",
+    "confirm_remove_party": "Sind Sie sicher, dass Sie diese Partei entfernen möchten?",
+    "upload_title": "Vertrag hochladen",
+    "upload_drop_zone": "PDF hierher ziehen oder klicken zum Auswählen",
+    "upload_file_label": "Vertrags-PDF",
+    "upload_title_label": "Titel",
+    "upload_description_label": "Beschreibung (optional)",
+    "upload_submit": "Hochladen",
+    "upload_max_size": "Maximale Dateigröße: 20MB",
+    "upload_pdf_only": "Es werden nur PDF-Dateien akzeptiert",
+    "tabs": {
+      "register": "Register",
+      "actionCenter": "Aktionscenter",
+      "insights": "Einblicke"
+    },
+    "queue": {
+      "expiring": "Bald ablaufend",
+      "expiringDesc": "Aktive Verträge, die innerhalb von 90 Tagen ablaufen",
+      "extractionFailed": "Extraktion fehlgeschlagen",
+      "extractionFailedDesc": "Verträge, bei denen die KI-Extraktion fehlgeschlagen ist",
+      "missingFields": "Fehlende Pflichtfelder",
+      "missingFieldsDesc": "Verträge ohne Unterzeichnungsdatum, Ablaufdatum oder Verlängerungsart",
+      "needsReview": "Überprüfung erforderlich",
+      "needsReviewDesc": "Verträge, die noch verarbeitet werden oder auf Extraktion warten",
+      "allClear": "Alle Verträge sind in Ordnung — nichts erfordert Aufmerksamkeit.",
+      "summary": "{{count}} Vertrag/Verträge erfordern Aufmerksamkeit",
+      "emptyTitle": "Alles in Ordnung",
+      "emptyDesc": "Derzeit keine Verträge in dieser Warteschlange."
+    },
+    "kpi": {
+      "activeContracts": "Aktive Verträge",
+      "expiring30": "Ablauf in 30 Tagen",
+      "expiring90": "Ablauf in 90 Tagen",
+      "extractionRate": "Extraktionserfolg",
+      "renewalRisk": "Stillschweigende Verlängerungen",
+      "extractionFailed": "Extraktion fehlgeschlagen",
+      "count": "Anzahl"
+    },
+    "insights": {
+      "subtitle": "Wichtige Kennzahlen und Verteilungen Ihres Vertragsportfolios.",
+      "statusDistribution": "Statusverteilung",
+      "statusDistributionDesc": "Aufschlüsselung aller Verträge nach aktuellem Status",
+      "renewalDistribution": "Verteilung Verlängerungsart",
+      "renewalDistributionDesc": "Aktive Verträge gruppiert nach Verlängerungsmechanismus",
+      "noData": "Keine Daten verfügbar"
+    }
+  },
+  "invoiceRouter": {
+    "title": "Rechnungsrouter",
+    "tabs": {
+      "queue": "Warteschlange",
+      "history": "Verlauf",
+      "config": "Konfiguration"
+    },
+    "health": {
+      "title": "Pipeline-Status",
+      "totalTickets": "Tickets gesamt",
+      "totalAttachments": "Anhänge gesamt",
+      "pendingReview": "Ausstehende Überprüfung",
+      "lastSync": "Letzte Synchronisation"
+    },
+    "queue": {
+      "title": "Überprüfungswarteschlange",
+      "subtitle": "Rechnungen, die eine manuelle Überprüfung oder Routing-Entscheidungen erfordern.",
+      "empty": "Keine Einträge in der Warteschlange.",
+      "filterStatus": "Nach Status filtern",
+      "allStatuses": "Alle Status",
+      "columns": {
+        "file": "Datei",
+        "ticket": "Ticket",
+        "sender": "Absender",
+        "supplier": "Lieferant",
+        "entity": "Entität",
+        "type": "Typ",
+        "confidence": "Konfidenz",
+        "status": "Status",
+        "destination": "Ziel",
+        "created": "Erstellt",
+        "actions": "Aktionen"
+      },
+      "resolve": "Auflösen",
+      "resolveDialog": {
+        "title": "Warteschlangeneintrag auflösen",
+        "action": "Aktion",
+        "approved": "Genehmigen",
+        "rerouted": "Umleiten",
+        "skipped": "Überspringen",
+        "retried": "Erneut versuchen",
+        "overrideEntity": "Entität überschreiben",
+        "overrideEmail": "E-Mail überschreiben",
+        "notes": "Notizen",
+        "submit": "Absenden",
+        "cancel": "Abbrechen"
+      }
+    },
+    "history": {
+      "title": "Ticketverlauf",
+      "subtitle": "Alle verarbeiteten Zoho Desk Tickets.",
+      "empty": "Noch keine Tickets verarbeitet.",
+      "columns": {
+        "zohoId": "Zoho-ID",
+        "subject": "Betreff",
+        "sender": "Absender",
+        "status": "Status",
+        "attachments": "Anhänge",
+        "threads": "Threads",
+        "created": "Erstellt"
+      }
+    },
+    "config": {
+      "title": "Routing-Konfiguration",
+      "subtitle": "Entitäts-Routing und Lieferantenmuster-Überschreibungen verwalten.",
+      "entities": {
+        "title": "Entitäts-Routing",
+        "subtitle": "Entitätsnamen zu Ziel-E-Mail-Adressen zuordnen.",
+        "empty": "Keine Entitäts-Routing-Regeln konfiguriert.",
+        "add": "Entität hinzufügen",
+        "columns": {
+          "entityName": "Entitätsname",
+          "email": "Ziel-E-Mail",
+          "country": "Land",
+          "active": "Aktiv",
+          "actions": "Aktionen"
+        }
+      },
+      "patterns": {
+        "title": "Lieferantenmuster",
+        "subtitle": "Entitäts-Routing basierend auf Lieferantennamensmustern überschreiben.",
+        "empty": "Keine Lieferantenmuster konfiguriert.",
+        "add": "Muster hinzufügen",
+        "columns": {
+          "pattern": "Lieferantenmuster",
+          "matchType": "Abgleichtyp",
+          "overrideEntity": "Überschreibungsentität",
+          "active": "Aktiv",
+          "actions": "Aktionen"
+        }
+      },
+      "edit": "Bearbeiten",
+      "delete": "Löschen",
+      "save": "Speichern",
+      "cancel": "Abbrechen"
+    }
+  },
+  "finance": {
+    "title": "Finanzen — Exact Online",
+    "subtitle": "Kreditoren- und Debitorenanalyse, Alterung und Zahlungsplanung",
+    "allDivisions": "Alle Verwaltungen",
+    "noTransactions": "Keine Transaktionen gefunden.",
+    "tabs": {
+      "creditors": "Kreditoren",
+      "debtors": "Debitoren",
+      "aging": "Alterung",
+      "paymentPlan": "Zahlungsplan"
+    },
+    "columns": {
+      "division": "Verwaltung",
+      "code": "Code",
+      "name": "Name",
+      "vat": "USt-IdNr.",
+      "city": "Stadt",
+      "country": "Land",
+      "status": "Status",
+      "blocked": "Gesperrt",
+      "openBalance": "Offener Saldo",
+      "transactions": "Transaktionen",
+      "total": "Gesamt",
+      "currency": "Währung",
+      "amount": "Betrag",
+      "oldestOpenDate": "Älteste offen",
+      "latestDate": "Letztes Datum",
+      "latestInvoice": "Letzte Rechnung #"
+    },
+    "intercompany": {
+      "all": "Alle",
+      "exclude": "Ohne IC",
+      "only": "Nur IC"
+    },
+    "statusLabel": {
+      "A": "Aktiv",
+      "C": "Kunde",
+      "P": "Interessent",
+      "S": "Verdacht"
+    },
+    "statusTooltip": "Exact Online Kontostatus: A = Aktiv, C = Kunde, P = Interessent, S = Verdacht",
+    "totalRow": "Gesamt",
+    "creditors": {
+      "title": "Kreditorenliste",
+      "subtitle": "Alle Lieferantenkonten aus Exact Online mit offenen Salden.",
+      "transactionDetails": "Transaktionsdetails"
+    },
+    "debtors": {
+      "title": "Debitorenliste",
+      "subtitle": "Alle Kundenkonten aus Exact Online mit offenen Salden.",
+      "transactionDetails": "Transaktionsdetails"
+    },
+    "aging": {
+      "title": "Alterungsanalyse",
+      "subtitle": "Offene Rechnungen mit Fälligkeitsdaten und überfälligen Tagen.",
+      "payables": "Kreditoren",
+      "receivables": "Debitoren",
+      "daysOverdue": "Tage überfällig"
+    },
+    "paymentPlan": {
+      "title": "Wöchentlicher Zahlungsplan",
+      "subtitle": "Offene Kreditorenrechnungen nach Fälligkeitswoche gruppiert. Elemente für einen Zahlungslauf auswählen.",
+      "week": "Woche",
+      "invoice": "Rechnung #",
+      "description": "Beschreibung",
+      "dueDate": "Fälligkeitsdatum",
+      "yourRef": "Ihre Referenz",
+      "totalOpen": "Gesamt offen",
+      "selected": "Für Zahlung ausgewählt",
+      "selectedTotal": "Ausgewählter Betrag",
+      "exportSelected": "Auswahl exportieren"
+    }
+  }
+}

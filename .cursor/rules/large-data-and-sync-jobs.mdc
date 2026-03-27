@@ -1,0 +1,49 @@
+---
+description: Rules for large data sync jobs (L5d), bulk upserts, staging tables, MERGE strategy, and Azure SQL performance. Use when adding or changing sync jobs that move 10K+ rows.
+globs: L5_runtime/**/*.py,docs/setup/*.sql
+alwaysApply: false
+---
+
+# Large Data Management and Sync Jobs
+
+When syncing large datasets (10K+ rows) from external systems into the App DB (L5a), use staging tables and set-based MERGE. Row-by-row upserts do not scale and can turn a sync into hours of work; bulk load + MERGE can reduce the same workload to minutes.
+
+## Why Staging + MERGE
+
+- **Azure SQL** fully logs all writes to persistent tables. Row-by-row UPDATE/INSERT causes many small log writes and round-trips; a single MERGE over a staging table is one set-based operation per chunk.
+- **Reference:** [Optimize Azure SQL Database Bulk Upsert scenarios](https://techcommunity.microsoft.com/blog/azuresqlblog/optimize-azure-sql-database-bulk-upsert-scenarios/781075) — bulk load into a table, then MERGE in batch; example: 2M rows from 20 hours to 20 minutes.
+- **Our pattern (ADR-0008):** Fetch data via L4b → transform in worker → bulk insert into **staging table** in batches (respecting parameter limits) → **MERGE** staging into target on `(SourceSystem, SourceKey)` (or equivalent business key) → truncate staging. Repeat in **chunks** (e.g. 5K–10K rows per MERGE) to keep transactions and lock duration reasonable.
+
+## When to Use Which Approach
+
+| Volume (order of magnitude) | Approach | Example |
+|-----------------------------|----------|--------|
+| &lt; ~2K rows | Per-record upsert in batches (commit every N rows) | Administrations, InvoiceStatuses |
+| ~5K–100K+ rows | Staging table + chunked MERGE | Relations (~7K), Invoices (~53K), InvoiceLines (~150K), large workforce syncs |
+
+If in doubt, use staging + MERGE for any sync that might grow beyond a few thousand rows.
+
+## Staging Table and Index Requirements
+
+- **Staging table:** Same column set as needed for the MERGE (no identity/pk required). Truncate before each chunk load. Permanent table in the same schema (e.g. `spendcloud.InvoicesStaging`).
+- **Index on staging:** Create a nonclustered index on the **MERGE join key** (e.g. `(SourceSystem, SourceKey)`) on the staging table. This speeds the join during MERGE. Target table must already have a unique constraint (and thus index) on that key.
+- **Chunk size:** Typical chunk size 5K–10K rows per MERGE. Avoid one giant MERGE of 100K+ in a single transaction (log and lock pressure).
+
+## Worker Implementation (L5d)
+
+- **bulk_upsert_chunk_size:** Set &gt; 0 to use the bulk path. Base class then calls `upsert_bulk(db, chunk)` per chunk; subclass implements `upsert_bulk` with TRUNCATE staging → INSERT into staging (in sub-batches if needed for parameter limit ~2100) → MERGE → TRUNCATE staging.
+- **Parameter limit:** SQL Server has ~2100 parameters per statement. When building multi-row INSERTs into staging, use sub-batches (e.g. 60–80 rows per INSERT) so `(params per row × rows)` &lt; 2100.
+- **Idempotency:** MERGE ON target key; WHEN MATCHED UPDATE, WHEN NOT MATCHED INSERT. No DELETE of target rows that are missing from source unless explicitly required (and documented).
+
+## What Changed (SpendCloud Bulk Upsert Hardening)
+
+- **Staging tables:** `RelationsStaging`, `InvoicesStaging`, `InvoiceLinesStaging` — all three SpendCloud bulk syncs use staging + MERGE so jobs finish in minutes and avoid Service Bus message lock expiry (gotchas.mdc #26).
+- **Indexes on staging:** Nonclustered index on `(SourceSystem, SourceKey)` on each staging table so the MERGE join is indexed. **Where:** `docs/setup/create-spendcloud-schema.sql` (new deploys), `docs/setup/add-spendcloud-staging-indexes.sql` (Invoices/InvoiceLines), `docs/setup/add-spendcloud-relations-staging.sql` (Relations, for existing DBs).
+- **Comment:** Staging section in create script references the Microsoft bulk upsert article for future maintainers.
+
+**Difference:** MERGE execution for 5K/10K row chunks is faster and more predictable; short job runtime avoids ASB lock expiry. No change to job semantics or row counts.
+
+## Cross-Checks
+
+- For every sync table with staging: DB unique constraint on target join key, staging table with same key columns, index on staging join key, worker MERGE ON that key, setup/migration scripts in sync (see **database-conventions.mdc**).
+- Job timeouts and chunk sizes: ensure `TimeoutSeconds` in JobDefinitions is enough for fetch + transform + (num_chunks × (staging insert + MERGE)) for peak row counts.

@@ -1,0 +1,60 @@
+---
+description: Code quality guardrails — file size, function size, nesting depth, error handling, naming
+globs: 
+alwaysApply: true
+---
+
+# Code Quality
+
+## File Size
+
+- Target: 200–400 lines per file
+- Hard ceiling: 800 lines — if a file exceeds this, extract a helper module or split by concern
+- Exceptions: auto-generated files, SQL migration scripts, large router files with many simple endpoints
+
+## Function Size
+
+- Target: under 30 lines per function
+- Hard ceiling: 50 lines — if a function exceeds this, extract sub-functions with clear names
+- A function should do one thing and be describable in a short sentence
+
+## Nesting Depth
+
+- Maximum 4 levels of indentation (e.g. `if > for > if > try` is the limit)
+- Prefer early returns and guard clauses over deep nesting
+- Extract nested logic into well-named helper functions
+
+## Error Handling
+
+- Handle errors explicitly at every level — never silently swallow exceptions
+- User-facing code (L2, L3): return friendly error messages
+- Server-side code (L4, L5): log detailed context (`logger.exception`) and return structured error responses
+- Always use `try/except` with specific exception types, not bare `except:`
+
+## Naming
+
+- Names should describe intent, not implementation
+- Booleans: prefix with `is_`, `has_`, `can_`, `should_`
+- Functions: use verbs (`fetch_invoices`, `validate_token`, `calculate_score`)
+- Constants: `UPPER_SNAKE_CASE`
+- No abbreviations unless universally understood (`id`, `url`, `db` are fine; `adm`, `inv`, `cfg` are not)
+
+## No Hardcoded Values
+
+- Use constants or config for magic numbers, URLs, thresholds, timeouts
+- Date formats, page sizes, retry counts — all belong in config or named constants
+
+## Dead Code and Deprecation
+
+- When deprecating an endpoint path or architectural pattern, perform a **full-stack cleanup** in the same change:
+  1. SQL query constants (L6 queries)
+  2. Router endpoints (L6, L4b, L4a)
+  3. Client methods (L4b API clients, L3 clients)
+  4. Cache logic (TTLs, cache key builders, cache helpers)
+  5. Gateway routes (L3)
+  6. Frontend API client methods (L2)
+  7. API reference documentation
+- Never leave dead router endpoints, unused client methods, or orphaned SQL queries — they confuse future developers and accumulate tech debt silently
+- Replace debug `print()` statements with proper `logger.debug()` calls before merging; remove diagnostic boot prints once the issue they diagnosed is resolved
+- Before closing a feature branch, search for orphaned references to removed endpoints (use the explore subagent or grep for the old URL patterns)
+- Shared helpers (e.g. `_safe_int`, `_parse_datetime`) should live in a shared utils module, not be re-defined in each job file

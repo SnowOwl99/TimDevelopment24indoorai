@@ -1,0 +1,52 @@
+# Terraform Template - Apply infrastructure changes
+# Supports plan-only mode and auto-approve for non-prod
+
+stages:
+  - stage: Terraform
+    displayName: Terraform Plan/Apply
+    condition: and(succeeded(), startsWith(variables['Build.SourceBranch'], 'refs/heads/'))
+    jobs:
+      - job: TFPlan
+        pool:
+          vmImage: ubuntu-latest
+        steps:
+          - checkout: self
+          
+          - task: TerraformInstaller@0
+            displayName: Install Terraform
+            inputs:
+              terraformVersion: 'latest'
+          
+          - task: AzureCLI@2
+            displayName: Login to Azure
+            inputs:
+              azureSubscription: $(AzureSubscription)
+              scriptType: bash
+              scriptLocation: inlineScript
+              inlineScript: 'az account show'
+          
+          - script: |
+              cd infra/terraform/envs/$(ENV)
+              terraform init \
+                -backend-config="resource_group_name=$(TF_STATE_RG)" \
+                -backend-config="storage_account_name=$(TF_STATE_SA)" \
+                -backend-config="container_name=$(TF_STATE_CONTAINER)" \
+                -backend-config="key=$(ENV).tfstate"
+            displayName: Terraform Init
+            
+          - script: |
+              cd infra/terraform/envs/$(ENV)
+              terraform fmt -check
+              terraform validate
+              terraform plan -out=tfplan -var-file=terraform.tfvars
+            displayName: Terraform Plan
+            
+          - script: |
+              cd infra/terraform/envs/$(ENV)
+              if [ "$(AUTO_APPROVE)" = "true" ]; then
+                terraform apply -auto-approve tfplan
+              else
+                echo "Plan-only mode. Manual approval required for apply."
+              fi
+            displayName: Terraform Apply
+            condition: and(succeeded(), eq(variables['AUTO_APPROVE'], 'true'))

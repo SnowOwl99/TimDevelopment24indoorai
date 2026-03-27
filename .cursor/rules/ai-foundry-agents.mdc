@@ -1,0 +1,9 @@
+---
+description: Rules for Azure AI Foundry agent integration and LLM classification workers
+globs: 
+alwaysApply: false
+---
+
+# Azure AI Foundry Agents
+
+LLM-based classification uses **Azure AI Foundry agents** — not inline system prompts. The instructions live in Foundry's agent configuration. Worker code sends only the user message (with context). Each domain gets its own Foundry agent resource. Agent instructions are documented in the domain's rollout plan (e.g., `invoice-router-rollout.md`).

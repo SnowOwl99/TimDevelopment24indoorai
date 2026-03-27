@@ -1,0 +1,45 @@
+---
+description: When a plan is made, run 3 specialized review iterations using different subagents — strategic/architectural, code/implementation, and standardization/reuse — to identify what could break and how to prevent it
+globs:
+alwaysApply: true
+---
+
+# Plan Bulletproof Review
+
+When a **plan** is created or finalized (e.g. in plan mode, or when a multi-step or multi-layer plan document exists), run a **failure-mode review** before implementation.
+
+## Required Workflow
+
+1. **Three specialized iterations**
+   Launch **exactly 3 subagents in parallel**, each with a different review lens:
+
+   | Agent | Lens | Focus |
+   |-------|------|-------|
+   | `/plan-review-gpt` | **Strategic & Architectural** | System design, layer interactions, deployment ordering, scalability, timeout/retry chains, cascading failures, security, data flow, future-proofing |
+   | `/plan-review-opus` | **Code & Implementation** | Specific code paths, edge cases, type safety, error handling (partial failures, None propagation), SQL correctness (JOIN types, index usage, collation), data consistency (matching logic, dedup, NULL handling) |
+   | `/plan-review-codex` | **Standardization & Reuse** | File size and organization, naming conventions, existing codebase patterns that can be reused, deduplication of logic (shared utils/helpers), performance optimization by leveraging existing services |
+
+   Each agent receives the full plan and applies its specialized lens to find failure modes, risks, and improvement opportunities.
+
+2. **Model usage (subagents only)**
+   This is **specifically about subagents**. The orchestrator should **start all 3 subagents concurrently** via the Task tool. Each agent is defined in `.cursor/agents/` with its own `model` field in the YAML frontmatter.
+
+   **What actually works in Cursor:** The `model` field in the subagent markdown file is the documented way to assign a model (see [Cursor Subagents](https://cursor.com/docs/subagents)): `model: fast`, `model: inherit`, or a specific model ID. Requires Max Mode or a usage-based plan for the configured model to be used.
+
+3. **Prompt construction**
+   When invoking each subagent, the orchestrator must include:
+   - The full plan content (or a detailed summary with file paths and code references)
+   - Relevant codebase context (key file paths, schema info, scale/volume numbers)
+   - Any prior expert feedback already incorporated into the plan
+
+4. **Output**
+   For each iteration, capture:
+   - **What could break** (through the agent's specialized lens)
+   - **How to prevent or bulletproof** (mitigations, validation, fallbacks, monitoring)
+   - For the codex agent specifically: **What existing code can be reused** and where
+
+   Append a consolidated "bulletproofing" section to the plan combining findings from all three agents.
+
+## Why This Rule
+
+Plans that touch multiple layers or services have hidden failure modes. Each review lens catches different classes of issues: architectural reviews catch design-level cascading failures, code reviews catch implementation bugs and edge cases, and standardization reviews catch missed reuse opportunities and inconsistencies. Running all three in parallel surfaces the widest range of blind spots before code is written.

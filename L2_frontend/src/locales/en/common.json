@@ -1,0 +1,1099 @@
+{
+  "app": {
+    "title": "24Indoor.AI",
+    "description": "Business Intelligence Dashboard"
+  },
+  "dashboard": {
+    "title": "Staff Insights",
+    "subtitle": "Overview of your personnel administration",
+    "kpis": {
+      "totalEmployees": "Total Employees",
+      "activeEmployees": "Active employees",
+      "newHires": "New Employees",
+      "sicknessRate": "Sickness Rate",
+      "leaveRequests": "Leave in period",
+      "avgContractHours": "Avg. Contract Hours",
+      "activeInService": "active in service",
+      "activeInServiceAsOf": "active in service as of {{date}}",
+      "inPeriod": "in period",
+      "sickInPeriod": "sick in period",
+      "pendingApproval": "overlapping selected period"
+    },
+    "region": {
+      "other": "Other"
+    },
+    "sections": {
+      "departmentDistribution": "Department Distribution",
+      "recentEmployees": "Recent Employees",
+      "activeSickness": "Active Sickness Reports",
+      "quickStats": "Quick Statistics",
+      "departments": "Departments",
+      "teams": "Teams",
+      "activeContracts": "Active Contracts"
+    },
+    "tabs": {
+      "overview": "Overview",
+      "futurePast": "Labor Costs %",
+      "employees": "Employees",
+      "departments": "Departments",
+      "sicknessLeave": "Sickness / Leave",
+      "sickness": "Sickness",
+      "leave": "Leave",
+      "analysis": "Analysis"
+    },
+    "analysis": {
+      "title": "Analysis overview",
+      "subtitle": "Scores per pillar and risk locations",
+      "viewDetails": "View details",
+      "back": "Back",
+      "placeholderSubtitle": "Placeholder – backend not yet connected",
+      "kpi": "KPI",
+      "chartPlaceholder": "Chart",
+      "chartPlaceholderDescription": "Data will be shown after backend integration",
+      "chartPlaceholderMessage": "Chart placeholder",
+      "tablePlaceholder": "Table",
+      "tablePlaceholderDescription": "Table data will be shown after backend integration",
+      "tablePlaceholderMessage": "Table placeholder",
+      "backendNotIntegrated": "Backend integration not yet connected. This view is for layout and navigation only.",
+      "descriptives": "Sanity checks on hours and times",
+      "productivity": "Revenue per hour and occupancy",
+      "planning": "Planned vs actual",
+      "administration": "Contracts and payroll",
+      "stability": "Turnover and sickness absence",
+      "compliance": "VOG, ID verification, training",
+      "staffMix": "Wage-tier deployment, compliance coverage, and cost optimization",
+      "futurePast": {
+        "title": "Labor Costs %",
+        "subtitle": "Present/future weekly historical and forecast comparison by venue",
+        "loadingVenues": "Loading venues...",
+        "venuesSummary": "{{count}} venues across {{regions}} regions",
+        "gridTitle": "Weekly matrix",
+        "gridTitleMonthly": "Monthly matrix",
+        "gridTitleDaily": "Daily matrix",
+        "gridDesc": "Past: revenue = actuals, personnel costs % = actual costs (hours × salary) / actual revenue × 100, hours vs budget = actual worked hours / budget. Present: revenue = prognosis, personnel costs % = budgeted costs (Data Pull) / prognosis revenue × 100, hours vs budget = planned hours / budget.",
+        "gridDescShort": "How revenue, personnel costs % and planned hours are calculated.",
+        "viewDaily": "Daily",
+        "viewWeekly": "Weekly",
+        "viewMonthly": "Monthly",
+        "revenueInterpretation": "Revenue: past weeks show actuals; current/future weeks show budget or prognosis.",
+        "revenueTooltipPast": "Past bucket: revenue uses actuals.",
+        "revenueTooltipFuture": "Current/future bucket: revenue uses budget/prognosis.",
+        "region": "Region",
+        "venue": "Venue",
+        "unknownRegion": "Unknown",
+        "unknownVenue": "Unknown venue",
+        "loadError": "Could not load venues",
+        "noVenues": "No venues found",
+        "groups": {
+          "past": "Past",
+          "present": "Present"
+        },
+        "columns": {
+          "prev2": "Two weeks ago (-2)",
+          "prev1": "Last week (-1)",
+          "curr": "This week (0)",
+          "next1": "Upcoming week (+1)",
+          "next2": "Week exp (+2)",
+          "currentMonth": "current"
+        },
+        "metrics": {
+          "turnoverVsBudget": "Revenue",
+          "turnoverVsBudgetTooltip": "Actual revenue / prognosis (percentage%)",
+          "personnelCostsPct": "Personnel costs %",
+          "personnelCostsPctTooltip": "per week (as a percentage of revenue)",
+          "plannedHoursVsBudget": "Planned vs budget hours",
+          "plannedHoursVsBudgetTooltip": "Planned (Planning) / budget hours (Data Pull)",
+          "hoursVsBudget": "Hours vs budget",
+          "hoursVsBudgetTooltip": "Past: actual worked hours vs budget. Present: planned hours vs budget.",
+          "efficiencyGap": "Eff. Gap",
+          "efficiencyGapTooltip": "Revenue deviation % minus hours deviation % (vs budget). Positive = revenue grew faster than hours (efficient). Past weeks only."
+        },
+        "plannedBreakdown": {
+          "total": "Total planned",
+          "stagiaire": "Stagiaire",
+          "sick": "Sick",
+          "leave": "Leave",
+          "adjusted": "Adjusted planned"
+        },
+        "workedBreakdown": {
+          "total": "Total worked",
+          "adjusted": "Adjusted worked"
+        },
+        "costBreakdown": {
+          "actualCosts": "Actual personnel costs",
+          "actualRevenue": "Actual revenue",
+          "budgetedCosts": "Budgeted personnel costs",
+          "plannedCosts": "Planned personnel costs",
+          "prognosisRevenue": "Prognosis revenue"
+        }
+      },
+      "pillars": {
+        "descriptives": "Descriptives",
+        "productivity": "Productivity",
+        "planning": "Planning & deployment",
+        "administration": "Administration & HR",
+        "stability": "Personnel stability",
+        "compliance": "Compliance",
+        "hr": "HR",
+        "staff-mix": "Staff Mix Optimizer"
+      },
+      "pillarPages": {
+        "allVenues": "All venues",
+        "activeEmployees": "active employees",
+        "descriptives": {
+          "title": "Descriptives",
+          "subtitle": "Sanity checks on hours: high hours, outside opening times, weekends",
+          "kpi1": "Total Shifts",
+          "kpi1Sub": "hours total",
+          "kpi2": "Outside opening time",
+          "kpi2Sub": "of shifts",
+          "kpi3": "Before 09:00",
+          "kpi3Sub": "shifts",
+          "kpi4": "After 18:00",
+          "kpi4Sub": "shifts",
+          "kpi5": "Avg hours/employee",
+          "kpi5Sub": "per employee",
+          "chart1Title": "Outside opening times per venue",
+          "chart1Desc": "Share of hours outside opening times vs total worked hours",
+          "chart2Title": "Employees with high hours",
+          "chart2Desc": "Over 40 hours or 10+ registrations outside opening time",
+          "colDate": "Date",
+          "colEmployee": "Employee",
+          "colVenue": "Venue",
+          "colStart": "Start",
+          "colEnd": "End",
+          "colBefore9": "Before 9:00",
+          "colAfter18": "After 18:00",
+          "colTotal": "Total"
+        },
+        "productivity": {
+          "title": "Productivity",
+          "subtitle": "Revenue per hour, personnel costs and occupancy",
+          "kpi1": "Total revenue",
+          "kpi2": "Avg productivity",
+          "kpi3": "Total hours",
+          "kpi4": "Benchmark (median)",
+          "efficiencyProxy": "Efficiency as proxy",
+          "benchmark": "Actual/Prognosis (overall)",
+          "benchmarkEfficiency": "Efficiency",
+          "benchmarkActualPrognosis": "Total actual revenue ÷ Total prognosis revenue",
+          "chart1Title": "Hours vs revenue per venue",
+          "chart1Desc": "Relationship between worked hours and revenue",
+          "efficiencyFormula": "Efficiency = Revenue ÷ Hours",
+          "isoEfficiencyHint": "Points above a line = higher revenue/hour; below = lower. Steeper = better.",
+          "chart2Title": "Productivity ranking",
+          "chart2Desc": "Revenue per hour per venue",
+          "rankingTitle": "Productivity ranking",
+          "rankingShowBy": "Show by",
+          "rankingDesc": "By selected metric",
+          "rankingDescByActualPrognosis": "By Actual/Prognosis (overall)",
+          "tableTitle": "Venues overview",
+          "tableDesc": "All venues with productivity metrics",
+          "sortBy": "Sort by",
+          "sortTotalRevenue": "Total revenue",
+          "sortProductivity": "Avg productivity",
+          "sortEfficiency": "Efficiency",
+          "sortHours": "Total hours",
+          "sortHoursPlannedPct": "Hours/planned %",
+          "sortRevenuePrognosis": "Actual/Prognosis",
+          "colVenue": "Venue",
+          "colTurnover": "Revenue",
+          "colPrognosis": "Prognosis",
+          "colHours": "Hours",
+          "colPerHour": "Per hour",
+          "colHoursPlannedPct": "Hours/planned %",
+          "colVsBenchmark": "vs Benchmark",
+          "colActualPrognosisVsOverall": "vs overall",
+          "colActualPrognosisVsOverallTitle": "Difference vs overall Actual/Prognosis",
+          "colEfficiency": "Efficiency",
+          "colActualPrognosis": "Actual/Prognosis"
+        },
+        "planning": {
+          "title": "Planning & deployment",
+          "subtitle": "Variance planned vs actual, heatmap and structural signals",
+          "kpi1": "Avg efficiency",
+          "kpi1Sub": "worked vs planned",
+          "kpi2": "Total variance",
+          "kpi2Sub": "",
+          "kpi3": "Under -20%",
+          "kpi3Sub": "venues",
+          "kpi4": "Over +20%",
+          "kpi4Sub": "venues",
+          "chart1Title": "Planned vs worked per venue",
+          "chart1Desc": "Comparison of planned and actual worked hours",
+          "colVenue": "Venue",
+          "colPlanned": "Planned",
+          "colWorked": "Worked",
+          "colVariance": "Variance",
+          "colEfficiency": "Efficiency",
+          "colStatus": "Status"
+        },
+        "stability": {
+          "title": "Personnel stability",
+          "subtitle": "Turnover, sickness absence and context for productivity",
+          "kpi1": "Turnover %",
+          "kpi1Sub": "",
+          "kpi2": "Sickness absence",
+          "kpi2Sub": "actively sick",
+          "kpi3": "New employees (3m)",
+          "kpi3Sub": "last 3 months",
+          "kpi4": "Active",
+          "kpi4Sub": "employees",
+          "chart1Title": "Stability score per venue",
+          "chart1Desc": "Combination of churn and sickness (higher is better)",
+          "colVenue": "Venue",
+          "colActive": "Active",
+          "colInactive": "Inactive",
+          "colLeftInPeriod": "Left (period)",
+          "colSick": "Sick",
+          "colChurnPct": "Churn %",
+          "churnPeriod": "Churn in selected period",
+          "churnLeftInPeriod": "left in period",
+          "churnFormula": "Churn = (left in period / avg employees) × 100",
+          "colTurnoverPct": "Turnover %",
+          "colSickPct": "Sickness %",
+          "colScore": "Score",
+          "sickCount": "sick",
+          "asOf": "As of",
+          "scoreExplanation": "Explain stability score",
+          "scoreTooltipTitle": "What is the stability score?",
+          "scoreTooltipBody": "The score combines churn and sickness into one number per venue. Higher is better (max 100).",
+          "scoreTooltipFormula": "How is it calculated?",
+          "scoreTooltipFormulaDesc": "Score = 100 − Churn% − (Sickness% × 2). Churn = (employees who left in period / average employees) × 100; sickness is the share of active staff with an active sickness record at end of period."
+        },
+        "administration": {
+          "title": "Administration & HR",
+          "subtitle": "Departments, functions and administrative issues",
+          "kpi1": "Department assigned",
+          "kpi1Sub": "",
+          "kpi2": "Function assigned",
+          "kpi2Sub": "employees",
+          "kpi3": "Contract hours",
+          "kpi3Sub": "filled",
+          "kpi4": "Open issues",
+          "kpi4Sub": "to resolve",
+          "chart1Title": "Score per venue",
+          "chart1Desc": "Department assignment and administrative completeness",
+          "chart2Title": "Issue breakdown",
+          "chart2Desc": "By type",
+          "colEmployee": "Employee",
+          "colIssues": "Issues",
+          "colVenue": "Venue",
+          "colSeverity": "Severity",
+          "colType": "Type",
+          "colDescription": "Description",
+          "colFunction": "Function",
+          "ofTotal": "of",
+          "critical": "critical",
+          "noIssues": "No issues detected",
+          "tableTitle": "Open issues",
+          "tableDesc": "Employees with missing administrative data",
+          "showingFirst": "Showing first 50 of",
+          "contractHoursTooltipLabel": "Explain contract hours",
+          "contractHoursTooltipTitle": "What are contract hours?",
+          "contractHoursTooltipBody": "Contract hours come from the source system (e.g. Nostradamus), typically per week. ContractType (e.g. permanent, temporary) is stored from the source; EmploymentType (full-time, part-time, nul uren) is derived from contract hours. Full-time and part-time employees are expected to have hours filled; 0-hour (nul uren) employees are not required to have contract hours.",
+          "scoreTooltipLabel": "Explain score",
+          "scoreTooltipTitle": "How is the score calculated?",
+          "scoreTooltipBody": "Score = 100 − (critical×15 + warnings×5 + info×2) ÷ total employees × 10, clamped 0–100. Critical: missing department or function. Warnings: missing contract hours (for full/part-time), excessive hours. Info: missing DOB or address. 0-hour employees are not penalised for missing contract hours."
+        },
+        "hr": {
+          "title": "HR data control",
+          "subtitle": "Quality control of personnel data",
+          "kpi1": "Data completeness",
+          "kpi1Sub": "Avg score all venues",
+          "kpi2": "Critical issues",
+          "kpi2Sub": "resolve now",
+          "kpi3": "Warnings",
+          "kpi3Sub": "attention required",
+          "kpi4": "Informational",
+          "kpi4Sub": "for improvement",
+          "chart1Title": "Score per venue",
+          "chart1Desc": "Data completeness and quality",
+          "chart2Title": "Issue breakdown",
+          "chart2Desc": "Overview by issue type",
+          "colEmployee": "Employee",
+          "colVenue": "Venue",
+          "colSeverity": "Severity",
+          "colType": "Type",
+          "colDescription": "Description"
+        }
+      }
+    },
+    "table": {
+      "name": "Name",
+      "employee": "Employee",
+      "venue": "Venue",
+      "department": "Department",
+      "startDate": "Start date",
+      "endDate": "End date",
+      "days": "Days",
+      "status": "Status",
+      "type": "Type"
+    },
+    "leaveSummary": {
+      "pendingLeave": "Pending approval",
+      "approvedLeave": "Approved leave",
+      "activeSickness": "Active sickness reports",
+      "currentlySick": "Currently sick",
+      "currentlyOnLeave": "Currently on leave",
+      "outOfOffice": "Out of office",
+      "asOfEndDate": "As of filter end date",
+      "andMore": "and {{count}} more"
+    },
+    "sicknessFilter": {
+      "all": "All",
+      "currentlySick": "Currently sick",
+      "wasSick": "Was sick"
+    },
+    "statusBadge": {
+      "pending": "Pending",
+      "approved": "Approved",
+      "rejected": "Rejected",
+      "ongoing": "Ongoing"
+    },
+    "messages": {
+      "noRecentEmployees": "No recent employees",
+      "noDepartments": "No departments found",
+      "noSickness": "No active sickness reports",
+      "noLeave": "No leave in period",
+      "noSicknessRecords": "No sickness records in period",
+      "noLeaveRecords": "No employees currently on leave",
+      "started": "Started",
+      "personnelNumber": "Personnel no.",
+      "active": "Active",
+      "inactive": "Inactive",
+      "ongoing": "ongoing",
+      "sickness": "Sickness"
+    }
+  },
+  "facilities": {
+    "matrix": {
+      "impact": {
+        "laag": "Low",
+        "midden": "Medium",
+        "hoog": "High",
+        "critical": "Critical"
+      }
+    }
+  },
+  "common": {
+    "back": "Back",
+    "open": "Open",
+    "retry": "Retry"
+  },
+  "languages": {
+    "en": "English",
+    "nl": "Nederlands",
+    "de": "Deutsch"
+  },
+  "userMenu": {
+    "open": "User menu",
+    "profile": "Profile",
+    "settings": "Settings",
+    "languagePreference": "Language preference",
+    "signOut": "Sign out"
+  },
+  "landing": {
+    "welcomePrefix": "Welcome to",
+    "welcomeMiddle": "the internal analytics and tooling app of",
+    "signingIn": "Signing in...",
+    "signInMicrosoft": "Sign in with Microsoft",
+    "helperText": "Use your 24 Indoor Microsoft account to continue",
+    "secureAuthentication": "Secure authentication",
+    "rightsReserved": "All rights reserved.",
+    "termsOfService": "Terms of Service",
+    "privacyPolicy": "Privacy Policy"
+  },
+  "pages": {
+    "departments": {
+      "title": "Departments",
+      "subtitle": "Access department-specific tools and resources"
+    },
+    "reporting": {
+      "title": "Reporting",
+      "subtitle": "Access reporting tools and dashboards"
+    },
+    "analytics": {
+      "title": "Analytics",
+      "subtitle": "Advanced analytics and AI-powered insights"
+    },
+    "admin": {
+      "title": "Admin",
+      "subtitle": "Administrative tools and system management",
+      "noAccess": "You don't have permission to access any admin features."
+    },
+    "start": {
+      "subtitle": "Welcome! Here are your available resources and tools."
+    },
+    "dashboards": {
+      "subtitle": "Access and manage all reporting dashboards. Switch between chart and data table views.",
+      "searchPlaceholder": "Search dashboards...",
+      "addFavourite": "Add to favourites",
+      "removeFavourite": "Remove from favourites",
+      "maxFavourites": "Maximum {{count}} favourites allowed",
+      "noFavourites": "No favourite dashboards yet. Click the star icon on any dashboard to add it to your favourites.",
+      "noResults": "No dashboards found matching your criteria."
+    },
+    "common": {
+      "toolsTitle": "Tools",
+      "noResourcesFound": "No resources found matching your search."
+    },
+    "finance": {
+      "title": "Finance Department",
+      "subtitle": "Financial data, reports, and tools for the Finance department",
+      "searchPlaceholder": "Search finance resources...",
+      "toolsTitle": "Finance Tools & Integrations"
+    },
+    "ops": {
+      "title": "Operations Department",
+      "subtitle": "Operations management, performance metrics, and tools for the Ops department",
+      "searchPlaceholder": "Search operations resources...",
+      "toolsTitle": "Operations Tools & Integrations"
+    },
+    "marketing": {
+      "title": "Marketing Department",
+      "subtitle": "Marketing analytics, campaigns, and customer insights for the Marketing department",
+      "searchPlaceholder": "Search marketing resources...",
+      "toolsTitle": "Marketing Tools & Integrations"
+    },
+    "commerce": {
+      "title": "Commerce Department",
+      "subtitle": "Sales data, product analytics, and commerce tools for the Commerce department",
+      "searchPlaceholder": "Search commerce resources...",
+      "toolsTitle": "Commerce Tools & Integrations"
+    },
+    "facilities": {
+      "subtitle": "Facilities operations, maintenance, and planning workflows",
+      "searchPlaceholder": "Search facilities resources..."
+    },
+    "hr": {
+      "subtitle": "People operations, staffing, and HR workflow tools",
+      "searchPlaceholder": "Search HR resources..."
+    },
+    "itDevelopment": {
+      "subtitle": "Development, infrastructure, and IT tools for the IT & Development department",
+      "searchPlaceholder": "Search IT & Development resources..."
+    },
+    "serviceCentre": {
+      "subtitle": "Customer service management, support tools, and sales resources",
+      "searchPlaceholder": "Search service centre resources...",
+      "toolsTitle": "Service Centre Tools & Integrations"
+    },
+    "hqExpansion": {
+      "title": "HQ Expansion Department",
+      "subtitle": "Headquarters expansion planning, project management, and location analysis",
+      "searchPlaceholder": "Search HQ expansion resources...",
+      "toolsTitle": "HQ Expansion Tools & Integrations"
+    },
+    "jobControl": {
+      "subtitle": "Manage background jobs, schedules, and execution capacity"
+    },
+    "dataPull": {
+      "title": "Data Pull",
+      "subtitle": "Upload and manage external data sources",
+      "noAccess": "You don't have permission to access data pull features.",
+      "budgetPrognosis": {
+        "title": "Budget Prognosis",
+        "description": "Upload budgeted hours and personnel costs per venue",
+        "uploadTitle": "Upload Budget Prognosis",
+        "uploadSubtitle": "Upload an Excel file (.xlsx) containing budgeted hours and personnel costs per venue per day.",
+        "selectFile": "Select .xlsx file",
+        "upload": "Upload",
+        "uploading": "Uploading...",
+        "uploadingProgress": "Uploading... {{percent}}%",
+        "processing": "Processing...",
+        "uploadSuccess": "Upload completed successfully",
+        "uploadError": "Upload failed",
+        "noFile": "Please select an .xlsx file first.",
+        "matchedVenues": "Matched venues",
+        "unmatchedVenues": "Unmatched venues",
+        "skippedVenues": "Skipped venues (out of scope)",
+        "rowsUpserted": "Rows processed",
+        "statusTitle": "Upload Status",
+        "lastUpload": "Last upload",
+        "fileName": "File name",
+        "uploadedAt": "Uploaded at",
+        "venueCoverage": "Venue Coverage",
+        "venueName": "Venue",
+        "rowCount": "Rows",
+        "dateRange": "Date range",
+        "totalRows": "Total rows",
+        "noData": "No budget prognosis data uploaded yet.",
+        "back": "Back to Data Pull",
+        "statusMatched": "Matched",
+        "statusUnmatched": "Unmatched",
+        "statusSkipped": "Skipped"
+      }
+    },
+    "jobs": {
+      "title": "Jobs",
+      "subtitle": "Manage job definitions and templates",
+      "noPermission": "You don't have permission to view jobs.",
+      "create": "Create Job",
+      "searchPlaceholder": "Search jobs by name or type..."
+    },
+    "runs": {
+      "title": "Runs",
+      "subtitle": "View job execution history and logs",
+      "noPermission": "You don't have permission to view job runs.",
+      "searchPlaceholder": "Search by JobRunId, CorrelationId, or error message..."
+    },
+    "capacity": {
+      "title": "Capacity",
+      "subtitle": "Monitor and manage job execution capacity",
+      "noPermission": "You don't have permission to view capacity."
+    },
+    "schedules": {
+      "title": "Schedules",
+      "noPermission": "You don't have permission to view schedules.",
+      "searchPlaceholder": "Search schedules..."
+    },
+    "sessions": {
+      "noPermission": "You do not have permission to view sessions."
+    },
+    "roles": {
+      "noPermission": "You do not have permission to view roles."
+    },
+    "users": {
+      "noPermission": "You do not have permission to view users.",
+      "email": "Email",
+      "displayName": "Display name",
+      "user": "User",
+      "department": "Department",
+      "jobTitle": "Job Title",
+      "status": "Status",
+      "active": "Active",
+      "inactive": "Inactive",
+      "roles": "Roles",
+      "dataScope": "Data scope",
+      "dashboards": "Dashboards",
+      "lastLogin": "Last Login",
+      "actions": "Actions",
+      "notSet": "Not set",
+      "never": "Never",
+      "dataScopeDashboards": "Data scope / Dashboards",
+      "fullAccess": "Full access",
+      "notRestricted": "Not restricted",
+      "notRestrictedFromRoles": "Not restricted (from roles)",
+      "scopeRestrictionsCount": "{{n}} scope restriction(s)",
+      "allDepartmentsItDev": "All departments (IT & Development)",
+      "noDepartmentAssigned": "No department assigned",
+      "departmentOnly": "{{dept}} only",
+      "userIsActive": "User is active",
+      "assignedDepartment": "Assigned department",
+      "selectDepartment": "Select department",
+      "none": "None",
+      "entraDepartment": "Entra department",
+      "roleAssignments": "Role Assignments",
+      "selectRoleToAssign": "Select a role to assign",
+      "assign": "Assign",
+      "noRolesAssigned": "No roles assigned",
+      "removeRoleConfirm": "Remove role \"{{role}}\" from this user?",
+      "permissionsOversight": "Permissions (oversight)",
+      "permissionsFromRoles": "{{count}} permission(s) from {{roles}} role(s)",
+      "noPermissionsAssignRoles": "No permissions (assign roles above)",
+      "noPermissionsGrantedYet": "No permissions granted yet. Assign roles to grant permissions.",
+      "dataScopeDashboardAccess": "Data scope & dashboard access",
+      "dataScopeDescription": "Which data this user can see on dashboards and for which venues. Dashboard access is limited by assigned department; IT & Development has full access.",
+      "dataScopeLabel": "Data scope (venues, countries, regions)",
+      "reportingDashboards": "Reporting dashboards",
+      "venuesCount": "{{n}} venue(s)",
+      "countriesCount": "{{n}} country(ies)",
+      "regionsCount": "{{n}} region(s)",
+      "moreRoles": "+{{n}} more",
+      "failedToLoad": "Failed to load data. Please check your permissions.",
+      "failedToUpdate": "Failed to update user",
+      "failedToAssignRole": "Failed to assign role",
+      "failedToRemoveRole": "Failed to remove role",
+      "userDetailsTitle": "User Details",
+      "enterDisplayName": "Enter display name"
+    },
+    "profile": {
+      "myProfile": "My Profile",
+      "subtitle": "View your account information, roles, and permissions",
+      "refresh": "Refresh",
+      "refreshSession": "Refresh Session",
+      "activeAccount": "Active Account",
+      "userId": "User ID",
+      "entraDepartment": "Entra Department",
+      "entraJobTitle": "Entra Job Title",
+      "notSetInEntra": "Not set in Entra ID",
+      "profileExpires": "Profile Expires",
+      "accountStatus": "Account Status",
+      "active": "Active",
+      "inactive": "Inactive",
+      "rolesTitle": "Roles",
+      "rolesAssigned": "{{count}} role(s) assigned",
+      "noRolesAssigned": "No roles assigned",
+      "contactAdmin": "Contact an administrator to request access.",
+      "fromGroup": "From Group",
+      "direct": "Direct",
+      "department": "Department:",
+      "na": "N/A",
+      "scopeRestrictions": "Scope Restrictions:",
+      "countries": "Countries:",
+      "venues": "Venues:",
+      "regions": "Regions:",
+      "permissionsTitle": "Permissions",
+      "permissionsGrantedSummary": "{{permissions}} permission(s) granted through {{roles}} role(s)",
+      "noPermissionsGranted": "No permissions granted",
+      "permissionsThroughRoles": "Permissions granted through your {{count}} role(s)",
+      "permissionCount": "{{count}} permission(s)",
+      "availableThrough": "Available through:",
+      "moreRoles": "+{{count}} more role(s)",
+      "permissionsAssignedThroughRoles": "Permissions are assigned through roles.",
+      "accessScopeTitle": "Access Scope",
+      "accessScopeDescription": "Geographic and organizational restrictions on your access",
+      "countriesList": "Countries",
+      "venuesList": "Venues",
+      "regionsList": "Regions",
+      "profileDetailsTitle": "Profile Details",
+      "profileDetailsDescription": "Technical information about your access profile",
+      "policyVersion": "Policy Version",
+      "computedAt": "Computed At",
+      "expiresAt": "Expires At",
+      "permissionActions": {
+        "read": "View and access",
+        "create": "Create new",
+        "update": "Modify existing",
+        "delete": "Remove",
+        "manageRoles": "Assign and remove roles",
+        "managePermissions": "Configure permissions"
+      },
+      "permissionResources": {
+        "roles": "user roles and their configurations",
+        "users": "user accounts and profiles",
+        "permissions": "permission definitions",
+        "departments": "department configurations",
+        "dashboards": "dashboard data and visualizations",
+        "kpis": "key performance indicators",
+        "reports": "reports and exports",
+        "audit": "audit logs and security events"
+      },
+      "resourceNames": {
+        "roles": "Role Management",
+        "users": "User Management",
+        "permissions": "Permission Management",
+        "departments": "Department Management",
+        "dashboards": "Dashboards",
+        "kpis": "KPIs & Analytics",
+        "reports": "Reports & Exports",
+        "audit": "Audit Logs",
+        "admin": "Admin (sessions, venues, job control, scope)",
+        "workforce": "Workforce",
+        "facilitiesInsights": "Facilities insights",
+        "opsFacilitiesInsights": "Ops facilities insights",
+        "kanban": "Kanban",
+        "facilitiesMatrix": "Facilities matrix",
+        "facilitiesTickets": "Facilities tickets",
+        "opsFacilitiesTicketing": "Ops facilities ticketing",
+        "dataPull": "Data Pull"
+      },
+      "permissionCategories": {
+        "admin": "Admin & RBAC",
+        "data": "Data & reporting",
+        "departmental": "Departmental / operations",
+        "ops": "Ops",
+        "facilities": "Facilities",
+        "other": "Other"
+      },
+      "appDepartments": "App Departments",
+      "noAppDepartments": "No app departments assigned"
+    },
+    "budgetting": {
+      "title": "Budgetting App",
+      "subtitle": "Comprehensive budgeting tools for financial planning"
+    },
+    "ideas": {
+      "title": "Ideas Board",
+      "backToItDev": "Back to IT & Development",
+      "searchPlaceholder": "Search ideas..."
+    },
+    "design": {
+      "title": "Design",
+      "subtitle": "Design tools and resources for creating marketing materials"
+    },
+    "facilitiesTickets": {
+      "title": "Ticket Console"
+    },
+    "opsFacilitiesTicketing": {
+      "title": "Facilities Ticketing"
+    },
+    "brandPortalManager": {
+      "title": "Brand Portal Manager"
+    },
+    "brandingStudio": {
+      "title": "Branding Studio"
+    },
+    "brandShopManagement": {
+      "title": "Brand Shop Management"
+    },
+    "financeKanban": {
+      "allStreamsLabel": "All Finance",
+      "backToFinance": "Back to Finance"
+    },
+    "opsKanban": {
+      "allStreamsLabel": "All Ops",
+      "backToOps": "Back to Ops"
+    },
+    "hrKanban": {
+      "allStreamsLabel": "All HR",
+      "backToHr": "Back to HR"
+    },
+    "itKanban": {
+      "allStreamsLabel": "All IT & Development",
+      "backToIt": "Back to IT & Development"
+    },
+    "facilitiesKanban": {
+      "allStreamsLabel": "All Facilities",
+      "backToFacilities": "Back to Facilities"
+    },
+    "facilitiesOverview": {
+      "openTickets": "Open Tickets (as-of)"
+    },
+    "assetIntelligence": {
+      "repeatIssueIndex": "Repeat Issue Index"
+    },
+    "financials": {
+      "averageCostPerTicket": "Average Cost per Ticket"
+    },
+    "preventiveAnalytics": {
+      "onTimeCompletionRate": "On-time completion rate"
+    },
+    "slaPerformance": {
+      "slaBreachesOpen": "SLA Breaches (Open)"
+    },
+    "kitchenEfficiency": {
+      "title": "Kitchen Efficiency Dashboard",
+      "subtitle": "Monitor service times, order throughput, and kitchen performance metrics"
+    }
+  },
+  "legal": {
+    "lastUpdated": "Last updated",
+    "returnHome": "Return to Home",
+    "terms": {
+      "title": "Terms of Service"
+    },
+    "privacy": {
+      "title": "Privacy Policy"
+    }
+  },
+  "navigation": {
+    "start": "Start",
+    "faq": "FAQ",
+    "manuals_and_guidelines": "Manuals and guidelines",
+    "brand_portal": "Brand portal",
+    "brand_store": "Brand Store",
+    "reporting": "Reporting",
+    "dashboards": "Dashboards",
+    "reports": "Reports",
+    "data_pull": "Data pull",
+    "analytics": "Analytics",
+    "ai_analytics": "AI Analytics",
+    "actionable_insights": "Actionable insights",
+    "departments": "Departments",
+    "finance": "Finance",
+    "hr": "HR",
+    "it_and_development": "IT & Development",
+    "ops": "Ops",
+    "facilities": "Facilities",
+    "marketing": "Marketing",
+    "commerce": "Commerce",
+    "service_centre_sales": "Service Centre/Sales",
+    "hq_expansion": "HQ Expansion",
+    "admin": "Admin",
+    "role_management": "Role management",
+    "user_management": "User management",
+    "venue_management": "Venue management",
+    "job_control": "Job Control",
+    "jobs": "Jobs",
+    "schedules": "Schedules",
+    "runs": "Runs",
+    "capacity": "Capacity",
+    "session_management": "Session management",
+    "kanban_board": "Kanban Board",
+    "tickets": "Tickets",
+    "preventive_tasks": "Preventive Tasks",
+    "matrix": "Matrix",
+    "contract_register": "Contract Register",
+    "invoice_router": "Invoice Router",
+    "collapseSubmenu": "Collapse submenu",
+    "expandSubmenu": "Expand submenu"
+  },
+  "contracts": {
+    "title": "Contract Register",
+    "upload_contract": "Upload Contract",
+    "search_placeholder": "Search contracts...",
+    "filter_status": "Status",
+    "filter_renewal_type": "Renewal Type",
+    "filter_expiring_within": "Expiring Within",
+    "all": "All",
+    "status_processing": "Processing",
+    "status_active": "Active",
+    "status_expired": "Expired",
+    "status_terminated": "Terminated",
+    "renewal_silent": "Silent",
+    "renewal_manual": "Manual",
+    "renewal_none": "None",
+    "renewal_unknown": "Unknown",
+    "days_30": "30 Days",
+    "days_60": "60 Days",
+    "days_90": "90 Days",
+    "col_title": "Title",
+    "col_parties": "Parties",
+    "col_status": "Status",
+    "col_signed_date": "Signed Date",
+    "col_expiration_date": "Expiration Date",
+    "col_renewal_type": "Renewal Type",
+    "col_days_until_expiry": "Days Until Expiry",
+    "col_extraction_status": "Extraction Status",
+    "extraction_pending": "Pending",
+    "extraction_running": "Running",
+    "extraction_completed": "Completed",
+    "extraction_failed": "Failed",
+    "detail_overview": "Overview",
+    "detail_parties": "Parties",
+    "detail_document": "Document",
+    "detail_notes": "Notes",
+    "detail_audit_log": "Audit Log",
+    "signed_date": "Signed Date",
+    "effective_date": "Effective Date",
+    "expiration_date": "Expiration Date",
+    "renewal_type": "Renewal Type",
+    "cancellation_notice_days": "Cancellation Notice (Days)",
+    "cancellation_terms": "Cancellation Terms",
+    "tags": "Tags",
+    "description": "Description",
+    "add_party": "Add Party",
+    "remove_party": "Remove Party",
+    "party_name": "Party Name",
+    "party_role": "Role",
+    "party_side": "Side",
+    "our_entity": "Our Entity",
+    "counterparty": "Counterparty",
+    "other": "Other",
+    "representative_name": "Representative Name",
+    "representative_email": "Email",
+    "representative_phone": "Phone",
+    "download_pdf": "Download PDF",
+    "re_extract": "Re-extract",
+    "add_note": "Add Note",
+    "delete_contract": "Delete Contract",
+    "confirm_delete": "Are you sure you want to delete this contract?",
+    "confirm_remove_party": "Are you sure you want to remove this party?",
+    "upload_title": "Upload Contract",
+    "upload_drop_zone": "Drag & drop a PDF here, or click to select",
+    "upload_file_label": "Contract PDF",
+    "upload_title_label": "Title",
+    "upload_description_label": "Description (optional)",
+    "upload_submit": "Upload",
+    "upload_max_size": "Maximum file size: 20MB",
+    "upload_pdf_only": "Only PDF files are accepted",
+    "tabs": {
+      "register": "Register",
+      "actionCenter": "Action Center",
+      "insights": "Insights"
+    },
+    "queue": {
+      "expiring": "Expiring Soon",
+      "expiringDesc": "Active contracts expiring within 90 days",
+      "extractionFailed": "Extraction Failed",
+      "extractionFailedDesc": "Contracts where AI extraction did not succeed",
+      "missingFields": "Missing Key Fields",
+      "missingFieldsDesc": "Contracts missing signed date, expiration date, or renewal type",
+      "needsReview": "Needs Review",
+      "needsReviewDesc": "Contracts still being processed or awaiting extraction",
+      "allClear": "All contracts are in good shape — nothing needs attention.",
+      "summary": "{{count}} contract(s) need attention",
+      "emptyTitle": "All clear",
+      "emptyDesc": "No contracts in this queue right now."
+    },
+    "kpi": {
+      "activeContracts": "Active Contracts",
+      "expiring30": "Expiring in 30 days",
+      "expiring90": "Expiring in 90 days",
+      "extractionRate": "Extraction Success",
+      "renewalRisk": "Silent Renewals",
+      "extractionFailed": "Extraction Failed",
+      "count": "Count"
+    },
+    "insights": {
+      "subtitle": "Key metrics and distributions across your contract portfolio.",
+      "statusDistribution": "Status Distribution",
+      "statusDistributionDesc": "Breakdown of all contracts by current status",
+      "renewalDistribution": "Renewal Type Distribution",
+      "renewalDistributionDesc": "Active contracts grouped by renewal mechanism",
+      "noData": "No data available"
+    }
+  },
+  "invoiceRouter": {
+    "title": "Invoice Router",
+    "tabs": {
+      "queue": "Queue",
+      "history": "History",
+      "config": "Configuration"
+    },
+    "health": {
+      "title": "Pipeline Health",
+      "totalTickets": "Total Tickets",
+      "totalAttachments": "Total Attachments",
+      "pendingReview": "Pending Review",
+      "lastSync": "Last Sync"
+    },
+    "queue": {
+      "title": "Review Queue",
+      "subtitle": "Invoices requiring manual review or routing decisions.",
+      "empty": "No items in the queue.",
+      "filterStatus": "Filter by status",
+      "allStatuses": "All statuses",
+      "columns": {
+        "file": "File",
+        "ticket": "Ticket",
+        "sender": "Sender",
+        "supplier": "Supplier",
+        "entity": "Entity",
+        "type": "Type",
+        "confidence": "Confidence",
+        "status": "Status",
+        "destination": "Destination",
+        "created": "Created",
+        "actions": "Actions"
+      },
+      "resolve": "Resolve",
+      "resolveDialog": {
+        "title": "Resolve Queue Item",
+        "action": "Action",
+        "approved": "Approve",
+        "rerouted": "Reroute",
+        "skipped": "Skip",
+        "retried": "Retry",
+        "overrideEntity": "Override Entity",
+        "overrideEmail": "Override Email",
+        "notes": "Notes",
+        "submit": "Submit",
+        "cancel": "Cancel"
+      }
+    },
+    "history": {
+      "title": "Ticket History",
+      "subtitle": "All processed Zoho Desk tickets.",
+      "empty": "No tickets processed yet.",
+      "columns": {
+        "zohoId": "Zoho ID",
+        "subject": "Subject",
+        "sender": "Sender",
+        "status": "Status",
+        "attachments": "Attachments",
+        "threads": "Threads",
+        "created": "Created"
+      }
+    },
+    "config": {
+      "title": "Routing Configuration",
+      "subtitle": "Manage entity routing and supplier pattern overrides.",
+      "entities": {
+        "title": "Entity Routing",
+        "subtitle": "Map entity names to destination email addresses.",
+        "empty": "No entity routing rules configured.",
+        "add": "Add Entity",
+        "columns": {
+          "entityName": "Entity Name",
+          "email": "Destination Email",
+          "country": "Country",
+          "active": "Active",
+          "actions": "Actions"
+        }
+      },
+      "patterns": {
+        "title": "Supplier Patterns",
+        "subtitle": "Override entity routing based on supplier name patterns.",
+        "empty": "No supplier patterns configured.",
+        "add": "Add Pattern",
+        "columns": {
+          "pattern": "Supplier Pattern",
+          "matchType": "Match Type",
+          "overrideEntity": "Override Entity",
+          "active": "Active",
+          "actions": "Actions"
+        }
+      },
+      "edit": "Edit",
+      "delete": "Delete",
+      "save": "Save",
+      "cancel": "Cancel"
+    }
+  },
+  "finance": {
+    "title": "Finance — Exact Online",
+    "subtitle": "Creditor and debtor analysis, aging, and payment planning",
+    "allDivisions": "All divisions",
+    "noTransactions": "No transactions found.",
+    "tabs": {
+      "creditors": "Creditors",
+      "debtors": "Debtors",
+      "aging": "Aging",
+      "paymentPlan": "Payment Plan"
+    },
+    "columns": {
+      "division": "Division",
+      "code": "Code",
+      "name": "Name",
+      "vat": "VAT Number",
+      "city": "City",
+      "country": "Country",
+      "status": "Status",
+      "blocked": "Blocked",
+      "openBalance": "Open Balance",
+      "transactions": "Transactions",
+      "total": "Total",
+      "currency": "Currency",
+      "amount": "Amount",
+      "oldestOpenDate": "Oldest Open",
+      "latestDate": "Latest Date",
+      "latestInvoice": "Latest Invoice #"
+    },
+    "intercompany": {
+      "all": "All",
+      "exclude": "Excl. IC",
+      "only": "IC Only"
+    },
+    "statusLabel": {
+      "A": "Active",
+      "C": "Customer",
+      "P": "Prospect",
+      "S": "Suspect"
+    },
+    "statusTooltip": "Exact Online account status: A = Active, C = Customer, P = Prospect, S = Suspect",
+    "totalRow": "Total",
+    "creditors": {
+      "title": "Creditor List",
+      "subtitle": "All supplier accounts from Exact Online with open balances.",
+      "transactionDetails": "Transaction Details"
+    },
+    "debtors": {
+      "title": "Debtor List",
+      "subtitle": "All customer accounts from Exact Online with open balances.",
+      "transactionDetails": "Transaction Details"
+    },
+    "aging": {
+      "title": "Aging Analysis",
+      "subtitle": "Open invoices with due dates and days overdue.",
+      "payables": "Payables (Creditors)",
+      "receivables": "Receivables (Debtors)",
+      "daysOverdue": "Days Overdue"
+    },
+    "paymentPlan": {
+      "title": "Weekly Payment Plan",
+      "subtitle": "Open creditor invoices grouped by due-date week. Select items to include in a payment run.",
+      "week": "Week",
+      "invoice": "Invoice #",
+      "description": "Description",
+      "dueDate": "Due Date",
+      "yourRef": "Your Ref",
+      "totalOpen": "Total Open Lines",
+      "selected": "Selected for Payment",
+      "selectedTotal": "Selected Amount",
+      "exportSelected": "Export Selected"
+    }
+  }
+}

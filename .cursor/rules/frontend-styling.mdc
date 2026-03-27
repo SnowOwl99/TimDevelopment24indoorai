@@ -1,0 +1,21 @@
+---
+description: L2 design system — semantic colors, dark mode, cards, typography, AG Grid. Full reference in L2_frontend/STYLING.md
+globs: L2_frontend/**/*.{tsx,css}
+alwaysApply: false
+---
+
+# Frontend Styling (L2)
+
+**Canonical reference:** [L2_frontend/STYLING.md](L2_frontend/STYLING.md) — consult it for full tokens, charts, components, and AG Grid patterns.
+
+## Must-follow
+
+- **Colors:** Use semantic Tailwind classes (`bg-background`, `text-foreground`, `bg-card`, `text-muted-foreground`, `border-border`, `bg-primary`, `bg-accent`, `bg-destructive`, `ring-ring`). Never use raw hex/rgb for theme-level colors.
+- **Dark mode:** When using Tailwind color utilities (e.g. `bg-blue-100`), always add a `dark:` variant (e.g. `dark:bg-blue-900/30`).
+- **Cards/panels:** Container `rounded-lg border bg-card`; header `px-4 py-3 border-b`; content `p-4`. Header title `text-lg font-medium`, subtitle `text-sm text-muted-foreground`.
+- **Spacing:** Base unit 4px. Use `space-y-6` between sections, `gap-4` in grids, `p-4` or `p-6` for card content.
+- **Typography:** Body `text-sm`, labels `text-xs`, numeric columns `tabular-nums`. Scale: `text-2xl` page titles, `text-lg` section headings, `text-base` card titles.
+- **AG Grid:** Use `ag-theme-quartz` / `ag-theme-quartz-dark` based on `document.documentElement.classList.contains('dark')`. Set `background: { fill: 'transparent' }` on charts so card shows through. Fixed height on grid wrapper (e.g. `height: 460`), not `domLayout="autoHeight"`.
+- **Score/status colors:** Green ≥80, yellow/amber 60–79, red &lt;60; use `text-green-600`, `text-amber-600`, `text-red-600` or semantic tokens.
+
+Brand: Navy (primary) + Green (accent). Sidebar dark navy with green highlights.

@@ -1,0 +1,47 @@
+---
+description: Security checklist for commits, secret management, input validation, and incident response
+globs: 
+alwaysApply: true
+---
+
+# Security
+
+## Pre-Commit Checklist
+
+Before any commit touching auth, API endpoints, or data access:
+- No hardcoded secrets (API keys, passwords, tokens, connection strings)
+- All user/external input validated before processing
+- SQL injection prevention (parameterized queries only — never string-interpolated SQL)
+- XSS prevention in any HTML/template rendering
+- Authentication and authorization verified on every new endpoint
+- Error messages do not leak internal state, stack traces, or schema details
+
+## Secret Management
+
+- NEVER hardcode secrets in source code, comments, or commit messages
+- Use environment variables (`pydantic-settings` in Python, `process.env` in Node)
+- Validate required secrets at startup — fail fast with a clear message, not a cryptic NoneType error at runtime
+- If a secret is accidentally committed, rotate it immediately; git history is permanent
+- Service account JSON keys (e.g. Google BigQuery) are passed as env vars, never as files in the repo
+
+## Input Validation at System Boundaries
+
+- Validate at L3 (gateway) before forwarding to L4a
+- Validate again at L4a/L4b with Pydantic schemas before touching the database
+- Never trust external API responses — normalize and validate in L4b clients before returning data
+- Use schema-based validation (Pydantic in Python, Zod in TypeScript) over manual checks
+
+## Sensitive File Awareness
+
+Files matching these patterns contain secrets and must never be logged, displayed, or committed:
+- `*.env`, `.env.*`, `*.key`, `*.pem`
+- `credentials.json`, `*-service-account*.json`
+- Any file under `env/` directories
+
+## Incident Response
+
+If a security issue is found mid-development:
+1. Stop current work
+2. Fix the issue before continuing
+3. Rotate any exposed secrets
+4. Add the root cause to `gotchas.mdc` so it doesn't recur

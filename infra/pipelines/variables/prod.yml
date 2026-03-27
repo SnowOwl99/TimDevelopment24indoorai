@@ -1,0 +1,18 @@
+# Production Environment Variables
+# These are non-secret configuration values for the production environment
+# Secrets are managed via Azure Key Vault
+
+variables:
+  ENV: "prod"
+  RESOURCE_GROUP: "rg-24indoor-ai-prod"
+  ACA_ENV: "aca-env-prod"
+  
+  # Container App Names
+  CA_FRONTEND: "ca-frontend-prod"
+  CA_GATEWAY: "ca-gateway-prod"
+  CA_APP: "ca-app-services-prod"
+  CA_DATA: "ca-data-access-prod"
+  CA_AUDIT: "ca-audit-viewer-prod"
+  CA_WORKERS: "ca-workers-prod"
+  CA_SCHEDULER: "ca-scheduler-prod"
+

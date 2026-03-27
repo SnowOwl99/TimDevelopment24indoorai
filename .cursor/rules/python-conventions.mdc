@@ -1,0 +1,35 @@
+---
+description: Python coding conventions for L4 services, L5 runtime, and L6 aggregator — type hints, Pydantic, SQLAlchemy, error handling, formatting
+globs: L4_services/**/*.py,L5_runtime/**/*.py,L6_aggregator_api/**/*.py
+alwaysApply: false
+---
+
+# Python Conventions (L4, L5, L6)
+
+## Naming & Style
+- Type hints on all function signatures (parameters and return types)
+- snake_case for variables/functions, PascalCase for classes
+- `ruff` for linting and formatting (not `black`)
+- `isort`-compatible import ordering (stdlib, third-party, local)
+
+## Frameworks & Patterns
+- Pydantic for request/response schemas, SQLAlchemy for ORM
+- FastAPI dependency injection for DB sessions (`Depends(get_db)`)
+- Use `Protocol` (from `typing`) for duck-typed interfaces where full ABC inheritance is overkill
+- Use `@dataclass` or Pydantic `BaseModel` for DTOs — avoid raw dicts crossing function boundaries
+- Context managers (`with` statement) for all resource management (DB sessions, HTTP clients, file handles)
+
+## Validation
+- Validate at system boundaries: Pydantic models for all API request/response contracts
+- Never trust external data — normalize in L4b clients before returning
+- Prefer `os.environ["KEY"]` (raises `KeyError`) over `os.getenv("KEY")` (silent `None`) for required secrets
+
+## Error Handling
+- Use `logger.exception()` in except blocks to capture stack traces
+- Specific exception types only — never bare `except:` or `except Exception:` without re-raising
+- Log on the server, return structured errors to the client (`HTTPException` with appropriate status code)
+
+## Performance
+- For heavy computations, prefer Cython (or C++ extensions) over pure Python; Cython is more optimized for CPU-bound workloads (e.g. L5d worker hot paths). Python fallback is acceptable when extensions are not yet available.
+- Use generators for large datasets that don't need to be fully in memory
+- Avoid `print()` — use the `logging` module exclusively

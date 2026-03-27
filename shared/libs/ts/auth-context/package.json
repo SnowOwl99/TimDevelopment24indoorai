@@ -1,0 +1,8 @@
+{
+  "name": "@24indoor/auth-context",
+  "version": "1.0.0",
+  "description": "Shared authentication context utilities",
+  "main": "index.ts",
+  "types": "index.ts"
+}
+

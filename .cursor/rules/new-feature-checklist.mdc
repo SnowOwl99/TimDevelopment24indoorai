@@ -1,0 +1,25 @@
+---
+description: Checklist for building new end-to-end features across all layers of the platform. When a change touches more than two layers, use plan mode first.
+globs: 
+alwaysApply: false
+---
+
+# New Feature Checklist
+
+## Plan mode (multi-layer changes)
+
+**Always enter plan mode when an update touches more than 2 layers.**  
+Examples: L2 + L3 only → no plan mode. L2 + L3 + L4a, or L2 + L3 + L4b, or L2 + L4a + L5a, or any change spanning 3+ layers (L2, L3, L4a, L4b, L5a, L5d, L5e, L6) → plan mode required. Create a structured plan (e.g. in `docs/plans/` or a `.plan.md` file) before implementing, then implement in steps.
+
+---
+
+When building a new feature end-to-end:
+
+1. **SQL schema** — `docs/setup/create-<domain>-schema.sql`, permissions, job definitions
+2. **L4b data access** — Client for any upstream API, registered in `L4b main.py`
+3. **L5d worker** — Job implementation in `worker/jobs/<domain>/`, registered in `worker/main.py`, config in `worker/config.py`
+4. **L4a domain API** — SQLAlchemy models, Pydantic schemas, service layer, FastAPI router, registered in `L4a main.py`
+5. **L3 gateway** — L4a client methods (`l4a-client.ts`), route file (`<domain>.routes.ts`), registered in `routes/index.ts`, endpoint added to S2S whitelist in `base-client.ts`
+6. **L2 frontend** — API client types + methods (`client.ts`), pages, sidebar nav entry, i18n keys in `en/nl/de` locale files
+7. **Documentation** — Update sitemap, api-structure, endpoint-usage-map, database-schema-reference, coverage-status, permission-mappings. Create API contract doc if significant.
+8. **Devlog** — Write `docs/devlogs/YYYY-MM-DD-<slug>.md` after completion.

@@ -1,0 +1,126 @@
+version: '3.8'
+
+services:
+  # Frontend
+  frontend:
+    build:
+      context: ../../L2_frontend
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    environment:
+      - NEXT_PUBLIC_GATEWAY_URL=http://gateway:3001
+    depends_on:
+      - gateway
+
+  # Gateway
+  gateway:
+    build:
+      context: ../../L3_gateway
+      dockerfile: Dockerfile
+    ports:
+      - "3001:3001"
+    environment:
+      - NODE_ENV=development
+      - L4A_APP_SERVICES_URL=http://app-services:8010
+      - L4B_DATA_ACCESS_URL=http://data-access:8001
+      - L4C_AUDIT_VIEWER_URL=http://audit-viewer:8002
+    depends_on:
+      - app-services
+      - data-access
+      - audit-viewer
+
+  # App Services
+  app-services:
+    build:
+      context: ../../L4_services/L4a_app_services
+      dockerfile: Dockerfile
+    ports:
+      - "8010:8010"
+    environment:
+      - ENV_FILE=/app/env/app-services.env
+    env_file:
+      - ../../env/dev/app-services.env
+    depends_on:
+      - redis
+      - sql
+
+  # Data Access
+  data-access:
+    build:
+      context: ../../L4_services/L4b_data_access
+      dockerfile: Dockerfile
+    ports:
+      - "8001:8001"
+    environment:
+      - ENV_FILE=/app/env/data-access.env
+    env_file:
+      - ../../env/dev/data-access.env
+    depends_on:
+      - redis
+
+  # Audit Viewer
+  audit-viewer:
+    build:
+      context: ../../L4_services/L4c_audit_viewer
+      dockerfile: Dockerfile
+    ports:
+      - "8002:8002"
+    environment:
+      - ENV_FILE=/app/env/audit-viewer.env
+    env_file:
+      - ../../env/dev/audit-viewer.env
+
+  # Workers
+  workers:
+    build:
+      context: ../../L5_runtime/L5d_workers
+      dockerfile: Dockerfile
+    environment:
+      - ENV_FILE=/app/env/workers.env
+    env_file:
+      - ../../env/dev/workers.env
+    depends_on:
+      - redis
+      - servicebus
+
+  # Scheduler
+  scheduler:
+    build:
+      context: ../../L5_runtime/L5e_scheduler
+      dockerfile: Dockerfile
+    environment:
+      - ENV_FILE=/app/env/scheduler.env
+    env_file:
+      - ../../env/dev/scheduler.env
+    depends_on:
+      - servicebus
+
+  # Redis
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis-data:/data
+
+  # Service Bus (emulator or dev namespace)
+  # Note: For local dev, you may use Azure Service Bus emulator or connect to dev namespace
+  # servicebus:
+  #   image: azure/service-bus-emulator
+  #   ports:
+  #     - "5672:5672"
+  #     - "5671:5671"
+
+  # SQL Server (optional local dev)
+  # sql:
+  #   image: mcr.microsoft.com/mssql/server:2022-latest
+  #   environment:
+  #     - ACCEPT_EULA=Y
+  #     - SA_PASSWORD=YourStrong@Passw0rd
+  #   ports:
+  #     - "1433:1433"
+
+volumes:
+  redis-data:
+

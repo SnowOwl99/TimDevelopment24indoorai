@@ -1,0 +1,40 @@
+[project]
+name = "l5d-workers"
+version = "0.1.0"
+description = "L5d Workers - Background job execution service"
+requires-python = ">=3.11"
+dependencies = [
+    "sqlalchemy>=2.0.0",
+    "pyodbc>=5.0.0",
+    "pydantic-settings>=2.0.0",
+    "redis>=5.0.0",
+    "azure-servicebus>=7.11.0",
+    "azure-storage-blob>=12.19.0",
+    "azure-ai-documentintelligence>=1.0.0",
+    "azure-identity>=1.20.0",
+    "requests>=2.31.0",
+    "httpx>=0.25.0",
+    "python-dotenv>=1.0.0",
+    "pybind11>=2.11.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4.0",
+    "pytest-asyncio>=0.21.0",
+    "black>=23.0.0",
+    "ruff>=0.1.0",
+]
+
+[build-system]
+requires = ["setuptools>=65.0", "wheel", "pybind11>=2.11.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.black]
+line-length = 100
+target-version = ['py311']
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+

@@ -1,0 +1,26 @@
+---
+description: Require plan mode for any change that touches more than two product layers (L2, L3, L4a, L4b, L5a, L5d, L5e).
+globs:
+alwaysApply: true
+---
+
+# Plan mode when touching more than two layers
+
+**If your change touches more than two product layers, create a plan first (plan mode) before implementing.**
+
+## Layers
+
+- **L2** — Frontend (Next.js, L2_frontend)
+- **L3** — Gateway (L3_gateway)
+- **L4a** — App services (L4a_app_services)
+- **L4b** — Data access (L4b_data_access)
+- **L5a** — App DB schema / data
+- **L5d** — Workers (L5d_workers)
+- **L5e** — Scheduler / job control
+
+## When plan mode is required
+
+- **2 layers or fewer** (e.g. L2 + L3 only) → plan mode **not** required.
+- **More than 2 layers** (e.g. L2 + L3 + L4a, or L2 + L3 + L4b, or L2 + L4a + L5d) → **plan mode required.**
+
+Create a structured plan (e.g. in `docs/plans/` or a `.plan.md` file), then implement in steps. See also the **plan bulletproof review** rule for failure-mode review after the plan is made.
